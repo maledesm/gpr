@@ -551,30 +551,184 @@ $1{,}4\,\text{dB}$ en A), lo que es una leve modulación de amplitud de la
 rampa. Ese tramo cae en el borde de la rampa, donde Hann ya pesa poco.
 
 %------------------------------------------------------------
-\section{Se fabrica el diseño A}
+\section{Fabricación}
 \label{sec:frf_decision}
 
-Se decidió \textbf{fabricar sólo el diseño A}. B rechaza más, pero no aporta
-tanto para lo que cuesta, y A tiene una ventaja práctica. Al ser de menor
-orden su pendiente es más suave, así que los polos se pueden mover (por el
-$\varepsilon_r$ real del FR4 o recortando los stubs) sin afectar las
-frecuencias útiles de la banda del VCO.
+En un principio se pensó fabricar sólo el diseño A, por ser de menor orden y
+dejar mover sus polos sin tocar la banda del VCO. Al final se fabricaron los
+tres diseños en una misma placa de $56 \times 75\,\text{mm}$, uno debajo del
+otro (Figura~\ref{fig:frf_placa}). Son el A, el B tal como sale del libro y el
+B con los stubs recortados $\times 0{,}935$. Cada filtro tiene su línea de
+$50\,\Omega$ hasta un conector SMA de borde en cada punta. Arriba quedan
+sólo las pistas y abajo un plano de masa entero.
 
-El plan para la placa:
-\begin{itemize}
-  \item \textbf{Stubs recortables.} Los stubs se dibujan algo más largos que
-    lo calculado y se recortan con trincheta mientras se mide $S_{21}$. Al
-    acortar un stub su polo sube. Sólo se puede acortar, por eso se arranca
-    largo. Falta sacar de la simulación cuántos MHz sube cada polo por
-    milímetro recortado.
-  \item \textbf{Línea de paso} de $50\,\Omega$ del mismo largo, para medir y
-    restar la pérdida de los conectores y la línea.
-  \item \textbf{Resonador de prueba} ($\lambda/4$ simple), cuyo polo da el
-    $\varepsilon_r$ real de esa tirada de placas. Es la tolerancia que manda,
-    y con ese dato se sabe cuánto recortar.
-  \item \textbf{Medición} con el \emph{tracking generator} del SSA3032X
-    (hasta $3{,}2\,\text{GHz}$) o con el VNA.
-\end{itemize}
+La placa no llevó la línea de paso ni el resonador de prueba que se habían
+pensado. Por eso las mediciones incluyen los conectores y las líneas de
+acceso, y el $\varepsilon_r$ real se estima por la posición de los ceros.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figuras/filtro_rf/placa.png}
+  \caption{La placa fabricada, vista desde arriba. De arriba hacia abajo, el
+  diseño A ($n = 5$), el B del libro ($n = 7$) y el B recortado
+  $\times 0{,}935$, cada uno entre dos SMA de borde.}
+  \label{fig:frf_placa}
+\end{figure}
+
+%------------------------------------------------------------
+\section{Mediciones}
+\label{sec:frf_mediciones}
+
+\subsection{Cómo se midió}
+
+Se midió con el analizador de redes FieldFox N9923A, con una calibración
+QuickCal de dos puertos completa hecha en la punta de los cables SMA. El
+barrido fue de $0{,}5$ a $5\,\text{GHz}$ con 601 puntos ($7{,}5\,\text{MHz}$
+de paso). De la placa entera se guardó el módulo de $S_{21}$ y de $S_{11}$.
+De los filtros ya cortados se guardó también la fase. La calibración deja un
+error residual del orden de $\pm 0{,}2\,\text{dB}$, que se ve en que $|S_{21}|$
+llega a $+0{,}2\,\text{dB}$ a $500\,\text{MHz}$ en un filtro pasivo. Los
+archivos y la correspondencia con lo que guardó el equipo están en
+\texttt{GPRv2/docs/FILTRO\_RF/mediciones/}.
+
+\subsection{Los tres filtros en la placa entera}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/filtro_rf/medidos_placa_entera.pdf}
+  \caption{$|S_{21}|$ medido de los tres filtros en la placa entera. En gris la
+  banda del VCO y en naranja la de su segundo armónico. Abajo, un acercamiento
+  a la banda del VCO.}
+  \label{fig:frf_medidos}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Los tres filtros medidos en la placa entera. La pérdida del eco y la
+  caída del fantasma están ponderadas con la ventana de Hann sobre la banda del
+  VCO, con el filtro antes del splitter.}
+  \label{tab:frf_medidos}
+  \begin{tabular}{lccc}
+    \toprule
+    & A & B & B recortado \\
+    \midrule
+    $|S_{21}|$ en 1,9 / 1,99 GHz & $-0{,}8$ / $-1{,}8\,\text{dB}$ & $-1{,}6$ / $-3{,}1\,\text{dB}$ & $-5{,}2$ / $-16{,}7\,\text{dB}$ \\
+    Borde a $-3\,\text{dB}$ & 2,03 GHz & 1,99 GHz & 1,87 GHz \\
+    $|S_{11}|$ máximo en la banda & $-10{,}2\,\text{dB}$ & $-9{,}8\,\text{dB}$ & $-1{,}6\,\text{dB}$ \\
+    Atenuación mín. 2,3--4 GHz & 18,6 dB & 34,0 dB & 31,6 dB \\
+    $|S_{21}|$ en 5 GHz & $-9{,}7\,\text{dB}$ & $-30{,}3\,\text{dB}$ & $-57{,}4\,\text{dB}$ \\
+    Pérdida del eco & 0,5 dB & 1,2 dB & 1,5 dB \\
+    Caída del fantasma del segundo armónico & 43,5 dB & 68,2 dB & 71,2 dB \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Los tres conservan la forma simulada, con los ceros y la reapertura en el
+mismo orden (Figura~\ref{fig:frf_medidos} y Tabla~\ref{tab:frf_medidos}).
+Las frecuencias, en cambio, quedaron más abajo. En el diseño A los ceros cayeron
+en $2{,}33$ y $3{,}46\,\text{GHz}$, contra $2{,}46$ y $3{,}60\,\text{GHz}$ de
+openEMS. Es un corrimiento del $4$ al $5$\,\%, que corresponde a un
+$\varepsilon_r$ cercano a $4{,}8$, el borde alto del rango que se había
+considerado (Sección~\ref{sec:frf_spec}).
+
+El B recortado dio peor que el B del libro, al revés de lo esperado. Acortar
+los stubs tendría que subir los ceros y el borde, y sin embargo su borde quedó
+en $1{,}87\,\text{GHz}$ y corta adentro de la banda del VCO. Se verificó que
+los archivos de fabricación tienen los stubs recortados en la fila correcta.
+Se lo atribuye a las tolerancias de fabricación de esa fila y no se lo siguió
+estudiando.
+
+\subsection{Filtros separados y con SMA a 90°}
+
+Para que entren en la carcasa, la placa se cortó y a los filtros A y B se les
+cambió la salida por un SMA a $90^\circ$. El B recortado no se volvió a medir.
+La Figura~\ref{fig:frf_antes_despues} y la Tabla~\ref{tab:frf_cortados}
+comparan los dos filtros antes y después.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/filtro_rf/A_B_antes_despues.pdf}
+  \caption{Filtros A y B en la placa entera (rayado) y cortados con SMA a
+  $90^\circ$ (lleno). Arriba $|S_{21}|$, al medio un acercamiento a la banda
+  del VCO y abajo $|S_{11}|$.}
+  \label{fig:frf_antes_despues}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Filtros A y B cortados y con SMA a $90^\circ$.}
+  \label{tab:frf_cortados}
+  \begin{tabular}{lcc}
+    \toprule
+    & A & B \\
+    \midrule
+    $|S_{21}|$ en 1,0 / 1,5 GHz & $-0{,}2$ / $-0{,}4\,\text{dB}$ & $-0{,}4$ / $-0{,}6\,\text{dB}$ \\
+    $|S_{21}|$ en 1,9 / 1,99 GHz & $-1{,}1$ / $-2{,}5\,\text{dB}$ & $-2{,}0$ / $-3{,}8\,\text{dB}$ \\
+    Borde a $-3\,\text{dB}$ & 2,01 GHz & 1,98 GHz \\
+    $|S_{11}|$ máximo en la banda & $-8{,}9\,\text{dB}$ & $-9{,}8\,\text{dB}$ \\
+    Atenuación mín. 2,3--4 GHz & 17,5 dB & 32,6 dB \\
+    $|S_{21}|$ en 5 GHz & $-14{,}6\,\text{dB}$ & $-30{,}6\,\text{dB}$ \\
+    Pérdida del eco & 0,9 dB & 1,4 dB \\
+    Caída del fantasma del segundo armónico & 42,8 dB & 67,4 dB \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Cortar la placa y cambiar el conector costó entre $0{,}3$ y $0{,}7\,\text{dB}$
+más de pérdida por encima de $1{,}8\,\text{GHz}$ y bajó el borde unos
+$20\,\text{MHz}$. El primer cero no se movió en ninguno de los dos. En el B el
+segundo cero bajó de $2{,}95$ a $2{,}83\,\text{GHz}$, y entre $3$ y
+$4\,\text{GHz}$ el rechazo quedó cerca de $38\,\text{dB}$. Lo más probable es
+que se deba al SMA a $90^\circ$, que agrega su propia discontinuidad, y al
+borde de la placa, que ahora queda más cerca de los stubs.
+
+\subsection{Fase}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/filtro_rf/fases.pdf}
+  \caption{Filtros cortados. Arriba la fase de $S_{21}$, al medio su retardo de
+  grupo y abajo la fase de $S_{11}$. En la banda de rechazo el retardo de grupo
+  no tiene sentido físico, porque $S_{21}$ está en el ruido.}
+  \label{fig:frf_fases}
+\end{figure}
+
+En la banda del VCO la fase de $S_{21}$ baja casi en línea recta
+(Figura~\ref{fig:frf_fases}). El retardo de grupo vale cerca de
+$0{,}9\,\text{ns}$ a $1\,\text{GHz}$ y crece al acercarse al borde, hasta
+$1{,}8\,\text{ns}$ en el A y $2{,}8\,\text{ns}$ en el B a $1{,}99\,\text{GHz}$.
+
+Para el radar esto no tiene efecto, porque el filtro va antes del splitter. El
+LO y la señal transmitida pasan los dos por el mismo filtro, así que la señal
+que llega al mezclador por el lado del eco es $S_{21}(f)\,H(f)$ y la del LO es
+$S_{21}(f)$. El batido resulta proporcional a
+$|S_{21}(f)|^2\,\mathrm{Re}\{H(f)\}$, y la fase del filtro se cancela. No
+corre la distancia ni deforma el pico, y sólo queda $|S_{21}|^2$ como un
+leve pesado en amplitud a lo largo de la rampa.
+
+Si el filtro estuviera en un solo camino, por ejemplo sólo en la antena
+transmisora, su retardo se sumaría al del blanco. La variación de
+$1{,}0\,\text{ns}$ (A) o $1{,}9\,\text{ns}$ (B) a lo largo de la banda
+equivale a un barrido no lineal que desparrama el pico en $15$ a
+$28\,\text{cm}$ aparentes, del orden de dos celdas de resolución. Esa es otra
+razón para ubicarlo antes del splitter.
+
+\subsection{Elección}
+
+Se elige el \textbf{diseño B del libro}. Pierde unos $0{,}5\,\text{dB}$ más
+que el A en la banda del VCO, pero baja el fantasma del segundo armónico
+$67\,\text{dB}$ contra $43\,\text{dB}$ del A, y su rechazo se mantiene por
+encima de $30\,\text{dB}$ hasta $5\,\text{GHz}$, lo que cubre también buena
+parte del tercer armónico. El A, en cambio, vuelve a subir por encima de
+$4\,\text{GHz}$.
+
+\subsection{Lo que falta medir}
+
+Queda probar el filtro en el sistema. Se repetirá la medición de la salida del
+VCO con el analizador de espectro en \emph{Max Hold}, ahora con el filtro,
+para ver cuánto baja el segundo armónico. También se repetirá la medición en
+\emph{zero span}, para ver cuánto ancho de banda útil se pierde por la caída
+del filtro en el tope de la banda.
 
 %------------------------------------------------------------
 \section{Problemas de la simulación y cómo se resolvieron}
@@ -632,6 +786,13 @@ Quedan anotados porque costaron horas y son fáciles de repetir.
     mínimo en el segundo armónico y $0{,}2$ a $1{,}4\,\text{dB}$ de pérdida con
     FR4. B recortado da $31\,\text{dB}$ de rechazo con $\sim\!1\,\text{dB}$ más
     de pérdida.
-  \item Se fabrica A, con stubs recortables, línea de paso y resonador para
-    medir el $\varepsilon_r$.
+  \item Se fabricaron A, B y B recortado en una misma placa. Medidos con el
+    FieldFox, los tres quedaron entre un $4$ y un $5$\,\% más abajo que la
+    simulación, lo que da un $\varepsilon_r$ cercano a $4{,}8$. El B recortado
+    cortó adentro de la banda del VCO.
+  \item Cortar la placa y pasar a SMA a $90^\circ$ costó entre $0{,}3$ y
+    $0{,}7\,\text{dB}$ en el tope de la banda y no movió el primer cero.
+  \item La fase del filtro no afecta al radar porque está antes del splitter.
+  \item Se elige el B del libro, que baja el fantasma del segundo armónico
+    $67\,\text{dB}$ con $1{,}4\,\text{dB}$ de pérdida del eco.
 \end{itemize}

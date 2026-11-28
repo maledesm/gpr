@@ -384,20 +384,68 @@ criterio y con la ondulación de ±1 dB de su banda de paso daba "borde en 1,02 
 −1 dB. Pérdida y S11 máximos: dentro de la banda del VCO (0,983–1,999 GHz). En openEMS los
 valores no cambiaron.
 
-## 6. Pendientes
+## 6. Fabricación y mediciones (2026-11-27)
+
+Se fabricaron **los tres** diseños en una misma placa de 56 × 75 mm (pedido en
+`pcb/pedido_LCI/`): A, B del libro y B recortado ×0,935, cada uno con SMA de borde. No
+llevó línea de paso ni resonador para el εr.
+
+**Cómo se midió.** FieldFox N9923A, QuickCal de 2 puertos completa en la punta de los
+cables SMA, 0,5 a 5 GHz, 601 puntos. Error residual ~±0,2 dB (S21 da +0,2 dB a
+500 MHz). Los archivos, renombrados, están en `mediciones/` (el `LEEME.md` dice de qué
+`AutoSaveN` sale cada uno). `mediciones/graficar_mediciones.py` arma las figuras (PNG
+ahí, PDF en `redaccion/figuras/filtro_rf/`) e imprime los números.
+
+**Placa entera.**
+
+| | A | B | B ×0,935 |
+|---|---|---|---|
+| S21 en 1,9 / 1,99 GHz | −0,8 / −1,8 dB | −1,6 / −3,1 dB | −5,2 / −16,7 dB |
+| −3 dB | 2,03 GHz | 1,99 GHz | 1,87 GHz |
+| S11 peor en la banda | −10,2 dB | −9,8 dB | −1,6 dB |
+| atenuación mín. 2,3–4 GHz | 18,6 dB | 34,0 dB | 31,6 dB |
+| pérdida del eco (Hann) | 0,5 dB | 1,2 dB | 1,5 dB |
+| caída del fantasma 2f | 43,5 dB | 68,2 dB | 71,2 dB |
+
+- Todo quedó **~4–5 % más abajo que openEMS**. Los ceros del A cayeron en 2,33 y
+  3,46 GHz, contra 2,46 y 3,60. Eso da un **εr ≈ 4,8**, el borde alto del rango.
+- **El B ×0,935 dio peor que el B del libro, al revés de lo esperado.** Recortar tendría
+  que subir todo, y cortó en 1,87 GHz. Se verificó en el gerber que la fila recortada es
+  la de abajo, y Martín confirma que las mediciones no están cruzadas. Se atribuye a
+  tolerancias de fabricación de esa fila y no se siguió.
+
+**Cortados y con SMA a 90° (para la carcasa).** Sólo A y B (no había más conectores).
+Costó 0,3–0,7 dB de pérdida arriba de 1,8 GHz y ~20 MHz de borde. El primer cero no se
+movió. En el B el segundo cero bajó de 2,95 a 2,83 GHz, y entre 3 y 4 GHz el rechazo
+quedó en ~38 dB. Cortados, el A da −1,1 / −2,5 dB en 1,9 / 1,99 GHz y baja el fantasma
+42,8 dB. El B da −2,0 / −3,8 dB y lo baja 67,4 dB.
+
+**Fase.** Retardo de grupo ~0,9 ns a 1 GHz, que sube a 1,8 ns (A) y 2,8 ns (B) en
+1,99 GHz. **No afecta al radar porque el filtro va antes del splitter.** El LO ve
+S21(f) y el eco ve S21(f)·H(f), así que el batido va con |S21|²·Re{H} y la fase del
+filtro se cancela. En un solo camino, la variación de 1–1,9 ns desparramaría el pico
+15–28 cm (dos celdas).
+
+**Elección: el B del libro.** Pierde ~0,5 dB más que el A en la banda, pero baja el
+fantasma 67 dB contra 43 y rechaza más de 30 dB hasta 5 GHz. El A vuelve a subir
+arriba de 4 GHz.
+
+**Lo que sigue (semana del 2026-11-30).** Repetir el Max Hold de la salida del VCO con el
+filtro, para ver cuánto baja el 2º armónico, y el zero span, para ver cuánto ancho de
+banda útil se pierde en el tope.
+
+Las mediciones de filtros se dan por cerradas (no se midió S22, ni arriba de 5 GHz,
+ni la repetibilidad).
+
+## 7. Pendientes
 
 - MEEP terminado (A y B recortada, 2026-11-10). `meep/progreso_meep.py` abre una ventana
   con la barra de progreso de la cola. El `mpirun` es MPICH, no lleva `--allow-run-as-root`.
 - Opcional: MEEP a 12–16 px/mm para cerrar la diferencia de ~10 % con openEMS.
 - Capítulo preliminar de la tesis escrito (2026-11-10): `redaccion/filtro_rf.tex`
   (`ch:filtro_rf`, después del capítulo del VCO). Figuras con `figuras_tesis.py` →
-  `redaccion/figuras/filtro_rf/`.
-- Esquinas de εr (4,2 y 4,8).
-- Margen de recorte de los stubs del A: cuántos MHz sube cada cero por milímetro
-  recortado, sacado de la simulación.
-- Placa en KiCad con A, B, una línea de paso de 50 Ω del mismo largo (para restar
-  conectores y línea) y un resonador λ/4 de prueba para medir el εr de la tirada.
-- Medición con el tracking generator del SSA3032X (hasta 3,2 GHz) o el VNA.
+  `redaccion/figuras/filtro_rf/`. Las mediciones se agregaron el 2026-11-27.
+- Max Hold y zero span con el filtro B en el sistema.
 - Confirmar con `simulaciones_meep/armonicos/` cuánto atenúa la ventana de Hann el
   armónico que se escapa por debajo de 2,35 GHz.
 
@@ -411,5 +459,6 @@ valores no cambiaron.
 | `openems/cola.py` | corre la lista de trabajos de a uno, con tope de 2 h, log en `resultados/<corrida>/log.txt` y estado en `cola_estado.txt` |
 | `openems/dashboard.py` → `dashboard.html` | dashboard acumulativo de todas las corridas |
 | `meep/simular_filtro_meep.py`, `meep/cola_meep.py` | lo mismo en MEEP (WSL, MPI) |
+| `mediciones/` | las mediciones con la FieldFox, su `LEEME.md` y `graficar_mediciones.py` |
 
 Los datos pesados de openEMS quedan en `D:\sim_filtro`, fuera del repo.
