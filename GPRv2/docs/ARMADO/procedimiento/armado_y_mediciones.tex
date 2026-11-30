@@ -1,0 +1,934 @@
+% ============================================================================
+% Procedimiento de armado y mediciones finales del GPR FMCW (GPR-AR-001)
+% Mismo formato que el Master Procedure del TP1 de Compatibilidad
+% Electromagnetica: secuencia de bloques, un anexo por bloque y el as run para
+% imprimir y completar a mano. Las figuras estan en figuras/.
+% Compilar con pdfLaTeX (dos veces, por el indice).
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds,patterns}
+\usepackage{subcaption}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figuras/}}
+
+% ---------------------------------------------------------------- datos ----
+\newcommand{\codigo}{GPR-AR-001}
+\newcommand{\version}{1.0}
+\newcommand{\fecha}{1 de diciembre de 2026}
+
+% Valor que hay que confirmar en el banco
+\newcommand{\pendiente}[1]{\textcolor{red}{[#1]}}
+\newcommand{\casilla}{\rule{0pt}{4.2ex}}
+
+% Cierre de cada anexo: resultado, criterio de pasa y que hacer si falla
+\newcommand{\criterio}[3]{%
+  \par\medskip\noindent
+  \begin{tabular}{@{}p{2.2cm}p{14.0cm}@{}}
+    \toprule
+    Resultado & #1 \\
+    Pasa si   & #2 \\
+    Si falla  & #3 \\
+    \bottomrule
+  \end{tabular}\par\medskip}
+
+% Elementos del as run
+\newcommand{\caja}{\framebox[0.95em]{\rule{0pt}{0.55em}}}
+\newcommand{\campo}[1]{\underline{\hspace{#1}}}
+\newcommand{\lineas}[1]{\par\vspace{3mm}\foreach \n in {1,...,#1}{\noindent\rule{\linewidth}{0.3pt}\par\vspace{6mm}}}
+\newenvironment{tildes}{\begin{itemize}[label=\caja, itemsep=4pt, leftmargin=1.8em]}{\end{itemize}}
+\newcommand{\cierreasrun}{%
+  \par\vspace{5mm}\noindent
+  Resultado \quad \caja~Pasa \quad \caja~Falla \hfill Hora \campo{2cm} \quad Iniciales \campo{3cm}
+  \par\vspace{5mm}\noindent Desvíos y observaciones
+  \lineas{3}}
+
+% Checklist del as run: paso, valor esperado, medido, cumple, no cumple, notas
+\newenvironment{chequeo}{%
+  \par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}%
+  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{4.0cm}>{\rule[-1.4ex]{0pt}{4.2ex}}p{1.9cm}ccp{2.4cm}@{}}
+    \toprule
+    Paso & Valor esperado & Medido & Cumple & No cumple & Notas \\
+    \midrule \endhead
+    \bottomrule \endfoot}%
+  {\end{longtable}\endgroup}
+
+% Planilla de capturas: id, archivo, hora, distancia o altura, configuracion
+\newcommand{\filacaptura}[2]{#1 & #2 & & & & \\ \midrule}
+\newenvironment{planilla}{%
+  \par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.5}%
+  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}p{4.6cm}>{\rule[-1.6ex]{0pt}{4.6ex}}p{4.2cm}p{1.2cm}p{1.5cm}p{3.6cm}@{}}
+    \toprule
+    Id & Configuración & Archivo & Hora & d o h & Observaciones \\
+    \midrule \endhead
+    \bottomrule \endfoot}%
+  {\end{longtable}\endgroup}
+
+% Estilos de TikZ
+\tikzset{
+  caja/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt, font=\footnotesize, fill=white},
+  rf/.style={caja, fill=orange!12},
+  dig/.style={caja, fill=blue!10},
+  ali/.style={caja, fill=green!12},
+  ins/.style={caja, fill=gray!15},
+  flecha/.style={-{Latex[length=2mm]}, thick},
+  cruce/.style={-{Latex[length=2mm]}, thick, dashed, red!70!black},
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small \codigo{} -- Armado y mediciones finales del GPR}
+\rhead{\small Versión \version}
+\cfoot{\small \thepage}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\begin{document}
+
+% ============================================================== caratula ====
+\begin{titlepage}
+  \centering
+  \vspace*{0.5cm}
+  \includegraphics[width=0.55\textwidth]{logo_fiuba.png}\par
+  \vspace{0.8cm}
+  {\large Universidad de Buenos Aires -- Facultad de Ingeniería\par}
+  {\large Trabajo Profesional de Ingeniería Electrónica\par}
+  \vspace{1.6cm}
+  {\Large PROCEDIMIENTO Y AS RUN\par}
+  \vspace{0.3cm}
+  {\LARGE \bfseries Armado y mediciones finales\par}
+  \vspace{0.6cm}
+  {\Large Radar de penetración terrestre (GPR) FMCW\par}
+  \vspace{0.8cm}
+  {\large Código: \textbf{\codigo} \qquad Versión: \textbf{\version}\par}
+  \vfill
+  \begin{tabular}{ll}
+    \toprule
+    Autores   & Martín Ledesma \\
+              & Santiago Mogica \\
+    Lugar     & Laboratorio de la FIUBA y plaza \\
+    Fecha     & \fecha \\
+    \bottomrule
+  \end{tabular}
+  \vspace{1cm}
+\end{titlepage}
+
+\section*{Control de versiones}
+\begin{tabular}{@{}llp{10cm}@{}}
+  \toprule
+  Versión & Fecha & Cambios \\
+  \midrule
+  1.0 & 30 de noviembre de 2026 & Primera emisión, para la jornada del \fecha. \\
+  \bottomrule
+\end{tabular}
+
+\section*{Participantes}
+\begin{tabular}{@{}lp{10cm}@{}}
+  \toprule
+  Persona & Función \\
+  \midrule
+  Martín Ledesma  & Armado, mediciones y registro. Sin roles fijos. \\
+  Santiago Mogica & Armado, mediciones y registro. Sin roles fijos. \\
+  \bottomrule
+\end{tabular}
+
+\newpage
+\tableofcontents
+\newpage
+
+% ============================================================================
+\section*{Cómo usar este documento}
+
+Este procedimiento ordena la jornada en diez bloques, del~0 al~9. Cada bloque tiene su anexo con los pasos, las precauciones, lo que se espera ver y el criterio para seguir. El anexo~\ref{an:asrun} es el \emph{as run}, la parte que se imprime y se va tildando durante la jornada.
+
+Las mediciones siguen una regla, que es \textbf{cambiar una sola cosa por vez} respecto de una configuración base. Así cada medición contesta una pregunta concreta y no hace falta probar todas las combinaciones.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[node distance=4mm and 6mm]
+    \node[caja, minimum width=5.4cm] (b0) {0. Antes de salir};
+    \node[caja, minimum width=5.4cm, below=of b0] (b1) {1. Armado de la planta baja};
+    \node[caja, minimum width=5.4cm, below=of b1] (b2) {2. Chequeos eléctricos de la planta baja};
+    \node[caja, minimum width=5.4cm, below=of b2] (b3) {3. Espectro y \emph{zero span}};
+    \node[caja, minimum width=5.4cm, below=of b3] (b4) {4. Armado del primer piso};
+    \node[caja, minimum width=5.4cm, right=12mm of b0] (b5) {5. Sistema completo con el powerbank};
+    \node[caja, minimum width=5.4cm, below=of b5] (b6) {6. Primera puesta en marcha de GPRv3};
+    \node[caja, minimum width=5.4cm, below=of b6] (b7) {7. Radar en el laboratorio};
+    \node[caja, minimum width=5.4cm, below=of b7] (b8) {8. Plaza};
+    \node[caja, minimum width=5.4cm, below=of b8] (b9) {9. Cierre y registro};
+    \foreach \a/\b in {b0/b1,b1/b2,b2/b3,b3/b4,b5/b6,b6/b7,b7/b8,b8/b9} \draw[flecha] (\a) -- (\b);
+    \draw[flecha] (b4.east) -- ++(6mm,0) |- (b5.west);
+    \node[font=\scriptsize, text=red!70!black, align=left, right=2mm of b6.east, anchor=west] {si GPRv3 no anda,\\se arregla antes\\de seguir};
+  \end{tikzpicture}
+  \caption{Secuencia de la jornada. Un bloque que no pasa no deja seguir con el siguiente.}
+  \label{fig:secuencia}
+\end{figure}
+
+% ============================================================================
+\section{Objeto y alcance}
+
+El objeto de este procedimiento es dejar el radar armado como producto terminado, con todo lo que lo hace funcionar adentro de la carcasa, y medir de forma ordenada qué aporta cada una de las mejoras que se le fueron agregando.
+
+\begin{itemize}
+  \item Equipo bajo prueba, el GPR FMCW de 983 a 1999~MHz con el generador de triangular propio (LM324), la cadena de RF heredada, el filtro de RF B (orden~7, del libro), el pasabajos de banda base, el PCM1808 y el ESP32-C3 con el firmware de GPRv3.
+  \item Lo que se compara es con y sin filtro de RF, con y sin pasabajos de banda base, cables RG-213 nuevos contra RG-58 viejos, caja abierta contra cerrada y distintas distancias de la placa.
+  \item También se repiten el \emph{Max Hold} y el \emph{zero span} de la salida del VCO del 02-11 y del 06-11, ahora con el filtro, para ver cuánto baja el segundo armónico y cuánto ancho de banda útil se pierde.
+  \item Al final se prueba el radar en una plaza, mirando hacia el suelo.
+\end{itemize}
+
+Queda \textbf{fuera de esta jornada} la medición con \emph{barrel} (antena transmisora unida a la receptora por cable), porque no hay atenuadores. Sin un atenuador de al menos 30~dB la potencia del PA entra directo al LNA y al mezclador y puede romperlos. Por el mismo motivo tampoco se mide la curva del barrido con un retardo conocido.
+
+% ============================================================================
+\section{Equipamiento}
+
+\subsection{Instrumentos}
+
+\begin{itemize}
+  \item Analizador de espectro Siglent SSA3032X, hasta 3,2~GHz, con su disparo externo (\emph{EXT TRIG}).
+  \item Osciloscopio (Tektronix TBS1102B, el de la medición buena de la triangular) con dos puntas.
+  \item Multímetro.
+  \item FieldFox N9923A, solo si hace falta revisar un cable o el filtro.
+  \item tinySA, \textbf{nunca} a la salida del PA (no aguanta esa potencia).
+  \item Notebook con el venv \texttt{gpr-win}, el repositorio actualizado y GPRv3.
+\end{itemize}
+
+\subsection{Herramientas y materiales}
+
+La lista para tildar al salir está en el bloque~0 del as run. Lo comprado está en \texttt{lista\_ferreteria.pdf}, en la carpeta \texttt{GPRv2/docs/ARMADO}.
+
+\subsection{Configuración base}
+
+Todas las mediciones del radar parten de esta configuración y cambian una sola cosa por vez.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Filtro de RF & B (orden~7, del libro), cortado y con SMA a 90°, antes del splitter \\
+    Pasabajos de banda base & Puesto \\
+    Cables de las bocinas & RG-213 de 1~m \\
+    Caja & Cerrada, con el primer piso y la tapa \\
+    Alimentación & Powerbank \\
+    Generador & LM324, pote en $\sim$100~ms \\
+    Software & GPRv3, 12\,000 muestras/s, las dos rampas \\
+    Blanco & Placa metálica a 1,00~m de la boca de las bocinas \\
+    \bottomrule
+  \end{tabular}
+  \caption{Configuración base.}
+  \label{tab:base}
+\end{table}
+
+% ============================================================================
+\section{Precauciones}\label{sec:precauciones}
+
+\begin{itemize}
+  \item \textbf{Potencia del PA.} La salida del PA da unos $+24$~dBm. No se conecta a la tinySA ni a ninguna entrada que no lo soporte. En el SSA3032X se usa nivel de referencia $+30$~dBm con el atenuador interno en automático (50~dB), como el 02-11.
+  \item \textbf{Nunca unir la salida de TX con la entrada de RX} sin un atenuador de al menos 30~dB. Satura o rompe el LNA y el mezclador.
+  \item \textbf{No dejar la salida del PA abierta con el equipo prendido.} Antes de prender, la salida tiene que tener su carga (la bocina, el analizador o la cadena). Se apaga antes de cambiar conexiones de RF.
+  \item \textbf{Exposición.} Con el equipo transmitiendo, nadie se queda a menos de 50~cm del frente de la bocina transmisora.
+  \item \textbf{Interferencia.} El radar barre de 1 a 2~GHz con $\sim$250~mW y pisa bandas de celulares. Se transmite solo mientras se mide, apuntando a la placa, a la pared o al suelo.
+  \item \textbf{Conectores.} Los SMA se ajustan con la mano o la llave de 8~mm sin girar el cable. Los SMA a 90° del filtro son frágiles y no se usan como manija.
+  \item \textbf{ESD.} Tocar la chapa antes de manipular el ESP32 y el PCM1808.
+  \item \textbf{Masa.} La chapa (digital) y la cinta (RF y analógico) se unen en un solo punto. Una segunda unión por un tornillo o un separador metálico arma un lazo de masa.
+  \item \textbf{Calor.} El PA calienta. Se revisa al tacto después de 10~min de funcionamiento.
+  \item \textbf{Registro.} Ninguna medición se da por hecha sin su archivo anotado en la planilla de capturas.
+\end{itemize}
+
+% ============================================================================
+\section{Secuencia}\label{sec:secuencia}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}c>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+  \toprule
+  & Bloque & Resultado & Pasa si \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  0 & Antes de salir (anexo~\ref{an:b0}) & Bolso completo y notebook lista & Todo tildado \\ \addlinespace
+  1 & Armado de la planta baja (anexo~\ref{an:b1}) & Cadena de RF y analógica montada sobre la cinta & Todo fijo, cinta continua \\ \addlinespace
+  2 & Chequeos eléctricos de la planta baja (anexo~\ref{an:b2}) & Tensiones, triangular y salida del $\times 4{,}95$ medidas & Valores dentro de lo esperado y sin recorte \\ \addlinespace
+  3 & Espectro y \emph{zero span} (anexo~\ref{an:b3}) & Trazas E1 a E4 & El filtro baja el segundo armónico desde 2,25~GHz y la banda útil llega a 1,99~GHz \\ \addlinespace
+  4 & Armado del primer piso (anexo~\ref{an:b4}) & Chapa, ESP32, PCM1808 y powerbank montados & Una sola unión de masa entre pisos \\ \addlinespace
+  5 & Sistema completo con el powerbank (anexo~\ref{an:b5}) & Equipo andando con el powerbank & No se apaga en 5~min y nada calienta de más \\ \addlinespace
+  6 & Primera puesta en marcha de GPRv3 (anexo~\ref{an:b6}) & Radargrama estable & Sin \texttt{SIN SYNC}, desbordes en 0 y jitter de decenas de µs \\ \addlinespace
+  7 & Radar en el laboratorio (anexo~\ref{an:b7}) & Capturas R1 a R6 & Cada captura con su archivo y su escena vacía \\ \addlinespace
+  8 & Plaza (anexo~\ref{an:b8}) & Capturas P1 a P4 & Cada captura con su altura medida \\ \addlinespace
+  9 & Cierre y registro (anexo~\ref{an:b9}) & Carpeta con todo & Archivos copiados y planilla completa \\
+\end{longtable}
+\endgroup
+
+\paragraph{Prioridades.} Si no alcanza el tiempo, lo imprescindible es E3, E4, R1 y R3. Le siguen R5 y P1 a P3. Lo demás es deseable.
+
+% ============================================================================
+\clearpage
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+
+\section{Bloque 0. Antes de salir}\label{an:b0}
+
+\begin{itemize}
+  \item En la notebook:
+    \begin{itemize}
+      \item \texttt{git pull};
+      \item \texttt{GPRv3/verificar.bat}, que corre 58 comprobaciones sin hardware;
+      \item \texttt{GPRv3/simular.bat}, para ver que la ventana abre;
+      \item \texttt{GPRv3/compilar.bat}, y si se puede cargar el firmware en el ESP32 en casa con \texttt{compilar.bat COMx}.
+    \end{itemize}
+  \item Cargar el powerbank y la notebook.
+  \item Imprimir el as run.
+  \item Armar el bolso con la lista del as run (bloque~0).
+\end{itemize}
+
+\criterio{Bolso completo y notebook lista.}{Todo lo del bloque~0 del as run está tildado.}{Lo que falte se anota y se resuelve en el laboratorio antes del bloque~1.}
+
+% ============================================================================
+\section{Bloque 1. Armado de la planta baja}\label{an:b1}
+
+En la planta baja va todo lo de RF y lo analógico, sobre un plano de masa de cinta de cobre. Arriba, en el primer piso de chapa, va lo que está después del pasabajos de banda base (PCM1808 y ESP32) y el powerbank (figura~\ref{fig:pisos}).
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[node distance=3mm and 4mm]
+    % primer piso
+    \node[dig] (pcm) {PCM1808};
+    \node[dig, right=of pcm] (esp) {ESP32-C3};
+    \node[ali, right=10mm of esp] (pb) {Powerbank\\LED e interruptor};
+    \node[ins, right=8mm of pb] (usb) {USB a la\\notebook};
+    \begin{scope}[on background layer]
+      \node[draw, fill=blue!4, rounded corners, inner sep=5mm, fit=(pcm)(esp)(pb)(usb),
+            label={[font=\small\bfseries]above:Primer piso, chapa (masa digital)}] (piso1) {};
+    \end{scope}
+    % planta baja
+    \node[rf, below=26mm of pcm, xshift=-6mm] (gen) {Generador\\LM324};
+    \node[rf, right=of gen] (amp) {Amplificador\\$\times 4{,}95$};
+    \node[rf, right=of amp] (vco) {VCO};
+    \node[rf, right=of vco] (pa) {PA};
+    \node[rf, right=of pa, fill=red!15] (fil) {Filtro\\RF B};
+    \node[rf, right=of fil] (at) {Atenuador\\3~dB};
+    \node[rf, right=of at] (spl) {Splitter};
+    \node[rf, below=12mm of spl] (mix) {Mezclador};
+    \node[ins, right=8mm of spl] (ntx) {N TX};
+    \node[rf, right=6mm of mix] (lna) {LNA};
+    \node[ins, right=6mm of lna] (nrx) {N RX};
+    \node[rf, left=8mm of mix] (pbb) {Pasabajos\\banda base};
+    \node[ali, below=12mm of amp] (boost) {Boost y\\reguladores};
+    \begin{scope}[on background layer]
+      \node[draw, fill=orange!5, rounded corners, inner sep=5mm, fit=(gen)(spl)(mix)(boost)(nrx)(ntx),
+            label={[font=\small\bfseries]below:Planta baja, cinta de cobre (masa de RF y analógica)}] (piso0) {};
+    \end{scope}
+    \foreach \a/\b in {gen/amp,amp/vco,vco/pa,pa/fil,fil/at,at/spl} \draw[flecha] (\a) -- (\b);
+    \draw[flecha] (spl) -- (ntx);
+    \draw[flecha] (spl) -- node[right, font=\scriptsize]{LO} (mix);
+    \draw[flecha] (nrx) -- (lna);
+    \draw[flecha] (lna) -- (mix);
+    \draw[flecha] (mix) -- (pbb);
+  \end{tikzpicture}}
+
+  \vspace{4mm}
+  \small
+  \begin{tabular}{@{}p{2.6cm}p{6.4cm}p{6.6cm}@{}}
+    \toprule
+    Qué cruza entre pisos & De dónde a dónde & Cómo \\
+    \midrule
+    Batido & Salida del pasabajos de banda base $\to$ PCM1808 & Par trenzado, masa solo del lado del PCM1808 \\
+    Sync & Generador $\to$ GPIO10 del ESP32 & Par trenzado \\
+    5~V & Powerbank $\to$ boost & Cable de ida y vuelta trenzado \\
+    Masa estrella & Chapa $\leftrightarrow$ cinta & Un solo cable, con terminal de ojal \\
+    \bottomrule
+  \end{tabular}
+  \caption{Qué va en cada piso y qué cruza entre pisos. Lo único que cruza es lo de la tabla, cada cosa por un pasacable de goma.}
+  \label{fig:pisos}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{soportes.png}
+  \caption{Cómo tiene que quedar la estructura. Las cruces de 18~mm levantan lo de la planta baja y abrazan el cruce de dos canaletas. Las columnas M (sobre una canaleta) y X (en el cruce de dos) tienen 55~mm y sostienen la chapa del primer piso, atornillada desde arriba.}
+  \label{fig:soportes}
+\end{figure}
+
+\paragraph{Pasos.}
+\begin{enumerate}
+  \item Limpiar el piso de la caja y pegar la cinta de cobre en tiras con un solapamiento de 5~mm o más. Soldar o atornillar las uniones entre tiras (con la cinta de aluminio común no conduce el adhesivo).
+  \item Medir continuidad de punta a punta de la cinta.
+  \item Ubicar las cruces en las canaletas y probar que calcen antes de pegar nada.
+  \item Cortar los tacos de madera de 10~mm, agujerearlos con mecha de 2~mm y pegarlos con doble faz donde van los módulos y las placas. No atornillar a través de la cinta.
+  \item Montar la cadena de RF en el orden de la figura~\ref{fig:pisos}, con el filtro B antes del atenuador y del splitter. Los Mini-Circuits van con M2 o con autorroscantes de 2~mm.
+  \item Montar el generador, el amplificador $\times 4{,}95$, el boost con sus reguladores y el pasabajos de banda base.
+  \item Conectar los pasamuros N de TX y RX con los latiguillos.
+  \item Unir la masa de cada módulo de RF a la cinta. Las carcasas de los Mini-Circuits y las mallas de los coaxiles ya unen las masas de RF entre sí.
+  \item Sacar una foto de la planta baja terminada.
+\end{enumerate}
+
+\criterio{Planta baja montada.}{Nada se mueve al inclinar la caja, la cinta es continua y el filtro B está entre el PA y el splitter.}{Rehacer la fijación o la unión de la cinta antes de medir.}
+
+% ============================================================================
+\section{Bloque 2. Chequeos eléctricos de la planta baja}\label{an:b2}
+
+Sin la chapa puesta, para tener acceso. Con fuente de laboratorio o con el powerbank, y con las bocinas o una carga en TX antes de prender.
+
+\paragraph{Lo que se espera.}
+\begin{itemize}
+  \item Triangular de 0,12 a 3,06~V, con período de $\sim$100~ms (99,95~ms el 06-11), subida de $\sim$50,5~ms y bajada de $\sim$49,4~ms. El sync sube en la bajada de la triangular y su nivel alto es de $\sim$2,63~V.
+  \item Salida del amplificador, $V_\text{osc} = 4{,}949\,V_\text{in} + 0{,}055$. Con la triangular de 0,12 a 3,06~V da de 0,65 a 15,2~V. Se mira si el tope se aplana (la hipótesis del recorte en $\sim$1991~MHz del Max Hold del 02-11).
+  \item Tensiones del boost y de los reguladores con su valor nominal \pendiente{anotar los nominales de la placa}.
+\end{itemize}
+
+\criterio{Tensiones, triangular y salida del $\times 4{,}95$ medidas y anotadas.}{Tensiones a $\pm 5$\,\% del nominal, triangular dentro de $\pm 0{,}1$~V y $\pm 5$~ms de lo esperado, sync con alto mayor que 2,48~V y salida del $\times 4{,}95$ sin tope plano.}{Corregir antes de seguir. Si el $\times 4{,}95$ recorta, se anota el nivel en que lo hace y se sigue (afecta a la banda, no al resto de la jornada).}
+
+% ============================================================================
+\section{Bloque 3. Espectro y \emph{zero span}}\label{an:b3}
+
+Se hace antes de poner la chapa, mientras la cadena está accesible. Repite el Max Hold del 02-11 (figura~\ref{fig:ref_maxhold}) y el zero span del 06-11 (figura~\ref{fig:ref_zerospan}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[node distance=4mm and 6mm]
+    \node[rf] (vco) {VCO};
+    \node[rf, right=of vco] (pa) {PA};
+    \node[rf, right=of pa, fill=red!15] (fil) {Filtro B};
+    \node[rf, right=of fil] (at) {3~dB y\\splitter};
+    \node[ins, below=14mm of pa] (ssa) {SSA3032X\\RF IN};
+    \node[ins, left=12mm of ssa] (trig) {SSA3032X\\EXT TRIG};
+    \node[rf, left=12mm of vco] (gen) {Generador};
+    \draw[flecha] (gen) -- (vco); \draw[flecha] (vco) -- (pa); \draw[flecha] (pa) -- (fil); \draw[flecha] (fil) -- (at);
+    \node[font=\scriptsize, above=1mm of vco] {E1};
+    \node[font=\scriptsize, above=1mm of pa] {E2};
+    \node[font=\scriptsize, above=1mm of fil] {E3, E4};
+    \draw[cruce] (vco.south) -- (ssa.north west);
+    \draw[cruce] (pa.south) -- (ssa.north);
+    \draw[cruce] (fil.south) -- (ssa.north east);
+    \draw[cruce] (gen.south) |- node[pos=0.25, left, font=\scriptsize]{sync} (trig.west);
+  \end{tikzpicture}
+  \caption{Puntos de medición del bloque~3. Se mide de a uno, desconectando el módulo siguiente y llevando esa salida al SSA3032X. El sync va al disparo externo para el zero span.}
+  \label{fig:b3}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{@{}cp{3.3cm}p{5.0cm}p{5.6cm}@{}}
+    \toprule
+    Id & Dónde & Configuración & Pregunta \\
+    \midrule
+    E1 & Salida del VCO & 0,8 a 3,2~GHz, RBW 1~MHz, Max Hold, ref $+30$~dBm, atenuación auto & ¿Es igual que el 02-11? \\
+    E2 & Salida del PA, sin filtro & Igual que E1 & ¿El PA agrega armónicos? ¿Cuánto da la fundamental? \\
+    E3 & Salida del filtro B & Igual que E1 & ¿Cuánto baja el segundo armónico? \\
+    E4 & Salida del filtro B & Zero span, disparo externo en el flanco de bajada del sync, barrido 100~ms, RBW 1~MHz & ¿Hasta dónde llega la banda útil? \\
+    \bottomrule
+  \end{tabular}
+  \caption{Mediciones del bloque~3.}
+\end{table}
+
+\paragraph{Zero span (E4).} Una traza por frecuencia, en 1000, 1250, 1500, 1750, 1900, 1950, 1975 y 1990~MHz. En cada una aparece un pulso en la subida y otro en la bajada. Se guarda cada traza y se compara el instante y el nivel con el 06-11.
+
+\paragraph{Lo que se espera.}
+\begin{itemize}
+  \item E1, fundamental de 983 a 1999~MHz entre $-2$ y $+2$~dBm y segundo armónico entre $-6$ y $-12$~dBc desde $\sim$1970~MHz.
+  \item E3 contra E2, pérdida en la banda de 0,4 a 0,6~dB hasta 1,5~GHz, $\sim$2~dB en 1,9~GHz y $\sim$3,8~dB en 1,99~GHz (medición del filtro con el FieldFox, figura~\ref{fig:ref_filtros}).
+  \item E3, el segundo armónico baja 30~dB o más desde 2,25~GHz. Entre 1,97 y 2,2~GHz solo baja en parte, porque ahí el filtro todavía está en su flanco.
+  \item E4, los pulsos caen en los mismos instantes que el 06-11 ($\pm 0{,}3$~ms). El filtro no mueve la frecuencia, solo el nivel.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{ref_vco_maxhold.png}
+  \caption{Referencia de E1, Max Hold de la salida del VCO del 02-11.}
+  \label{fig:ref_maxhold}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{ref_zerospan.png}
+  \caption{Referencia de E4, zero span del 06-11 sin filtro.}
+  \label{fig:ref_zerospan}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{ref_filtros.png}
+  \caption{Filtros A y B medidos con el FieldFox. El B cortado (verde, trazo lleno) es el que se monta.}
+  \label{fig:ref_filtros}
+\end{figure}
+
+\criterio{Trazas E1 a E4 guardadas en el pendrive.}{El segundo armónico de E3 queda 30~dB o más por debajo del de E2 desde 2,25~GHz, y en E4 la banda llega a 1,99~GHz con menos de 4~dB de caída.}{Revisar que el filtro sea el B y esté bien conectado, y repetir. Si la caída en el tope pasa de 6~dB, se anota y se sigue, porque se puede recortar la rampa en el software.}
+
+% ============================================================================
+\section{Bloque 4. Armado del primer piso}\label{an:b4}
+
+\begin{enumerate}
+  \item Ubicar las cuatro columnas y presentar la chapa. Atornillar con fresados M3 y tuerca si el agujero de la columna es pasante, o con autorroscantes fresados si es ciego.
+  \item Pegar o atornillar los tacos de madera del primer piso y montar el PCM1808 y el ESP32 con autorroscantes y arandela. Sin separadores metálicos.
+  \item Fijar el powerbank (precintos a la chapa o tope de madera). No tiene que moverse al inclinar la caja.
+  \item Pasar los cables entre pisos por los pasacables de goma, a saber el batido en par trenzado (malla o masa solo del lado del PCM1808), el sync y los 5~V.
+  \item Hacer la masa estrella con un solo cable, terminal de ojal y arandela estrella, de la chapa a la cinta, cerca del pasabajos de banda base.
+  \item Montar el LED, el interruptor y la entrada de carga en la pared, y sacar el USB del ESP32 hacia la notebook.
+  \item Sacar una foto del primer piso terminado.
+\end{enumerate}
+
+\criterio{Primer piso montado.}{Con la masa estrella desconectada, entre la chapa y la cinta no hay continuidad (o lo que pongan las mallas). Con la masa estrella puesta, hay continuidad.}{Buscar el tornillo o el separador que une los pisos por otro lado y aislarlo.}
+
+% ============================================================================
+\section{Bloque 5. Sistema completo con el powerbank}\label{an:b5}
+
+\begin{enumerate}
+  \item Con las bocinas conectadas y apuntando a la pared, prender con el interruptor. El LED tiene que encender.
+  \item Medir los 5~V del powerbank con el equipo andando y las tensiones del boost.
+  \item Dejarlo 5~min andando. El powerbank no se tiene que apagar solo.
+  \item Tocar el PA a los 10~min. Tibio está bien. Si quema, se anota.
+\end{enumerate}
+
+\criterio{Equipo andando con el powerbank.}{No se apaga en 5~min, las tensiones siguen dentro de $\pm 5$\,\% y nada calienta de más.}{Si el powerbank se apaga, medir con fuente de laboratorio y anotarlo. Si el PA quema, apagar y revisar su disipación antes de seguir.}
+
+% ============================================================================
+\section{Bloque 6. Primera puesta en marcha de GPRv3}\label{an:b6}
+
+GPRv3 nunca corrió en la placa (\texttt{GPRv3/README.md}, ``Primera vez en el banco''). Si algo no anda, se trabaja hasta que ande antes de pasar al bloque~7.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{gprv3_ventana.png}
+  \caption{La ventana de GPRv3 con el banco sintético (\texttt{simular.bat}). Con la placa tiene que verse igual, con el panel y el radargrama andando.}
+\end{figure}
+
+\paragraph{Pasos.}
+\begin{enumerate}
+  \item Cargar el firmware con \texttt{GPRv3/compilar.bat COMx} y abrir \texttt{GPRv3/vivo.bat}.
+  \item Mirar que no aparezcan \texttt{SIN SYNC} ni \texttt{LA PLACA NO CONTESTA}.
+  \item Si aparece \texttt{SIN SYNC}, medir el sync en el pin del ESP32. El firmware lo espera en GPIO10 y el alto tiene que pasar 2,475~V.
+  \item Panel, Tprf del generador, subida $\sim$1~ms más larga que la bajada, \texttt{descartadas} y \texttt{bytes malos} quietos, y \texttt{desbordes} y \texttt{descartados} de la placa en~0.
+  \item \texttt{jitter} de decenas de µs. Si salta de a $\sim$5~ms, el instante de bloque está mal asignado.
+  \item Con la placa a 1~m, si los picos salen anchos y bajos, cambiar \texttt{SYNC\_ALTO\_ES\_BAJADA} en \texttt{config.py}.
+  \item Anotar \texttt{pico subida $-$ bajada}. Si no es cercano a cero, usar el botón que ajusta el retardo solo, con la escena quieta.
+  \item Calibrar la distancia con la placa a 1,00~m (la calibración de GPRv2 no se hereda).
+\end{enumerate}
+
+\criterio{GPRv3 andando con la placa.}{Sin carteles rojos, desbordes en~0, jitter de decenas de µs y el pico de la placa angosto y estable.}{Trabajar hasta que ande. Como último recurso, medir con GPRv2 (firmware de \texttt{GPRv2/firmware/adquisicion} y \texttt{vivo\_rapido}) y anotarlo.}
+
+% ============================================================================
+\section{Bloque 7. Radar en el laboratorio}\label{an:b7}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \draw[fill=gray!15, rounded corners] (0,0) rectangle (2.4,1.6) node[midway, align=center, font=\footnotesize]{Caja\\del radar};
+    \draw[thick] (2.4,1.2) -- (3.6,1.6); \draw[thick] (2.4,0.4) -- (3.6,0.0);
+    \draw[fill=orange!15] (3.6,1.9) -- (4.4,1.6) -- (4.4,2.6) -- (3.6,2.3) -- cycle;
+    \draw[fill=orange!15] (3.6,-0.3) -- (4.4,-0.6) -- (4.4,0.4) -- (3.6,0.1) -- cycle;
+    \node[font=\scriptsize] at (4.0,2.85) {TX};
+    \node[font=\scriptsize] at (4.0,-0.85) {RX};
+    \draw[very thick] (8.2,-0.9) -- (8.2,2.9);
+    \node[font=\scriptsize, right] at (8.25,1.0) {placa};
+    \draw[<->] (4.4,1.0) -- node[above, font=\footnotesize]{$d$ (desde la boca)} (8.2,1.0);
+    \draw[pattern=north east lines, draw=none] (9.6,-0.9) rectangle (9.9,2.9);
+    \draw (9.6,-0.9) -- (9.6,2.9);
+    \node[font=\scriptsize, right] at (9.9,1.0) {pared};
+    \node[font=\scriptsize, align=center] at (3.0,-1.3) {cables RG-213 de 1~m\\(o RG-58 en R5)};
+  \end{tikzpicture}
+  \caption{Montaje del bloque~7. Bocinas a la altura de la placa y en paralelo, la placa perpendicular al eje, y la distancia medida con cinta métrica desde la boca de las bocinas.}
+  \label{fig:b7}
+\end{figure}
+
+Cada medición de placa va con su escena vacía, en la misma configuración y sin la placa, para el fondo. Se graban 20 a 30~s y se guardan la captura (PNG y CSV, tecla \texttt{s}) y el crudo (\texttt{grabar crudo}).
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{@{}cp{5.0cm}p{8.6cm}@{}}
+    \toprule
+    Id & Cambio respecto de la base & Pregunta \\
+    \midrule
+    R1 & Ninguno & La referencia final. Placa a 1,00~m y escena vacía \\
+    R2 & Caja abierta (sin tapa) & ¿Cambia la fuga interna? \\
+    R3 & Sin filtro de RF (barrel SMA en su lugar) & ¿El filtro baja el fantasma al doble de distancia? \\
+    R4 & Sin pasabajos de banda base (puente) & ¿El pasabajos baja el ruido y el alias? \\
+    R5 & Cables RG-58 viejos & ¿Cuánto pesan los cables? Un eco se corre una vez lo que agrega el cable y un fantasma, el doble \\
+    R6 & Placa a 0,70 y 1,20~m & Pendiente y offset contra el 28-09 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Mediciones del bloque~7, en este orden. Después de cada cambio se vuelve a la base.}
+\end{table}
+
+\paragraph{Orden.} R1 y R2 se hacen seguidas. Para R3 y R4 hay que abrir la caja y probablemente sacar la chapa (cuatro tornillos), así que se aprovecha la misma apertura. Después de R3 se vuelve a poner el filtro antes de R4.
+
+\paragraph{Lo que se espera.}
+\begin{itemize}
+  \item R1, el pico de la placa dominante y angosto, que se corre 10~cm cuando la placa se corre 10~cm (figura~\ref{fig:ref_placa} como referencia de GPRv2, en Hz).
+  \item R3 contra R1, sin filtro tiene que aparecer o subir un pico al doble de la distancia aparente de la placa y de la fuga.
+  \item R5, todos los picos se corren por el largo extra de los RG-58 (0,75~m aparentes por metro de cable con VF 2/3).
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{ref_placa_100cm.png}
+  \caption{Referencia, placa a 1~m con GPRv2 el 28-09 (pico en $\sim$510~Hz). En GPRv3 el eje cambia y hay que calibrar de nuevo.}
+  \label{fig:ref_placa}
+\end{figure}
+
+\criterio{Capturas R1 a R6 con sus archivos.}{Cada captura está en la planilla con su archivo, su configuración y su escena vacía.}{Repetir la captura. Si el pico de la placa no es estable, volver al bloque~6.}
+
+% ============================================================================
+\section{Bloque 8. Plaza}\label{an:b8}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \fill[brown!25] (-1,0) rectangle (7,-0.6);
+    \fill[gray!35] (-1,-1.4) rectangle (7,-1.8);
+    \node[font=\scriptsize] at (6.0,-0.3) {suelo};
+    \node[font=\scriptsize] at (6.0,-1.6) {cemento o roca};
+    \draw[<->] (1.7,-0.6) -- node[right, font=\scriptsize]{$\sim$20~cm?} (1.7,-1.4);
+    \draw[fill=orange!15] (2.2,1.3) -- (2.5,0.5) -- (3.1,0.5) -- (3.4,1.3) -- cycle;
+    \draw[fill=orange!15] (3.6,1.3) -- (3.9,0.5) -- (4.5,0.5) -- (4.8,1.3) -- cycle;
+    \node[font=\scriptsize] at (2.8,1.5) {TX}; \node[font=\scriptsize] at (4.2,1.5) {RX};
+    \draw[<->] (5.2,0.5) -- node[right, font=\footnotesize]{$h$} (5.2,0);
+    \draw[fill=gray!15, rounded corners] (2.6,2.0) rectangle (4.4,2.8) node[midway, font=\footnotesize]{caja};
+  \end{tikzpicture}
+  \caption{Montaje del bloque~8. Las bocinas miran al suelo y $h$ se mide desde la boca hasta el suelo.}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{@{}cp{5.4cm}p{8.2cm}@{}}
+    \toprule
+    Id & Qué & Pregunta \\
+    \midrule
+    P1 & Bocinas mirando al cielo & Fondo propio del radar, sin suelo \\
+    P2 & Mirando al suelo, $h = 30$~cm & La superficie y lo que haya abajo \\
+    P3 & Mirando al suelo, $h = 50$~cm & Lo que se corre 20~cm es el suelo, lo que no se mueve es interno \\
+    P4 & Como P2, en otro lugar (tierra o pasto contra baldosa) & ¿Cambia el eco de abajo? \\
+    \bottomrule
+  \end{tabular}
+  \caption{Mediciones del bloque~8.}
+\end{table}
+
+\paragraph{Precauciones.} Transmitir solo mientras se mide y siempre apuntando al suelo. Nadie frente a las bocinas. La notebook con batería cargada.
+
+\criterio{Capturas P1 a P4 con sus archivos.}{Cada captura tiene su altura medida y su lugar anotado.}{Repetir la captura.}
+
+% ============================================================================
+\section{Bloque 9. Cierre y registro}\label{an:b9}
+
+\begin{enumerate}
+  \item Apagar el equipo con el interruptor.
+  \item Copiar las trazas del SSA3032X del pendrive y las capturas y crudos de \texttt{GPRv3/datos/} a una carpeta con la fecha.
+  \item Fotografiar las páginas del as run y guardarlas en la misma carpeta.
+  \item Commit con todo (los crudos también, mirando el tamaño).
+\end{enumerate}
+
+\criterio{Carpeta completa.}{Están todas las trazas, capturas, crudos, fotos y el as run.}{Recuperar lo que falte antes de borrar nada de los equipos.}
+
+% ============================================================================
+\clearpage
+\section{As run}\label{an:asrun}
+
+Para imprimir y completar a mano durante la jornada.
+
+\subsection*{Datos de la jornada}
+
+\begin{tabular}{@{}lp{11cm}@{}}
+  Fecha \casilla & \campo{4cm} \\
+  Lugar \casilla & \campo{8cm} \\
+  Participantes \casilla & \campo{10cm} \\
+  Temperatura aproximada \casilla & \campo{2cm}~°C \\
+  Versión del firmware y commit \casilla & \campo{6cm} \\
+  Tprf del generador \casilla & \campo{2cm}~ms \\
+\end{tabular}
+
+\subsection*{Resumen}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\rule[-1.4ex]{0pt}{4.2ex}}c>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{5.0cm}cccp{2.2cm}@{}}
+  \toprule
+  & Bloque & Pasa si & Pasa & Falla & No se hizo & Hora \\
+  \midrule
+  0 & Antes de salir & Todo tildado & \caja & \caja & \caja & \\
+  1 & Planta baja & Todo fijo, cinta continua & \caja & \caja & \caja & \\
+  2 & Chequeos eléctricos & Tensiones, triangular y $\times 4{,}95$ bien & \caja & \caja & \caja & \\
+  3 & Espectro y zero span & Armónico $-30$~dB desde 2,25~GHz & \caja & \caja & \caja & \\
+  4 & Primer piso & Una sola unión de masa & \caja & \caja & \caja & \\
+  5 & Sistema con powerbank & 5~min sin apagarse & \caja & \caja & \caja & \\
+  6 & GPRv3 & Sin carteles, desbordes en 0 & \caja & \caja & \caja & \\
+  7 & Radar en el laboratorio & R1 a R6 registradas & \caja & \caja & \caja & \\
+  8 & Plaza & P1 a P4 registradas & \caja & \caja & \caja & \\
+  9 & Cierre & Carpeta completa & \caja & \caja & \caja & \\
+  \bottomrule
+\end{tabular}
+\endgroup
+
+% ----------------------------------------------------------------------------
+\clearpage
+\subsection*{Bloque 0. Antes de salir (anexo~\ref{an:b0})}
+
+\paragraph{Notebook.}
+\begin{tildes}
+  \item \texttt{git pull} hecho.
+  \item \texttt{GPRv3/verificar.bat} pasa las 58 comprobaciones.
+  \item \texttt{GPRv3/simular.bat} abre la ventana.
+  \item Firmware compilado (y cargado en el ESP32, si se pudo).
+  \item Notebook cargada, con el cargador.
+\end{tildes}
+
+\paragraph{Equipo.}
+\begin{tildes}
+  \item Caja con los pasamuros, columnas, cruces y la chapa.
+  \item Todos los módulos de RF, el filtro B y los latiguillos.
+  \item Generador, amplificador $\times 4{,}95$, boost y reguladores, pasabajos de banda base, PCM1808 y ESP32.
+  \item Powerbank cargado, LED, interruptor y entrada USB de carga.
+  \item Bocinas, cables RG-213 de 1~m y RG-58 viejos.
+  \item Placa metálica.
+  \item Barrel SMA (para reemplazar el filtro en R3) y puente para saltear el pasabajos de banda base (R4).
+  \item Cable USB del ESP32.
+\end{tildes}
+
+\paragraph{Materiales.}
+\begin{tildes}
+  \item Tornillería de la lista (tornillos, tuercas, arandelas, terminales de ojal).
+  \item Cinta de cobre y doble faz de espuma.
+  \item Listón de madera, pasacables de goma, precintos, termocontraíble, cable unipolar y resistencias.
+\end{tildes}
+
+\paragraph{Herramientas.}
+\begin{tildes}
+  \item Soldador, estaño, flux y malla desoldadora.
+  \item Pelacables, alicate, crimpeadora y encendedor.
+  \item Destornilladores Phillips y Allen de 2 y 3~mm, llaves de 4, 5,5 y 8~mm.
+  \item Taladro y mechas de 2, 2,2, 3,2 y 5~mm. Lima, cúter y marcador.
+  \item Cinta métrica.
+  \item Pendrive.
+  \item As run impreso y birome.
+\end{tildes}
+
+\par\vspace{3mm}\noindent
+Resultado \quad \caja~Pasa \quad \caja~Falla \hfill Hora \campo{2cm} \quad Iniciales \campo{3cm}
+\par\vspace{3mm}\noindent Faltantes \campo{13cm}
+
+% ----------------------------------------------------------------------------
+\clearpage
+\subsection*{Bloque 1. Armado de la planta baja (anexo~\ref{an:b1})}
+
+\begin{chequeo}
+  Cinta de cobre pegada, uniones soldadas o atornilladas & Solapamiento de 5~mm o más & & \caja & \caja & \\
+  Continuidad de punta a punta de la cinta & Menos de 1~$\Omega$ & \hfill $\Omega$ & \caja & \caja & \\
+  Cruces calzan en las canaletas & Sin juego & & \caja & \caja & \\
+  Tacos de madera pegados, sin perforar la cinta & Todos firmes & & \caja & \caja & \\
+  Cadena de RF montada en orden & VCO, PA, filtro B, 3~dB, splitter & & \caja & \caja & \\
+  Filtro B entre el PA y el splitter & Verificado & & \caja & \caja & \\
+  Generador, $\times 4{,}95$, boost y pasabajos de banda base montados & Firmes & & \caja & \caja & \\
+  Pasamuros N de TX y RX conectados & TX al splitter, RX al LNA & & \caja & \caja & \\
+  Masa de cada módulo a la cinta & Hecho & & \caja & \caja & \\
+  Foto de la planta baja & Sacada & & \caja & \caja & \\
+\end{chequeo}
+
+\cierreasrun
+
+% ----------------------------------------------------------------------------
+\clearpage
+\subsection*{Bloque 2. Chequeos eléctricos de la planta baja (anexo~\ref{an:b2})}
+
+\begin{chequeo}
+  Bocinas o carga conectadas en TX antes de prender & Conectadas & & \caja & \caja & \\
+  Tensión del boost 1 & \pendiente{nominal} $\pm 5$\,\% & \hfill V & \caja & \caja & \\
+  Tensión del boost 2 & \pendiente{nominal} $\pm 5$\,\% & \hfill V & \caja & \caja & \\
+  Alimentación del generador & 12~V $\pm 5$\,\% & \hfill V & \caja & \caja & \\
+  Alimentación del $\times 4{,}95$ & \pendiente{nominal} $\pm 5$\,\% & \hfill V & \caja & \caja & \\
+  Triangular, mínimo y máximo & 0,12 y 3,06~V, $\pm 0{,}1$~V & \hfill V & \caja & \caja & \\
+  Triangular, período & 100~ms $\pm 5$~ms & \hfill ms & \caja & \caja & \\
+  Subida y bajada & 50,5 y 49,4~ms & \hfill ms & \caja & \caja & \\
+  Sync, nivel alto & Más de 2,48~V ($\sim$2,63~V) & \hfill V & \caja & \caja & \\
+  Salida del $\times 4{,}95$, mínimo y máximo & 0,65 y 15,2~V & \hfill V & \caja & \caja & \\
+  Salida del $\times 4{,}95$, ¿tope plano? & Sin tope plano & & \caja & \caja & \\
+  Captura del osciloscopio guardada & Triangular y salida del $\times 4{,}95$ & & \caja & \caja & \\
+\end{chequeo}
+
+\cierreasrun
+
+% ----------------------------------------------------------------------------
+\clearpage
+\subsection*{Bloque 3. Espectro y zero span (anexo~\ref{an:b3})}
+
+\begin{chequeo}
+  SSA3032X con ref $+30$~dBm y atenuación auto (50~dB) & Configurado & & \caja & \caja & \\
+  E1, Max Hold de la salida del VCO, 0,8 a 3,2~GHz & Fundamental de 983 a 1999~MHz & \hfill MHz & \caja & \caja & \\
+  E1, nivel de la fundamental & $-2$ a $+2$~dBm & \hfill dBm & \caja & \caja & \\
+  E1, segundo armónico & $-6$ a $-12$~dBc desde 1970~MHz & \hfill dBc & \caja & \caja & \\
+  E2, Max Hold de la salida del PA sin filtro & Fundamental $\sim +24$~dBm & \hfill dBm & \caja & \caja & \\
+  E2, segundo armónico & A medir & \hfill dBc & \caja & \caja & \\
+  E3, Max Hold de la salida del filtro B & Fundamental 0,5 a 4~dB debajo de E2 & \hfill dBm & \caja & \caja & \\
+  E3, segundo armónico desde 2,25~GHz & 30~dB o más debajo de E2 & \hfill dBc & \caja & \caja & \\
+  E3, armónico entre 1,97 y 2,2~GHz & Baja en parte & \hfill dBc & \caja & \caja & \\
+  E4, sync al EXT TRIG, flanco de bajada, barrido 100~ms & Configurado & & \caja & \caja & \\
+  E4, trazas en 1000, 1250, 1500, 1750, 1900, 1950, 1975 y 1990~MHz & Dos pulsos en cada una & & \caja & \caja & \\
+  E4, caída en 1,99~GHz respecto de 1,5~GHz & Menos de 4~dB & \hfill dB & \caja & \caja & \\
+  E4, instantes de los pulsos & Iguales al 06-11, $\pm 0{,}3$~ms & & \caja & \caja & \\
+  Trazas guardadas en el pendrive & E1 a E4 & & \caja & \caja & \\
+\end{chequeo}
+
+\noindent Archivos \campo{13cm}
+
+\cierreasrun
+
+% ----------------------------------------------------------------------------
+\clearpage
+\subsection*{Bloque 4. Armado del primer piso (anexo~\ref{an:b4})}
+
+\begin{chequeo}
+  Columnas en las canaletas y chapa atornillada & Firme & & \caja & \caja & \\
+  PCM1808 y ESP32 sobre tacos, sin separadores metálicos & Firmes & & \caja & \caja & \\
+  Powerbank fijo & No se mueve al inclinar la caja & & \caja & \caja & \\
+  Batido en par trenzado, por pasacable & Masa solo del lado del PCM1808 & & \caja & \caja & \\
+  Sync y 5~V entre pisos, por pasacable & Hecho & & \caja & \caja & \\
+  Continuidad chapa--cinta sin la masa estrella & Abierto (o solo por las mallas) & \hfill $\Omega$ & \caja & \caja & \\
+  Masa estrella puesta & Menos de 1~$\Omega$ & \hfill $\Omega$ & \caja & \caja & \\
+  LED, interruptor y entrada de carga en la pared & Montados & & \caja & \caja & \\
+  USB del ESP32 hacia afuera & La caja cierra con el cable puesto & & \caja & \caja & \\
+  Foto del primer piso & Sacada & & \caja & \caja & \\
+\end{chequeo}
+
+\cierreasrun
+
+% ----------------------------------------------------------------------------
+\clearpage
+\subsection*{Bloque 5. Sistema completo con el powerbank (anexo~\ref{an:b5})}
+
+\begin{chequeo}
+  Bocinas conectadas, apuntando a la pared & Conectadas & & \caja & \caja & \\
+  Interruptor y LED & El LED prende & & \caja & \caja & \\
+  5~V del powerbank con el equipo andando & 4,75 a 5,25~V & \hfill V & \caja & \caja & \\
+  Tensiones del boost con el equipo andando & Dentro de $\pm 5$\,\% & \hfill V & \caja & \caja & \\
+  5~min andando & El powerbank no se apaga & \hfill min & \caja & \caja & \\
+  PA al tacto a los 10~min & Tibio & & \caja & \caja & \\
+\end{chequeo}
+
+\cierreasrun
+
+% ----------------------------------------------------------------------------
+\clearpage
+\subsection*{Bloque 6. Primera puesta en marcha de GPRv3 (anexo~\ref{an:b6})}
+
+\begin{chequeo}
+  Firmware cargado (\texttt{compilar.bat COMx}) & Sin errores & \hfill COM & \caja & \caja & \\
+  \texttt{vivo.bat} abre & Sin \texttt{SIN SYNC} ni \texttt{LA PLACA NO CONTESTA} & & \caja & \caja & \\
+  Tprf en el panel & Igual al del bloque~2 & \hfill ms & \caja & \caja & \\
+  Subida contra bajada & Subida $\sim$1~ms más larga & \hfill ms & \caja & \caja & \\
+  \texttt{descartadas} y \texttt{bytes malos} & Quietos & & \caja & \caja & \\
+  \texttt{desbordes} y \texttt{descartados} de la placa & 0 & & \caja & \caja & \\
+  \texttt{jitter} & Decenas de µs & \hfill µs & \caja & \caja & \\
+  Polaridad del sync (\texttt{SYNC\_ALTO\_ES\_BAJADA}) & Picos angostos con la placa & & \caja & \caja & \\
+  \texttt{pico subida $-$ bajada} & Cerca de 0 & \hfill m & \caja & \caja & \\
+  Calibración de distancia con la placa a 1,00~m & Hecha & & \caja & \caja & \\
+\end{chequeo}
+
+\cierreasrun
+
+% ----------------------------------------------------------------------------
+\clearpage
+\subsection*{Bloque 7. Radar en el laboratorio (anexo~\ref{an:b7})}
+
+\begin{chequeo}
+  Bocinas paralelas, a la altura de la placa & Hecho & & \caja & \caja & \\
+  Distancia de la placa medida con cinta, desde la boca & 1,00~m & \hfill m & \caja & \caja & \\
+  R1, placa y escena vacía, base & Pico dominante y estable & \hfill m & \caja & \caja & \\
+  R2, caja abierta & Grabada & & \caja & \caja & \\
+  R3, sin filtro de RF & Pico al doble de distancia & \hfill m & \caja & \caja & \\
+  Filtro de vuelta & Puesto & & \caja & \caja & \\
+  R4, sin pasabajos de banda base & Grabada & & \caja & \caja & \\
+  Pasabajos de vuelta & Puesto & & \caja & \caja & \\
+  R5, RG-58 & Picos corridos por el cable & \hfill m & \caja & \caja & \\
+  RG-213 de vuelta & Puestos & & \caja & \caja & \\
+  R6, placa a 0,70~m & Pico 30~cm antes que R1 & \hfill m & \caja & \caja & \\
+  R6, placa a 1,20~m & Pico 20~cm después que R1 & \hfill m & \caja & \caja & \\
+\end{chequeo}
+
+\cierreasrun
+
+% ----------------------------------------------------------------------------
+\clearpage
+\subsection*{Bloque 8. Plaza (anexo~\ref{an:b8})}
+
+\begin{chequeo}
+  Notebook con batería y equipo con powerbank & Cargados & & \caja & \caja & \\
+  P1, bocinas al cielo & Grabada & & \caja & \caja & \\
+  P2, suelo a $h = 30$~cm & Grabada & \hfill cm & \caja & \caja & \\
+  P3, suelo a $h = 50$~cm & El eco del suelo se corre 20~cm & \hfill cm & \caja & \caja & \\
+  P4, otro lugar a $h = 30$~cm & Grabada & \hfill cm & \caja & \caja & \\
+  Fotos de cada lugar & Sacadas & & \caja & \caja & \\
+\end{chequeo}
+
+\noindent Lugares \campo{13cm}
+
+\cierreasrun
+
+% ----------------------------------------------------------------------------
+\clearpage
+\subsection*{Bloque 9. Cierre y registro (anexo~\ref{an:b9})}
+
+\begin{chequeo}
+  Equipo apagado & Apagado & & \caja & \caja & \\
+  Trazas del SSA3032X copiadas & E1 a E4 & & \caja & \caja & \\
+  Capturas y crudos de GPRv3 copiados & R1 a R6 y P1 a P4 & & \caja & \caja & \\
+  Fotos del armado y de los lugares & Copiadas & & \caja & \caja & \\
+  As run fotografiado & En la carpeta & & \caja & \caja & \\
+  Commit & Hecho & & \caja & \caja & \\
+\end{chequeo}
+
+\noindent Carpeta \campo{12cm}
+
+\cierreasrun
+
+% ----------------------------------------------------------------------------
+\clearpage
+\subsection*{Planilla de capturas}
+
+Una fila por archivo. La configuración se anota como diferencia con la base (tabla~\ref{tab:base}).
+
+\begin{planilla}
+  \filacaptura{E1}{VCO, Max Hold}
+  \filacaptura{E2}{PA sin filtro, Max Hold}
+  \filacaptura{E3}{Filtro B, Max Hold}
+  \filacaptura{E4}{Filtro B, zero span}
+  \filacaptura{R1}{Base, placa}
+  \filacaptura{R1v}{Base, vacía}
+  \filacaptura{R2}{Caja abierta, placa}
+  \filacaptura{R2v}{Caja abierta, vacía}
+  \filacaptura{R3}{Sin filtro RF, placa}
+  \filacaptura{R3v}{Sin filtro RF, vacía}
+  \filacaptura{R4}{Sin pasabajos BB, placa}
+  \filacaptura{R4v}{Sin pasabajos BB, vacía}
+  \filacaptura{R5}{RG-58, placa}
+  \filacaptura{R5v}{RG-58, vacía}
+  \filacaptura{R6a}{Placa a 0,70~m}
+  \filacaptura{R6b}{Placa a 1,20~m}
+  \filacaptura{P1}{Cielo}
+  \filacaptura{P2}{Suelo, $h = 30$~cm}
+  \filacaptura{P3}{Suelo, $h = 50$~cm}
+  \filacaptura{P4}{Otro lugar, $h = 30$~cm}
+  \filacaptura{}{}
+  \filacaptura{}{}
+\end{planilla}
+
+\end{document}
