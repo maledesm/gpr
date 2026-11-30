@@ -46,7 +46,7 @@
 \setlist[itemize]{leftmargin=1.6em}
 \setlist[enumerate]{leftmargin=1.8em}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning, calc, babel}
+\usetikzlibrary{arrows.meta, positioning, calc, patterns, babel}
 
 % Celeste institucional de FIUBA
 \definecolor{fiuba}{RGB}{0,162,227}
@@ -235,9 +235,9 @@ Procesamiento de Señales, todas ellas comprendidas dentro de los
 alcances del título de Ingeniero Electrónico de la Universidad de
 Buenos Aires. Dentro de las Telecomunicaciones, el trabajo abarca la
 radiofrecuencia, la propagación y los sistemas irradiantes. Involucra
-además
-actividades de instrumentación y mediciones electrónicas, diseño de
-circuitos analógicos y simulación electromagnética.
+además actividades de instrumentación y mediciones electrónicas,
+adquisición y procesamiento de señales, diseño de circuitos analógicos
+y simulación electromagnética.
 
 %============================================================
 \section{Introducción y antecedentes}
@@ -305,26 +305,74 @@ definir condiciones seguras de ensayo.
 A diferencia de los radares de pulsos, que miden directamente el
 tiempo de vuelo del eco, un radar FMCW transmite de forma continua una
 señal de radiofrecuencia cuya frecuencia varía linealmente en el
-tiempo. De esta forma, la diferencia entre la frecuencia transmitida y
-la recibida permite estimar la distancia al objeto que generó el eco.
+tiempo. Como este radar está pensado para trabajar con objetos a
+distancias cortas, los tiempos de vuelo serían muy pequeños, y
+medirlos directamente requeriría un receptor de gran ancho de banda.
+En cambio, en un radar FMCW la diferencia entre la frecuencia
+transmitida y la recibida permite estimar la distancia al objeto que
+generó el eco. La Figura~\ref{fig:gpr} muestra este esquema de
+funcionamiento aplicado a un GPR.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      font=\footnotesize,
+      >={Stealth[length=2mm]},
+      line width=0.6pt,
+      onda/.style={->, draw=fiuba, line width=0.7pt},
+      eco/.style={->, draw=fiuba, line width=0.7pt, dashed}
+    ]
+    % Superficie y suelo
+    \fill[black!6] (-1,0) rectangle (11,-3.2);
+    \draw[line width=0.9pt] (-1,0) -- (11,0);
+    \node[anchor=north west, text=black!70] at (-0.9,-0.1) {Suelo ($\varepsilon_r$)};
+    \node[anchor=south west, text=black!70] at (-0.9,0.1) {Aire};
+    % Radar y antenas bocina
+    \draw[rounded corners=2pt] (3.2,2.2) rectangle (6.8,3.0);
+    \node at (5,2.6) {Radar FMCW};
+    \draw (3.6,2.2) -- (3.6,1.9) -- (3.2,1.1) -- (4.4,1.1) -- (4.0,1.9) -- (4.0,2.2);
+    \draw (6.0,2.2) -- (6.0,1.9) -- (5.6,1.1) -- (6.8,1.1) -- (6.4,1.9) -- (6.4,2.2);
+    \node[anchor=east] at (3.15,1.5) {TX};
+    \node[anchor=west] at (6.85,1.5) {RX};
+    % Objeto enterrado
+    \draw[pattern=north east lines, pattern color=black!50] (5,-2.0) ellipse (0.75 and 0.38);
+    \node[anchor=west, align=left] at (6.0,-2.0) {Objeto enterrado\\(discontinuidad dieléctrica)};
+    % Señal transmitida y eco del objeto, desde el centro de cada antena
+    \draw[onda] (3.8,1.1) -- (4.35,0) -- (4.75,-1.66);
+    \draw[eco]  (5.25,-1.66) -- (5.65,0) -- (6.2,1.1);
+    % Reflexión en la superficie
+    \draw[onda, black!45] (3.8,1.1) -- (5,0.02);
+    \draw[eco, draw=black!45] (5,0.02) -- (6.2,1.1);
+    % Profundidad
+    \draw[<->, black!70] (1.2,0) -- node[left] {$d$} (1.2,-2.0);
+    \draw[dotted, black!70] (1.2,-2.0) -- (4.25,-2.0);
+    % Leyenda
+    \draw[onda] (7.6,2.75) -- (8.3,2.75) node[right, text=black] {Señal transmitida};
+    \draw[eco]  (7.6,2.3) -- (8.3,2.3) node[right, text=black] {Eco};
+  \end{tikzpicture}
+  \caption{Esquema de funcionamiento de un GPR.}
+  \label{fig:gpr}
+\end{figure}
 
 Para medir esta diferencia se mezclan la señal transmitida y la
 recibida, y se obtiene una señal de batido de baja frecuencia, cuya
 digitalización es sencilla y de bajo costo. La frecuencia de esta señal
 se relaciona directamente con la distancia al blanco mediante
 \begin{equation}
-  f_b = \frac{2\,R\,B}{c\,T},
+  f_b = \frac{2\,R\,B}{v\,T},
   \label{eq:fb}
 \end{equation}
 donde $R$ es la distancia, $B$ el ancho de banda del barrido, $T$ su
-duración y $c$ la velocidad de la luz \cite{Stove1992}. A su vez, la
-resolución en distancia depende solo del ancho de banda y del medio:
+duración y $v = \omega/\beta$ la velocidad de propagación en el medio
+\cite{Stove1992}. A su vez, la resolución en distancia depende solo del
+ancho de banda y del medio:
 \begin{equation}
-  \Delta R = \frac{c}{2\,B\,\sqrt{\varepsilon_r}}.
+  \Delta R = \frac{v}{2\,B}.
   \label{eq:resolucion}
 \end{equation}
-Con $B = 1$~GHz es de 15~cm en aire y de unos 5~cm en un suelo con
-$\varepsilon_r \approx 9$. Estas relaciones suponen un barrido
+En un medio sin pérdidas y no magnético, $v = c/\sqrt{\varepsilon_r}$.
+Con $B = 1$~GHz, la resolución es de 15~cm en aire y de unos 5~cm en un
+suelo con $\varepsilon_r \approx 9$. Estas relaciones suponen un barrido
 perfectamente lineal. Cualquier alinealidad ensancha el pico de la
 señal de batido y degrada la medición.
 
@@ -628,6 +676,8 @@ finalizar el Trabajo Profesional se prevé obtener:
   \item Una evaluación experimental del alcance, la resolución y la
         capacidad de detección del radar.
   \item La documentación técnica del trabajo completo.
+  \item Un artículo con los resultados del trabajo, para su posible
+        envío a una revista o congreso.
 \end{itemize}
 
 La aplicación sobre la que se evaluará el sistema se definirá a partir
@@ -650,7 +700,9 @@ El trabajo se organizará en etapas, cada una de las cuales cerrará con
 una revisión con la dirección. La redacción del informe final se
 llevará a cabo de forma continua a lo largo de todo el trabajo. La
 Tabla~\ref{tab:etapas} resume las etapas y el esfuerzo estimado del
-equipo, que totaliza unas 1250 horas.
+equipo, que totaliza unas 1250 horas. Se evaluará además la
+publicación de los resultados, mediante el envío de un artículo a una
+revista o congreso.
 
 \begin{table}[htbp]
   \centering
@@ -668,7 +720,7 @@ equipo, que totaliza unas 1250 horas.
     E6 -- Procesamiento           & Estimación de distancia, correcciones y visualización      & 160 h \\
     E7 -- Autonomía               & Alimentación e integración en gabinete                     & 120 h \\
     E8 -- Ensayos                 & Evaluación en laboratorio y en la aplicación elegida       & 200 h \\
-    E9 -- Documentación           & Informe final                                              &  90 h \\
+    E9 -- Documentación           & Informe final y posible publicación de resultados          &  90 h \\
     \midrule
     \textbf{Total} & & \textbf{1250 h} \\
     \bottomrule
