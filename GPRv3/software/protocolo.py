@@ -40,7 +40,7 @@ def sync(idx256, nivel, t_us=0):
                                    idx256 & 0xFF, nivel, t_us & 0xFFFFFFFF))
 
 
-def info(fs, dec, pin=10, bloque=256):
+def info(fs, dec, pin=1, bloque=256):
     return armar(INFO, struct.pack("<BIHBH", VERSION, fs, dec, pin, bloque))
 
 

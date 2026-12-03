@@ -290,7 +290,7 @@ Arriba va lo que sigue al pasabajos BB (PCM1808 y ESP32) y el powerbank.
   \p Cables entre pisos, cada uno por un pasacable
     \begin{itemize}[leftmargin=1em,itemsep=0pt,topsep=1pt,label=--]
       \item batido, trenzado, masa solo del lado del PCM1808
-      \item sync, del generador al GPIO10
+      \item sync, del generador al GPIO1
       \item 5\,V del powerbank al boost, trenzado
     \end{itemize}
   \p Sin la masa estrella, continuidad chapa--cinta \da{abierto} \dato{$\Omega$}
@@ -343,7 +343,7 @@ ESP32 por USB a la notebook. Placa a 1,00\,m de la boca de las bocinas.
   \p Calibrar la distancia con la placa a 1,00\,m
 \end{pasos}
 
-\textbf{Si sale \texttt{SIN SYNC}}, medí el sync en el GPIO10 del ESP32. Tiene que pasar 2,5\,V.
+\textbf{Si sale \texttt{SIN SYNC}}, medí el sync en el GPIO1 del ESP32. Tiene que pasar 2,5\,V.
 \textbf{Si \texttt{jitter} salta de a 5\,ms}, el instante de bloque está mal.
 \textbf{Último recurso}, medir con GPRv2 (\texttt{vivo\_rapido}) y anotarlo.
 

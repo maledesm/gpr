@@ -93,8 +93,10 @@ aparte de la pantalla, y por eso no depende del tamaño de la ventana.
 
 ### Sincronismo
 
-El firmware atiende los **dos** flancos de la cuadrada (GPIO10, `PIN_SYNC` en
-el `.ino`). Medido con el Tektronix el 2026-11-06, el flanco de **subida** cae
+El firmware atiende los **dos** flancos de la cuadrada (GPIO1, `PIN_SYNC` en
+el `.ino`; era GPIO10 hasta el 2026-12-01, se cambió porque quedó soldado ahí).
+GPIO2, 8 y 9 no sirven: son pines de arranque del C3, y un sync en bajo al
+encender puede dejar la placa sin arrancar el programa. Medido con el Tektronix el 2026-11-06, el flanco de **subida** cae
 en el vértice de **arriba** y el de bajada en el de abajo
 (`SYNC_ALTO_ES_BAJADA` en `config.py`). Cada rampa va de un flanco al
 siguiente con **su largo real**, así que la subida de 50,5 ms y la bajada de
@@ -258,7 +260,7 @@ valor inicial para `grabar.py`, `analizar.py` y `verificar.py`.
 
 Nada de esto se pudo probar y es lo primero a mirar.
 
-1. **En qué GPIO está el sync.** El firmware asume GPIO10 (`PIN_SYNC`).
+1. **En qué GPIO está el sync.** El firmware asume GPIO1 (`PIN_SYNC`).
 2. **Nivel del sync.** Con el LM324 el alto medido es 2,63 V y el C3
    garantiza el uno lógico recién desde 2,475 V (0,75·VDD). Hay 0,15 V de
    margen. Si además hay un divisor entre el generador y el pin, puede no

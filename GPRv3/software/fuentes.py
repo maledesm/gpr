@@ -180,12 +180,24 @@ class FuenteSerie(Fuente):
         self.ser.port = puerto
         self.ser.baudrate = cfg.BAUD
         self.ser.timeout = 0.05
+        # Sin esto, si la placa no lee el USB (firmware colgado, o compilado
+        # sin "USB CDC On Boot") el primer write() se queda esperando para
+        # siempre y el programa parece trabado sin decir nada.
+        self.ser.write_timeout = 2.0
         self.ser.dtr = False
         self.ser.rts = False
         self.ser.open()
         time.sleep(0.3)
         self.ser.reset_input_buffer()
-        self.arrancar(sps)
+        try:
+            self.arrancar(sps)
+        except serial.SerialTimeoutException:
+            self.ser.close()
+            raise SystemExit(
+                f"La placa en {puerto} no lee lo que le mando. Lo mas probable: "
+                "el firmware se cargo sin 'USB CDC On Boot: Enabled' (Tools del "
+                "Arduino IDE), o quedo colgado. Desenchufa y volve a enchufar el "
+                "ESP32; si sigue, volve a flashear con esa opcion.")
 
     def arrancar(self, sps):
         """Para, fija los sps y vuelve a arrancar. Lo que la placa conteste

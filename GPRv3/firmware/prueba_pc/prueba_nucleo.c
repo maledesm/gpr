@@ -55,7 +55,7 @@ int main(int argc, char **argv) {
   diezmador_t d;
   if (!diezmadorIniciar(&d, dec)) { fprintf(stderr, "dec invalido\n"); return 1; }
 
-  fwrite(paq, 1, paqInfo(paq, fs, (uint16_t)dec, 10, BLOQUE), fs_);
+  fwrite(paq, 1, paqInfo(paq, fs, (uint16_t)dec, 1, BLOQUE), fs_);
 
   uint32_t n_out = 0, k = 0, flancos = 0;
   for (uint32_t b = 0; (b + 1) * BLOQUE <= n_tramas; b++) {

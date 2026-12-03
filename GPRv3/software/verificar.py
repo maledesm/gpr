@@ -107,7 +107,7 @@ def protocolo():
     print("1. Protocolo")
     muestras = np.array([0, 1, -1, 8388607, -8388608, 0x5AA5, 123456, -654321])
     originales = [
-        (pr.INFO, pr.info(48000, 4, 10, 256)),
+        (pr.INFO, pr.info(48000, 4, 1, 256)),
         (pr.DATOS, pr.datos(4000000000, muestras)),
         (pr.SYNC, pr.sync(123456 * 256 + 77, 1, 987654321)),
         (pr.ESTADO, pr.estado(1, 2, 3, 4)),

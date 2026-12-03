@@ -34,7 +34,7 @@
 #define PIN_BCLK  5
 #define PIN_LRCK  6
 #define PIN_DIN   7
-#define PIN_SYNC 10       // <- cambiar aca si el sync esta en otro GPIO
+#define PIN_SYNC  1       // GPIO1 (2026-12-01). No usar 2, 8 ni 9: son de arranque
 
 #define FS             48000   // fija: sale exacta del PLL
 #define SPS_DEF        12000
