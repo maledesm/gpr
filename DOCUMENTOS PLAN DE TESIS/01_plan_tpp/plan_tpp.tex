@@ -740,6 +740,12 @@ revista o congreso.
 %============================================================
 \clearpage
 \thispagestyle{empty}
+% Línea de firma con la firma escaneada encima (figuras/firmas/), apoyada
+% sobre la línea y un poco por debajo, como firmada a mano
+\newcommand{\lineafirma}[1]{%
+  \makebox[0pt][l]{\makebox[6cm][c]{\raisebox{-0.2cm}[0pt][0pt]{%
+    \includegraphics[width=4.6cm, height=2.2cm, keepaspectratio]{figuras/firmas/#1}}}}%
+  \rule{6cm}{0.4pt}}
 \vspace*{\fill}
 
 \begin{flushright}
@@ -750,7 +756,7 @@ revista o congreso.
 
 \begin{center}
   \begin{tabular}{@{} c @{\hspace{2.5cm}} c @{}}
-    \rule{6cm}{0.4pt} & \rule{6cm}{0.4pt} \\[0.2cm]
+    \lineafirma{firma_ledesma} & \lineafirma{firma_mogica} \\[0.2cm]
     Ledesma, Martín & Mogica, Santiago \\
     \small Integrante & \small Integrante \\
   \end{tabular}
@@ -758,7 +764,7 @@ revista o congreso.
   \vspace{2.8cm}
 
   \begin{tabular}{@{} c @{\hspace{2.5cm}} c @{}}
-    \rule{6cm}{0.4pt} & \rule{6cm}{0.4pt} \\[0.2cm]
+    \lineafirma{firma_fano} & \lineafirma{firma_alonso} \\[0.2cm]
     Fano, Walter Gustavo & Alonso, Ramiro \\
     \small Director & \small Codirector \\
   \end{tabular}
@@ -766,7 +772,7 @@ revista o congreso.
   \vspace{2.8cm}
 
   \begin{tabular}{@{} c @{\hspace{2.5cm}} c @{}}
-    \rule{6cm}{0.4pt} & \rule{6cm}{0.4pt} \\[0.2cm]
+    \lineafirma{firma_reyvega} & \lineafirma{firma_carducci} \\[0.2cm]
     Rey Vega, Leonardo & Carducci, Leonardo \\
     \small Codirector & \small Codirector \\
   \end{tabular}

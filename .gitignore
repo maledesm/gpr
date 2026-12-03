@@ -63,6 +63,14 @@ build/
 !redaccion/**/*.pdf
 !redaccion/**/*.svg
 
+# Documentación para presentar el plan de TPP: NUNCA va al repo, que es
+# público. Tiene DNI, firmas escaneadas, teléfonos y CV de terceros.
+# Solo siguen versionados los fuentes del plan que ya estaban en
+# redaccion/plan_tpp (plan_tpp.tex, referencias_plan.bib, compilar.bat y el
+# logo). Un archivo ya versionado sigue versionado aunque su carpeta esté
+# ignorada. Para compilar el plan hacen falta las firmas, que no están acá.
+DOCUMENTOS\ PLAN\ DE\ TESIS/
+
 # ---------------------------------------------------------------------------
 # Basura intermedia de compilar redaccion/tesis_gpr_fmcw.tex (pdflatex + biber)
 # ---------------------------------------------------------------------------
