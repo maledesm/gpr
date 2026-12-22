@@ -4,7 +4,10 @@ Crudos: `../datos/captura_14-12-2026_*.gpr3`.
 
 - `python figuras_14-12.py` genera las figuras de esta carpeta.
 - `python slides/figuras_slides.py` genera las de la presentación.
-- `presentacion_14-12-2026.pdf` es la presentación.
+- `presentacion_14-12-2026_fiuba.pptx` (y `.pdf`) es la presentación con la plantilla de FIUBA. Se arma con
+  `python slides/figuras_slides.py --fiuba` y después `uv run --with python-pptx python armar_presentacion_fiuba.py`.
+  Ojo: volver a correrlo pisa lo que se haya editado a mano en el `.pptx`.
+- `presentacion_14-12-2026.pdf` es la misma presentación con el diseño anterior.
 
 | Captura | Dur. | Qué es | Seguridad |
 |---|---|---|---|
