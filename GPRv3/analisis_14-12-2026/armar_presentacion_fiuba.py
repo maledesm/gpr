@@ -26,6 +26,10 @@ NOTAS = {
         'Hoy muestro tres cosas que medimos el lunes 14: cómo calibramos '
         'la distancia, cómo se ve un bidón con agua comparado con una '
         'placa metálica, y un B-scan de un matafuegos. '),
+    "radar": (
+        'Este es el radar que armamos. A la izquierda, en el laboratorio; '
+        'a la derecha, ya montado en el hall donde medimos. Las dos '
+        'bocinas son las antenas y la caja lleva la electrónica.'),
     "jornada": (
         'Las tres mediciones son de la misma tarde, con el mismo radar. '
         'La sala vacía también quedó grabada y se usa para restar el '
@@ -33,12 +37,12 @@ NOTAS = {
         'dos veces 1006 MHz. Con la ventana de Hann el pico queda más '
         'ancho, unos 30 cm. '),
     "calibracion": (
-        'El tiempo corre hacia abajo y la distancia hacia la derecha. La '
-        'franja amarilla es la placa y la línea de puntos es la marca '
-        'donde la habíamos puesto: el eco cae justo encima. Se queda '
-        'quieta unos 8 segundos en cada marca y después salta a la '
-        'siguiente. Las franjas más tenues a los costados son lóbulos '
-        'laterales y ecos de la sala. '),
+        'El tiempo corre hacia abajo y la distancia hacia la derecha. '
+        'La franja amarilla es la placa. Cada línea de puntos sube desde '
+        'una marca del piso hasta el eco de la placa en esa marca: cae '
+        'justo en el centro. La placa se queda quieta unos 8 segundos y '
+        'después salta a la siguiente. Las franjas más tenues a los '
+        'costados son lóbulos laterales y ecos de la sala.'),
     "corrimiento": (
         'La lectura cruda incluye el tiempo que la señal tarda en los '
         'cables y las antenas, por eso da más que la distancia real. Como '
@@ -57,6 +61,10 @@ NOTAS = {
         'no alcanza para decir cuánto refleja el agua por sí sola. El '
         'nivel está en unidades del conversor, no es una potencia '
         'calibrada. '),
+    "foto-matafuegos": (
+        'La foto es de esa tarde, a las 19:11, entre las dos últimas '
+        'pasadas. El radar está apoyado en el banco y en la notebook se ve '
+        'el radargrama en vivo.'),
     "pasadas": (
         'Cuando el matafuegos está de costado, el camino es más largo; '
         'cuando pasa enfrente, es mínimo. Eso dibuja la hipérbola. La '
@@ -75,23 +83,14 @@ NOTAS = {
         'Para eso hay que saber en qué posición estaba el matafuegos en '
         'cada momento, y ahí entra la velocidad. Los colores de los dos '
         'gráficos no usan la misma escala. Si preguntan el nombre: '
-        'retroproyección. '),
-    "datos-enfoque": (
-        'El radar solo sabe a qué distancia está el objeto, no en qué '
-        'lugar de los 4 metros. Eso lo calculamos con la velocidad '
-        'promedio: 4 metros dividido el tiempo que anotó Martín. El '
-        'centro de la pasada lo sacamos del propio eco. Como lo movimos a '
-        'mano, la velocidad seguramente no fue pareja, y eso ensucia la '
-        'imagen. Para la próxima alcanza con marcas en el piso y anotar '
-        'cuándo pasa por cada una, o un riel con encoder. El diámetro '
-        'sirve para comparar, pero la mancha no permite medirlo: la '
-        'resolución del radar no alcanza. '),
+        'retroproyección. '
+        ' La posición la calculamos con la velocidad promedio, 4 metros '
+        'dividido el tiempo anotado. Se podría medir directamente con '
+        'un sensor de distancia conectado al ESP32.'),
     "cierre": (
         'El sistema completo funciona: adquisición, calibración y '
-        'procesamiento. El límite principal es que todo se midió en aire '
-        'y con los blancos movidos a mano. El siguiente paso es validar '
-        'la calibración con distancias nuevas, y recién después probar a '
-        'través del suelo. '),
+        'procesamiento. Todas estas mediciones fueron en aire y con '
+        'los blancos movidos a mano.'),
 }
 
 
@@ -105,26 +104,11 @@ def figura(s, nombre, x, y, w, h, alt):
     return im
 
 
-def tabla(s, x, y, anchos, filas, tam=18):
-    alto = 0.8
-    t = s.shapes.add_table(len(filas), len(anchos), Inches(x), Inches(y),
-                           Inches(sum(anchos)), Inches(alto * len(filas))).table
-    t.horz_banding = False
-    for j, a in enumerate(anchos):
-        t.columns[j].width = Inches(a)
-    for i, fila in enumerate(filas):
-        t.rows[i].height = Inches(0.55 if i == 0 else alto)
-        for j, v in enumerate(fila):
-            c = t.cell(i, j)
-            c.vertical_anchor = MSO_ANCHOR.MIDDLE
-            c.fill.solid()
-            c.fill.fore_color.rgb = AZUL if i == 0 else (
-                FONDO_TARJ if i % 2 else BLANCO)
-            r = c.text_frame.paragraphs[0].add_run()
-            r.text = v
-            r.font.name, r.font.size = FUENTE, Pt(tam)
-            r.font.bold = i == 0 or j == 0
-            r.font.color.rgb = BLANCO if i == 0 else TEXTO
+def foto(s, nombre, x, y, w, h, alt):
+    im = imagen(s, os.path.join(ACA, "slides", "fotos", nombre + ".jpg"),
+                x, y, w, h, centrar=False)
+    im._element.nvPicPr.cNvPr.set("descr", alt)
+    return im
 
 
 def armar_mediciones():
@@ -148,6 +132,18 @@ def armar_mediciones():
                 p.runs[0].text = t
     tit.notes_slide.notes_text_frame.text = NOTAS["portada"]
 
+    s = contenido(prs, "El radar que usamos", "Armado en el laboratorio y "
+                  "llevado al hall para medir", NOTAS["radar"])
+    foto(s, "radar_laboratorio", X0, 1.75, 4.2, 4.8, "El radar en el "
+         "laboratorio: caja blanca y dos antenas bocina")
+    foto(s, "radar_hall", 4.97, 1.75, 4.2, 4.8, "El radar montado en el hall")
+    vinetas(s, 9.45, 1.95, 3.4, 4.2, [
+        [("Dos bocinas de chapa: ", B), ("una transmite y la otra recibe.",
+                                         {})],
+        [("Caja: ", B), ("lleva la electrónica del radar.", {})],
+        [("Notebook: ", B), ("recibe los datos por USB y muestra el "
+                             "radargrama en vivo.", {})]], 18)
+
     s = contenido(prs, "Tres mediciones con el mismo radar",
                   "Todo en aire, con los blancos movidos a mano",
                   NOTAS["jornada"])
@@ -169,12 +165,11 @@ def armar_mediciones():
     s = contenido(prs, "La placa se ve como una escalera",
                   "Cada escalón es una marca del piso", NOTAS["calibracion"])
     figura(s, "escalones", X0, 1.7, 7.9, 5.05, "Radargrama de la placa con "
-           "una línea de puntos en 0,70, 1,00, 1,20, 1,50 y 2,00 m")
+           "líneas de puntos desde 0,7, 1, 1,2, 1,5 y 2 m hasta cada eco")
     vinetas(s, 8.95, 1.95, 3.8, 4.2, [
-        [("Línea de puntos: ", B), ("la marca donde estaba la placa.", {})],
-        [("Tramo vertical: ", B), ("placa quieta.", {})],
-        [("Salto: ", B), ("la movimos a la marca siguiente.", {})],
-        [("Amarillo: ", B), ("eco más fuerte.", {})]], 18)
+        [("Línea de puntos: ", B), ("une cada marca con su eco.", {})],
+        [("Franja amarilla: ", B), ("la placa, quieta en una marca.", {})],
+        [("Salto: ", B), ("la movimos a la marca siguiente.", {})]], 18)
 
     s = contenido(prs, "El radar lee siempre 2,08 m de más",
                   "Es un corrimiento fijo: alcanza con restarlo",
@@ -194,8 +189,8 @@ def armar_mediciones():
                   NOTAS["placa-bidon"])
     figura(s, "placa_bidon", X0, 1.75, X1 - X0, 4.4, "Radargramas de la placa "
            "y del bidón con las marcas en línea de puntos")
-    fuente_fig(s, X0, 6.4, 11, "Línea de puntos: las marcas del piso. Con la "
-               "sala vacía restada.")
+    fuente_fig(s, X0, 6.4, 11, "Línea de puntos: une cada marca con su eco. "
+               "Con la sala vacía restada.")
 
     s = contenido(prs, "El eco del bidón es entre 14 y 21 dB menor",
                   "Devuelve mucha menos potencia que la placa",
@@ -210,6 +205,16 @@ def armar_mediciones():
         "1,80 y 2,00 m."], 18)
 
     seccion(prs, "Matafuegos")
+
+    s = contenido(prs, "Así medimos el matafuegos",
+                  "El radar quieto y el matafuegos pasando por delante",
+                  NOTAS["foto-matafuegos"])
+    foto(s, "matafuegos", X0, 1.75, 5.6, 5.0, "Los matafuegos con ruedas, el "
+         "radar sobre un banco y la notebook con el radargrama")
+    dato(s, 6.9, 1.9, 5.8, "27", " cm", "diámetro del matafuegos")
+    dato(s, 6.9, 3.3, 5.8, "4", " m", "recorrido de cada pasada")
+    dato(s, 6.9, 4.7, 5.8, "1,5 y 1,0", " m", "distancia al radar en las dos "
+         "pasadas anotadas")
 
     s = contenido(prs, "Al pasar de costado dibuja una hipérbola",
                   "Lejos en los extremos, cerca cuando pasa enfrente",
@@ -233,35 +238,19 @@ def armar_mediciones():
                              "todos sus ecos en un mismo lugar.", {})],
         [("Resultado: ", B), ("una mancha a 1,10 m; lo anotado era 1,0 m.",
                               {})]], 18)
-    fuente_fig(s, X0, 6.55, 11, "En la otra pasada: 1,40 m, contra 1,5 m "
+    fuente_fig(s, X0, 6.35, 11.3, "En la otra pasada: 1,40 m, contra 1,5 m "
                "anotado. Los dos gráficos usan escalas de color distintas.")
-
-    s = contenido(prs, "Para enfocar mejor falta registrar la posición",
-                  "Qué datos usa el enfoque y cuáles tenemos",
-                  NOTAS["datos-enfoque"])
-    tabla(s, X0, 1.95, [3.5, 4.4, 4.3], [
-        ("Dato", "De dónde sale", "¿Lo tenemos?"),
-        ("Distancia al radar", "La mide el radar todo el tiempo", "Sí"),
-        ("Velocidad", "4 m en 11,15 s y en 11,6 s: unos 0,35\u00a0m/s",
-         "Solo el promedio: suponemos que fue pareja"),
-        ("Posición en cada momento", "No se registró",
-         "Falta: es lo que más ayudaría"),
-        ("Diámetro, 27 cm", "Medido a mano",
-         "Sí, pero no se usa para enfocar")])
+    texto(s, X0, 6.75, 11.3, 0.4, "Para mejorarlo se podría medir la posición "
+          "con un sensor de distancia conectado al ESP32.", 16)
 
     s = contenido(prs, "El radar ubica blancos reales en aire",
                   notas=NOTAS["cierre"])
-    for x, c, t, items in [
-            (X0, CELESTE, "Lo que mostramos", [
-                "Mide distancia entre 0,7 y 2 m una vez calibrado.",
-                "Detecta metal y agua, y distingue la intensidad de sus ecos.",
-                "Obtiene un B-scan que se puede enfocar."]),
-            (6.86, NARANJA, "Lo que falta", [
-                "Medir distancias que no se hayan usado para calibrar.",
-                "Repetir las pasadas registrando la posición en cada momento.",
-                "Probar con el blanco enterrado: todo esto fue en aire."])]:
-        tarjeta(s, x, 1.6, 5.95, 4.6, c, t, "")
-        vinetas(s, x + 0.25, 2.65, 5.4, 3.4, items, 20, sep=14)
+    for i, (c, t, d) in enumerate([
+            (CELESTE, "Distancia", "Mide entre 0,7 y 2 m una vez calibrado."),
+            (NARANJA, "Materiales", "Detecta metal y agua, y distingue la "
+             "intensidad de sus ecos."),
+            (BORDO, "Imagen", "Obtiene un B-scan que se puede enfocar.")]):
+        tarjeta(s, X0 + i * (w3 + g3), 2.0, w3, 2.9, c, t, d, 20)
 
     # cierre al final, y afuera las dos que eran solo moldes
     lst = prs.slides._sldIdLst

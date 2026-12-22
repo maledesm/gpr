@@ -22,16 +22,13 @@ def rad(a,Z,t,lo,hi,rm=2.6,marcas=()):
 tc,uc,Zc,_=coh(g('18-59-10')); tj,uj,Zj,_=coh(g('19-04-01')); Fp,Fb=resta(Zc,uc),resta(Zj,uj)
 real=np.array([.7,1,1.2,1.5,2]); seg=[(4,6.5),(9,14.5),(18,22),(25,29.5),(32,38.5)]; sb=[(2,3.8),(5,6.3),(7.8,8.8),(10,10.9),(12.9,13.6)]
 cr=np.array([pk(prom(Zc,uc,(tc>=x)&(tc<y)),d,2,5)[0] for x,y in seg])
-def guia(a,tramos,ini,fin_,etiq=False):
-    # linea de puntos: la marca en la que estaba el blanco en cada momento
-    b=[ini]+[(tramos[i][1]+tramos[i+1][0])/2 for i in range(len(tramos)-1)]+[fin_]; bor=[pe.withStroke(linewidth=7,foreground=OSC)]
-    a.plot(np.repeat(real,2),[y for i in range(len(real)) for y in (b[i],b[i+1])],':',color='white',lw=4,path_effects=bor)
-    if etiq:
-        for i,m in enumerate(real): izq=m>1.8; a.text(m+(-.2 if izq else .2),(b[i]+b[i+1])/2,f'{m:.2f} m'.replace('.',','),ha='right' if izq else 'left',va='center',color='white',weight='bold',path_effects=bor)
+def guia(a,tramos,fondo):
+    # linea de puntos desde el eje x hasta el eco, en cada marca
+    for m,(y0,y1) in zip(real,tramos): a.plot([m,m],[fondo,(y0+y1)/2],':',color='white',lw=4,path_effects=[pe.withStroke(linewidth=7,foreground=OSC)])
 tema(1)
-fig,a=plt.subplots(figsize=(10.4,6.6)); rad(a,Zc,tc,95,125,2.6,real); guia(a,seg,0,tc[-1],True); fin(fig,'escalones.png')
+fig,a=plt.subplots(figsize=(10.4,6.6)); rad(a,Zc,tc,95,125,2.6,real); guia(a,seg,tc[-1]); fin(fig,'escalones.png')
 fig,ax=plt.subplots(1,2,figsize=(16.64,6),layout=None)
-for a,Z,t,n in zip(ax,(Fp,Fb),(tc,tj),('Placa metálica','Bidón con agua')): im=rad(a,Z,t,90,125,2.6,real); a.set_title(n,loc='left'); guia(a,seg if Z is Fp else sb,0 if Z is Fp else 1.6,tc[-1] if Z is Fp else 14.5)
+for a,Z,t,n in zip(ax,(Fp,Fb),(tc,tj),('Placa metálica','Bidón con agua')): im=rad(a,Z,t,90,125,2.6,real); a.set_title(n,loc='left'); guia(a,seg if Z is Fp else sb,t[-1])
 cb=fig.colorbar(im,ax=ax[1]); cb.set_label('Eco [dB]'); fin(fig,'placa_bidon.png')
 P=[('19-06-55',(0,1.2),(13,15.2),7.7,None,'Primera pasada (sin datos)'),('19-09-20',(0,1.5),(14.5,17.2),8.35,4/11.15,'A 1,5 m'),('19-11-55',(0,5),(17.5,18.8),11.4,4/11.6,'A 1,0 m')]
 fig,ax=plt.subplots(1,3,figsize=(16.64,6),sharey=True); fg,bx=plt.subplots(1,2,figsize=(11,6.2),sharey=True)
