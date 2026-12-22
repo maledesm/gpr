@@ -1,0 +1,37 @@
+\chapter{Adquisición}
+\label{ch:adquisicion}
+
+\section{Requisitos}
+\begin{cartel}
+  \item Banda del batido y rango dinámico
+\end{cartel}
+
+\section{Hardware}
+\begin{cartel}[\ruta{docs/PCM1808_hardware.md} \quad \ruta{docs/conexionado.md}]
+  \item PCM1808 y ESP32-C3
+  \item Conexionado
+\end{cartel}
+
+\section{Firmware}
+\begin{cartel}[\ruta{GPRv3/README.md} \quad \ruta{redaccion/procesamiento.tex}]
+  \item Sobremuestreo y diezmado
+  \item Retardo del filtro
+\end{cartel}
+
+\section{Sincronismo}
+\begin{cartel}[\ruta{GPRv3/README.md} \quad \ruta{redaccion/procesamiento.tex}]
+  \item Primero leyendo la triangular
+  \item Después con los flancos de la cuadrada
+\end{cartel}
+
+\section{Protocolo con la computadora}
+\begin{cartel}[\ruta{GPRv3/README.md}]
+  \item Paquetes, CRC e índice de muestra
+  \item Caudal
+\end{cartel}
+
+\section{Validación}
+\begin{cartel}[\ruta{docs/validacion_banco.md} \quad \ruta{GPRv2/docs/PWM/README.md}]
+  \item Señales conocidas
+  \item Piso de ruido y saturación
+\end{cartel}

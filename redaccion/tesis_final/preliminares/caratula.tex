@@ -1,0 +1,33 @@
+\begin{titlepage}
+\fontfamily{phv}\selectfont
+\definecolor{naranjafiuba}{RGB}{244,164,17}
+\definecolor{griscaratula}{gray}{0.25}
+% Posiciones medidas desde la esquina superior izquierda de la hoja
+\begin{tikzpicture}[remember picture, overlay,
+    every node/.style={inner sep=0pt, outer sep=0pt, align=right, text=griscaratula}]
+  \coordinate (O) at (current page.north west);
+  \fill[naranjafiuba] (O) rectangle ($(current page.south west)+(8.1mm,0)$);
+  \node[anchor=north east] at ($(O)+(195mm,-22.9mm)$)
+    {\includegraphics[width=65.7mm]{figuras/logo_fiuba.png}};
+  \node[anchor=south east, text=black] at ($(O)+(195mm,-135.0mm)$)
+    {\fontsize{33}{40.2}\selectfont\bfseries\begin{tabular}[b]{@{}r@{}}\Titulo\end{tabular}};
+  \node[anchor=base east] at ($(O)+(195mm,-152.9mm)$) {\fontsize{20}{24}\selectfont\Autores};
+  \node[anchor=base east] at ($(O)+(195mm,-168.9mm)$) {\fontsize{14}{17}\selectfont\TipoTrabajo};
+  \node[anchor=north east] at ($(O)+(195mm,-190.4mm)$)
+    {\fontsize{11}{13.6}\selectfont\begin{tabular}[t]{@{}r@{}}
+      Director:\\
+      Dr. Ing. Walter Gustavo Fano\\
+      Codirectores:\\
+      Ing. Ramiro Alonso\\
+      Dr. Ing. Leonardo Rey Vega\\
+      Ing. Leonardo Carducci\\[13.6pt]
+      Jurados:\\
+      Ing. Fernando Oscar Bonelli\\
+      Ing. Fernando Filippetti\\
+      Ing. Julio Guillermo Zola
+    \end{tabular}};
+  \node[anchor=base east] at ($(O)+(195mm,-276.3mm)$)
+    {\fontsize{10}{12}\selectfont\itshape
+     Este trabajo fue realizado en la Ciudad Autónoma de Buenos Aires, \Fecha.};
+\end{tikzpicture}
+\end{titlepage}

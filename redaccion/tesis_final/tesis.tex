@@ -1,0 +1,125 @@
+%============================================================
+%  TESIS - Radar FMCW de 1 a 2 GHz (Ledesma, Mogica)
+%
+%  Este archivo tiene solo el formato y el orden de las partes.
+%  El texto va en preliminares/ y capitulos/, un archivo por capítulo.
+%
+%  Los recuadros \begin{cartel} dicen qué temas van en cada sección y
+%  se borran al escribirla. Antes de entregar no tiene que quedar
+%  ningún "cartel" ni "\pendiente".
+%
+%  Compilar con compilar.bat (pdflatex + biber + pdflatex x2).
+%============================================================
+\documentclass[11pt, a4paper, oneside]{report}
+
+\PassOptionsToPackage{obeyspaces, spaces}{url}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla, es-noindentfirst, es-nosectiondot,
+            es-noitemize, es-lcroman, es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, babel}
+\usepackage[most]{tcolorbox}
+\usepackage{csquotes}
+\usepackage[nohyperlinks]{acronym}
+
+% Bibliografía numerada por orden de aparición, con nombres completos
+\usepackage[backend=biber, style=numeric, sorting=none, maxbibnames=99]{biblatex}
+\DeclareFieldFormat[article, online, thesis, misc, manual]{title}{#1}
+\renewbibmacro{in:}{}
+\addbibresource{referencias.bib}
+% Permite cortar las URL largas en cualquier letra o número
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburllcpenalty}{9000}
+\setcounter{biburlucpenalty}{9000}
+
+\usepackage[hidelinks]{hyperref}
+
+% Índice solo con los capítulos. Poner 1 para ver también las secciones.
+\setcounter{tocdepth}{0}
+% Lugar para los números de capítulo de dos cifras
+\makeatletter
+\patchcmd{\l@chapter}{1.5em}{1.9em}{}{\errmessage{no se pudo ajustar el índice}}
+\makeatother
+
+%------------------------------------------------------------
+% DATOS DE LA CARÁTULA
+%------------------------------------------------------------
+\newcommand{\Titulo}{Desarrollo y caracterización\\ de un radar FMCW de\\
+  1 a 2~GHz para sensado a\\ través de medios opacos}
+\newcommand{\Autores}{Martín Ledesma y Santiago Mogica}
+\newcommand{\TipoTrabajo}{Trabajo Profesional de Ingeniería Electrónica}
+\newcommand{\Fecha}{\pendiente{fecha}}
+
+%------------------------------------------------------------
+% COMANDOS PARA EL BORRADOR
+%------------------------------------------------------------
+\newcommand{\pendiente}[1]{\textcolor{red!75!black}{[#1]}}
+% Temas de la sección. El argumento opcional dice de dónde sale el material.
+\newtcolorbox{cartelcaja}{enhanced, breakable, colback=red!3, colframe=red!60!black,
+  boxrule=0pt, leftrule=2pt, arc=0pt, left=6pt, right=6pt, top=3pt, bottom=3pt,
+  fontupper=\small, before skip=6pt, after skip=8pt}
+\newenvironment{cartel}[1][]{%
+  \def\cartelfuente{#1}\begin{cartelcaja}%
+  \begin{itemize}[nosep, leftmargin=1.2em]}{%
+  \end{itemize}%
+  \ifx\cartelfuente\empty\else
+    \par\smallskip{\footnotesize\color{black!60}\raggedright\cartelfuente\par}\fi
+  \end{cartelcaja}}
+\newcommand{\ruta}[1]{\nolinkurl{#1}}
+
+% Capítulo sin número que figura en el índice (Siglas, Glosario)
+\newcommand{\capitulosinnumero}[1]{\chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+
+%============================================================
+\begin{document}
+
+\include{preliminares/caratula}
+\include{preliminares/resumen}
+
+\pagenumbering{roman}
+\include{preliminares/agradecimientos}
+\tableofcontents
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
+\include{preliminares/siglas}
+\include{preliminares/glosario}
+
+\pagenumbering{arabic}
+\include{capitulos/01_introduccion}
+\include{capitulos/02_marco_teorico}
+\include{capitulos/03_arquitectura_recibida}
+\include{capitulos/04_caracterizacion_rf}
+\include{capitulos/05_simulacion_em}
+\include{capitulos/06_generacion_barrido}
+\include{capitulos/07_filtrado}
+\include{capitulos/08_adquisicion}
+\include{capitulos/09_procesamiento}
+\include{capitulos/10_integracion}
+\include{capitulos/11_ensayos}
+\include{capitulos/12_conclusiones}
+
+% Mientras no haya citas en el texto. Sacarlo cuando las haya.
+\nocite{*}
+\printbibliography[heading=bibintoc, title={Referencias}]
+
+\appendix
+\include{capitulos/A_esquematicos}
+\include{capitulos/B_software}
+\include{capitulos/C_herramientas_ia}
+
+\end{document}
