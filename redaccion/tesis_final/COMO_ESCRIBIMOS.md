@@ -119,5 +119,5 @@ Hace falta Python con PyMuPDF (`pip install pymupdf`) y MiKTeX.
 
 | Sección | Quién | Estado |
 |---|---|---|
-| 4.1 Curva de sintonía del VCO | Santiago | Segunda lectura, todavía sin subir |
-| 4.2 Barrido dinámico del VCO | Santiago | Segunda lectura, todavía sin subir |
+| 4.1 Curva de sintonía del VCO | Santiago | Subida, falta que la lea Martín |
+| 4.2 Barrido dinámico del VCO | Santiago | Subida, falta que la lea Martín |

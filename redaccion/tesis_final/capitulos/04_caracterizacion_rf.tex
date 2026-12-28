@@ -2,19 +2,180 @@
 \label{ch:caracterizacion_rf}
 
 \section{Curva de sintonía del VCO}
-\begin{cartel}[\ruta{VCO/} \quad \ruta{redaccion/tesis_gpr_fmcw.tex}]
-  \item Método y curva medida
-  \item No linealidad
-  \item Repetibilidad
-\end{cartel}
+\label{sec:curva_vco}
+
+La distancia que informa el radar sale de suponer que la frecuencia
+transmitida crece de manera lineal durante cada rampa. Que eso se cumpla
+depende de dos cosas. Una es la tensión triangular que entrega el
+generador, que tampoco es ideal y también hubo que caracterizar
+(Capítulo~\ref{ch:generacion_barrido}). La otra es cómo responde el
+\ac{VCO} a esa tensión. Un error en cualquiera de las dos se traslada a la
+distancia medida y le quita confianza al resultado, así que no alcanzaba
+con los valores nominales. Se empezó por el VCO.
+
+\subsection{Método}
+
+Cuando se hizo esta medición, la triangular todavía la entregaba un
+generador de funciones de laboratorio, que también se podía dejar en una
+tensión fija. Se aprovechó eso para medir el VCO en forma estática. Se
+aplicó una tensión continua, se midió con un multímetro y se leyó la
+frecuencia de salida en un analizador de espectro. El procedimiento se
+repitió cada 100~mV entre 0 y 3,3~V, que es algo más de lo necesario para
+pasar los 2~GHz, y los valores se anotaron en una planilla.
+
+Entre el generador y el VCO hay un amplificador, que lleva la señal de
+entrada al rango de tensión que necesita el VCO. En lugar de
+medir cada parte por separado, se tomó al amplificador y al VCO como una
+caja negra y se los caracterizó juntos, que era más fácil y más confiable.
+Por eso la tensión que figura en las curvas, $V_{in}$, es la de entrada del
+amplificador y no la que recibe el VCO. En el último punto
+de la primera medición se aplicaron 3,321~V y a la entrada del VCO se
+midieron 16,49~V, lo que da una ganancia de 4,97.
+
+La caracterización se hizo dos veces, en agosto y el 19 de octubre
+de 2026, para ver si la curva se mantenía y si la temperatura ambiente la
+afectaba. En la segunda se usó el contador de frecuencia del analizador,
+con una resolución de 10~kHz. En la primera, los valores se habían
+redondeado a 1~MHz.
+
+\subsection{Resultados}
+
+La Figura~\ref{fig:vco_estatica} muestra las dos curvas. En la de octubre,
+la frecuencia va de 941 a 2046~MHz. La zona sombreada es la que recorre la
+triangular del generador propio (Capítulo~\ref{ch:generacion_barrido}), de
+0,12 a 3,06~V, y le corresponden 994 a 2000~MHz.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{figuras/vco/vco_estatica.pdf}
+  \caption{Curva de sintonía estática del VCO. Arriba, las dos mediciones. Al
+  medio, la sensibilidad de cada una, calculada con diferencias centradas. Abajo, la diferencia
+  entre ambas. La zona sombreada es el rango de tensión que usa el radar.}
+  \label{fig:vco_estatica}
+\end{figure}
+
+La curva no es una recta. La sensibilidad se calculó en cada punto con el
+anterior y el siguiente. Dentro del rango de uso varía entre 213 y
+415~MHz/V en la medición de agosto y entre 214 y 456~MHz/V en la de octubre,
+y en las dos es menor en la parte alta de la banda. La mayor diferencia
+entre ambas está en 1,3~V, donde la de octubre tiene un pico que en la de
+agosto no aparece. En el barrido de la Sección~\ref{sec:barrido_dinamico} la
+sensibilidad en esa zona es de unos 400~MHz/V, por lo que es posible que el
+pico se deba a un error de medición.
+
+Con una
+tensión perfectamente triangular, entonces, la frecuencia sube más rápido
+en unas partes de la rampa que en otras. El efecto que tiene esto sobre el
+espectro se corrige en el procesamiento (Capítulo~\ref{ch:procesamiento}).
+
+\subsection{Repetibilidad}
+
+En el rango de uso, las dos mediciones difieren en promedio 0,9~MHz, así
+que no hubo un corrimiento general de la curva. Punto a punto la
+diferencia es mayor, sobre todo entre 1,1 y 1,9~V, donde va de $-5{,}5$ a
+$9{,}4$~MHz. Esa zona se midió dos veces en octubre y las dos pasadas
+coincidieron dentro de 1,5~MHz, por lo que la diferencia con agosto no se
+explica por la dispersión de la medición. El resultado se discutió y se
+concluyó que la diferencia está dentro de un margen aceptable.
+
+La temperatura ambiente era de unos 23~°C en agosto y de 15~°C en octubre.
+Con esos 8~°C de diferencia y unos dos meses entre una medición y la otra,
+la curva se mantuvo dentro de 10~MHz, menos del 1\,\% del ancho de banda. A
+esa escala, la curva del VCO es repetible.
+
+Para el procesamiento se adoptó la curva de octubre, que es la de mejor
+resolución en frecuencia.
 
 \section{Barrido dinámico del VCO}
-\begin{cartel}[\ruta{GPRv2/docs/PWM/README.md}]
-  \item Medición con zero span
-  \item Comparación con la curva estática
-\end{cartel}
+\label{sec:barrido_dinamico}
+
+El generador de laboratorio se reemplazó después por uno propio
+(Capítulo~\ref{ch:generacion_barrido}), que entrega siempre una triangular,
+junto con una señal de sincronismo que después se usa en el procesamiento, y
+no se puede detener en una tensión fija. La medición punto a punto dejó
+de ser posible con ese generador, y hubo que medir la frecuencia del VCO
+mientras barría. De paso, así se lo mide en las mismas condiciones en las
+que trabaja el radar.
+
+\subsection{Método}
+
+Se usó el analizador de espectro Siglent SSA3032X en modo \textit{zero
+span}. En ese modo el analizador no recorre la banda. Queda sintonizado en
+una sola frecuencia y muestra la potencia que recibe en función del
+tiempo \cite{KeysightAN150}. Cada vez que el VCO pasa por la frecuencia
+sintonizada aparece un pulso, uno durante la subida y otro durante la
+bajada. La Figura~\ref{fig:vco_zerospan} muestra tres de estas trazas.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{figuras/vco/vco_zerospan.pdf}
+  \caption{Trazas en \textit{zero span} para tres frecuencias. En cada una, el
+  primer pulso corresponde a la subida y el segundo a la bajada.}
+  \label{fig:vco_zerospan}
+\end{figure}
+
+Para que los tiempos de todas las trazas se pudieran comparar, el
+analizador se disparó con la señal de sincronismo del generador, que marca
+el vértice inferior de la triangular. Se midió cada 25~MHz entre 1000 y
+1975~MHz, con algunos puntos más cerca de los extremos, y un ancho de banda
+de resolución de 1~MHz. El período de la triangular era de 100~ms.
+
+En cada traza la frecuencia es un dato, porque es la que se sintonizó en el
+analizador, y lo que se mide es el instante en que aparece cada pulso. Con
+1500~MHz, por ejemplo, el VCO pasó a los 23,0~ms en la subida y a los
+77,0~ms en la bajada, lo que da dos puntos de la curva de frecuencia en
+función del tiempo. Al repetirlo con las demás frecuencias se obtuvo la curva completa.
+Como también se conoce la tensión de la triangular en cada instante, medida
+por separado con el osciloscopio, de esta forma se obtuvo la relación entre
+la rampa de entrada y la frecuencia de salida del VCO.
+
+En las trazas de más de 1950~MHz
+aparecieron además pulsos cerca del vértice inferior. Son del segundo
+armónico, que se trata en la Sección~\ref{sec:armonicos_vco}, y se
+descartaron.
+
+\subsection{Resultados}
+
+El barrido va de 983 a 1999~MHz, un ancho de banda de 1016~MHz
+(Figura~\ref{fig:vco_barrido}). Los extremos no se midieron directamente.
+Salen de prolongar hasta los vértices el ajuste de los puntos, que llegan
+de 995 a 1995~MHz. La subida dura 50,5~ms y la bajada 49,4~ms. Como no son
+iguales, el procesamiento no puede suponer que cada rampa ocupa medio
+período.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{figuras/vco/vco_barrido.pdf}
+  \caption{Barrido del VCO medido en \textit{zero span}. Arriba, la frecuencia
+  en función del tiempo. Al medio, cuánto se aparta de un barrido lineal
+  entre los mismos extremos. Abajo, la diferencia con la curva estática de
+  octubre.}
+  \label{fig:vco_barrido}
+\end{figure}
+
+La frecuencia medida se aparta de una recta hasta 77~MHz en la subida y
+81~MHz en la bajada, con el máximo cerca de los 1700~MHz. La triangular
+medida con el osciloscopio tiene una no linealidad de 0,1 a 0,3\,\%, que
+equivale a unos 3~MHz como mucho. Casi toda la no linealidad del barrido
+es entonces del VCO.
+
+Para comparar con la curva estática se le asignó a cada instante la tensión
+de una triangular ideal con los vértices medidos, 0,12 y 3,06~V. La
+frecuencia del barrido quedó en promedio unos 10~MHz por debajo de la
+estática, con un máximo de 25~MHz cerca de los 1525~MHz. La diferencia
+tiene el mismo signo en la subida y en la bajada, así que no puede ser un
+simple atraso entre el sincronismo y la señal, que las correría en sentidos
+opuestos.
+
+Es posible que la diferencia venga de la tensión de entrada, porque en cada
+medición la generó una fuente distinta. En la estática fue el generador de
+laboratorio, y en el barrido, el generador propio. Una diferencia de nivel o
+de linealidad entre las dos fuentes puede producir este comportamiento. Con
+la sensibilidad media del VCO alcanzan 30~mV para correr la frecuencia
+10~MHz.
 
 \section{Armónicos del VCO}
+\label{sec:armonicos_vco}
 \begin{cartel}[\ruta{redaccion/tesis_gpr_fmcw.tex}]
   \item Medición con el analizador de espectro
   \item Fantasma al doble de la distancia
