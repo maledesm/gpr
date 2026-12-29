@@ -82,7 +82,7 @@ La sección está lista cuando:
 - [ ] podés defenderla frente al jurado sin mirar el texto
 - [ ] la leyó el otro
 
-Después se sube al repo y se anota en la tabla del final.
+Después se sube al repo y se marca en [CHECKLIST.md](CHECKLIST.md).
 
 ## Reglas para no pisarnos
 
@@ -110,6 +110,7 @@ Hace falta Python con PyMuPDF (`pip install pymupdf`) y MiKTeX.
 
 | Archivo | Para qué |
 |---|---|
+| [CHECKLIST.md](CHECKLIST.md) | Qué está escrito y quién lo corrigió |
 | [PLAN_REDACCION.md](PLAN_REDACCION.md) | Páginas por sección, qué falta medir y qué datos se contradicen |
 | [GUIA_ESTILO.md](GUIA_ESTILO.md) | Cómo escribimos y qué frases evitamos |
 | `capitulos/` | El texto, un archivo por capítulo |
@@ -117,8 +118,5 @@ Hace falta Python con PyMuPDF (`pip install pymupdf`) y MiKTeX.
 
 ## Cómo vamos
 
-| Sección | Quién | Estado |
-|---|---|---|
-| 4.1 Curva de sintonía del VCO | Santiago | Subida, falta que la lea Martín |
-| 4.2 Barrido dinámico del VCO | Santiago | Subida, falta que la lea Martín |
-| 4.3 Armónicos del VCO y apéndice D | Santiago | Subida, falta que la lea Martín |
+Está en [CHECKLIST.md](CHECKLIST.md), con quién escribió cada sección y quién ya la corrigió. Cuando
+termines de corregir una, decile a Claude "marcá la 4.3 como corregida por mí y subilo".
