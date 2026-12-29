@@ -1,8 +1,39 @@
 # Checklist de la tesis
 
+<!-- RESUMEN: lo escribe actualizar_checklist.py -->
+## Cómo vamos
+
+🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜ **5 de 71 secciones escritas** (7 %)
+
+- Páginas escritas, según el largo previsto: unas 8,5 de 80
+- Terminadas, con el ✅ de los dos: 0 de 71
+
+| Capítulo | Secciones | Escritas | Santi ✅ | Martín ✅ |
+|---|:-:|:-:|:-:|:-:|
+| 1. Introducción | 6 | 0 | 0 | 0 |
+| 2. Marco teórico | 4 | 0 | 0 | 0 |
+| 3. Arquitectura recibida | 4 | 0 | 0 | 0 |
+| 4. Caracterización de la cadena de RF | 6 | 4 | 3 | 0 |
+| 5. Simulación electromagnética | 5 | 0 | 0 | 0 |
+| 6. Generación del barrido | 6 | 0 | 0 | 0 |
+| 7. Filtrado | 5 | 0 | 0 | 0 |
+| 8. Adquisición | 6 | 0 | 0 | 0 |
+| 9. Procesamiento | 7 | 0 | 0 | 0 |
+| 10. Integración y autonomía | 4 | 0 | 0 | 0 |
+| 11. Ensayos y resultados | 5 | 0 | 0 | 0 |
+| 12. Conclusiones | 2 | 0 | 0 | 0 |
+| Apéndice A. Esquemáticos y circuitos impresos | 2 | 0 | 0 | 0 |
+| Apéndice B. Software y repositorio | 2 | 0 | 0 | 0 |
+| Apéndice C. Uso de herramientas de IA | 1 | 0 | 0 | 0 |
+| Apéndice D. Desarrollos matemáticos | 1 | 1 | 0 | 0 |
+| Páginas preliminares | 5 | 0 | 0 | 0 |
+| **Total** | **71** | **5** | **3** | **0** |
+
+<!-- FIN RESUMEN -->
+
 ✅ listo · 🔄 en eso · ⬜ falta
 
-**Escribió** es quien tiene a cargo la sección. **Santi** y **Martín** indican si cada uno ya la leyó y
+**Escribió** es quien hizo el borrador. Si está en ⬜, todavía no hay texto. **Santi** y **Martín** indican si cada uno ya la leyó y
 la corrigió. Una sección está terminada cuando los dos tienen ✅.
 
 **Págs.** es el largo aproximado que debería tener cada sección, con figuras y tablas. Es una
@@ -13,7 +44,9 @@ apéndices. La 5.5 no tiene páginas porque el plan propone sacarla.
 Para Claude: hacer git pull antes de editar. Cambiar solo la fila de la sección que se trabajó, sin
 reordenar la tabla. Poner ✅ en la columna de una persona solo si esa persona dijo que terminó de
 corregirla. Si el texto cambia después de que alguien la aprobó, volver su columna a ⬜, salvo que el
-cambio lo haya pedido esa misma persona. Subir este archivo en un commit propio.
+cambio lo haya pedido esa misma persona. Después correr
+`python actualizar_checklist.py`, que rehace el resumen de arriba (no editarlo a mano). Subir este archivo
+en un commit propio.
 La columna Págs. sale de PLAN_REDACCION.md: si se cambia una, cambiar la otra.
 -->
 

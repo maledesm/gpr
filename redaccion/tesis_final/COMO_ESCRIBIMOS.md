@@ -111,6 +111,7 @@ Hace falta Python con PyMuPDF (`pip install pymupdf`) y MiKTeX.
 | Archivo | Para qué |
 |---|---|
 | [CHECKLIST.md](CHECKLIST.md) | Qué está escrito y quién lo corrigió |
+| `actualizar_checklist.py` | Rehace el resumen de la checklist. Lo corre Claude |
 | [PLAN_REDACCION.md](PLAN_REDACCION.md) | Páginas por sección, qué falta medir y qué datos se contradicen |
 | [GUIA_ESTILO.md](GUIA_ESTILO.md) | Cómo escribimos y qué frases evitamos |
 | `capitulos/` | El texto, un archivo por capítulo |
