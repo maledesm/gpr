@@ -3,17 +3,17 @@
 <!-- RESUMEN: lo escribe actualizar_checklist.py -->
 ## Cómo vamos
 
-🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜ **5 de 71 secciones escritas** (7 %)
+🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜ **6 de 72 secciones escritas** (8 %)
 
 - Páginas escritas, según el largo previsto: unas 8,5 de 80
-- Terminadas, con el ✅ de los dos: 0 de 71
+- Terminadas, con el ✅ de los dos: 0 de 72
 
 | Capítulo | Secciones | Escritas | Santi ✅ | Martín ✅ |
 |---|:-:|:-:|:-:|:-:|
 | 1. Introducción | 6 | 0 | 0 | 0 |
 | 2. Marco teórico | 4 | 0 | 0 | 0 |
 | 3. Arquitectura recibida | 4 | 0 | 0 | 0 |
-| 4. Caracterización de la cadena de RF | 6 | 4 | 3 | 0 |
+| 4. Caracterización de la cadena de RF | 6 | 4 | 4 | 0 |
 | 5. Simulación electromagnética | 5 | 0 | 0 | 0 |
 | 6. Generación del barrido | 6 | 0 | 0 | 0 |
 | 7. Filtrado | 5 | 0 | 0 | 0 |
@@ -25,16 +25,16 @@
 | Apéndice A. Esquemáticos y circuitos impresos | 2 | 0 | 0 | 0 |
 | Apéndice B. Software y repositorio | 2 | 0 | 0 | 0 |
 | Apéndice C. Uso de herramientas de IA | 1 | 0 | 0 | 0 |
-| Apéndice D. Desarrollos matemáticos | 1 | 1 | 0 | 0 |
+| Apéndice D. Desarrollos matemáticos | 2 | 2 | 0 | 0 |
 | Páginas preliminares | 5 | 0 | 0 | 0 |
-| **Total** | **71** | **5** | **3** | **0** |
+| **Total** | **72** | **6** | **4** | **0** |
 
 <!-- FIN RESUMEN -->
 
 ✅ listo · 🔄 en eso · ⬜ falta
 
-**Escribió** es quien hizo el borrador. Si está en ⬜, todavía no hay texto. **Santi** y **Martín** indican si cada uno ya la leyó y
-la corrigió. Una sección está terminada cuando los dos tienen ✅.
+**Escribió** es quien hizo el borrador. Si está en ⬜, todavía no hay texto.
+**Santi** y **Martín** indican si cada uno ya la leyó y la corrigió. Una sección está terminada cuando los dos tienen ✅.
 
 **Págs.** es el largo aproximado que debería tener cada sección, con figuras y tablas. Es una
 referencia, no un límite. Los 12 capítulos suman 80 páginas, sin contar carátula, índices, referencias ni
@@ -46,7 +46,8 @@ reordenar la tabla. Poner ✅ en la columna de una persona solo si esa persona d
 corregirla. Si el texto cambia después de que alguien la aprobó, volver su columna a ⬜, salvo que el
 cambio lo haya pedido esa misma persona. Después correr
 `python actualizar_checklist.py`, que rehace el resumen de arriba (no editarlo a mano). Subir este archivo
-en un commit propio.
+junto con la sección, o solo si la sección no se sube.
+El detalle está en COMO_ESCRIBIMOS.md, "Actualizar la checklist".
 La columna Págs. sale de PLAN_REDACCION.md: si se cambia una, cambiar la otra.
 -->
 
@@ -86,7 +87,7 @@ La columna Págs. sale de PLAN_REDACCION.md: si se cambia una, cambiar la otra.
 | 4.1 Curva de sintonía del VCO | 2 | Santi | ✅ | ⬜ |
 | 4.2 Barrido dinámico del VCO | 1,5 | Santi | ✅ | ⬜ |
 | 4.3 Armónicos del VCO | 3 | Santi | ✅ | ⬜ |
-| 4.4 Cables | 2 | Santi | 🔄 | ⬜ |
+| 4.4 Cables | 2 | Santi | ✅ | ⬜ |
 | 4.5 Niveles de potencia | 0,75 | ⬜ | ⬜ | ⬜ |
 | 4.6 Resumen de fenómenos | 0,75 | ⬜ | ⬜ | ⬜ |
 
@@ -195,6 +196,7 @@ La columna Págs. sale de PLAN_REDACCION.md: si se cambia una, cambiar la otra.
 | Sección | Escribió | Santi | Martín |
 |---|:-:|:-:|:-:|
 | D.1 Batido de los armónicos del VCO | Santi | ⬜ | ⬜ |
+| D.2 Medición de los cables | Santi | ⬜ | ⬜ |
 
 ## Páginas preliminares
 

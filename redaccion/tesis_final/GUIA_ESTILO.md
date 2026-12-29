@@ -3,7 +3,9 @@
 La referencia es el plan de TPP (`DOCUMENTOS PLAN DE TESIS/01_plan_tpp/plan_tpp.tex`), que ya pasó
 por los tutores: oraciones directas, impersonal, sin negritas en el texto y con pocos dos puntos.
 
-Los pasos para trabajar cada sección están en [COMO_ESCRIBIMOS.md](COMO_ESCRIBIMOS.md).
+Los pasos para trabajar cada sección están en [COMO_ESCRIBIMOS.md](COMO_ESCRIBIMOS.md). Al terminar de
+escribir o de corregir una hay que
+[actualizar la checklist](COMO_ESCRIBIMOS.md#actualizar-la-checklist).
 
 ## Cómo escribimos
 

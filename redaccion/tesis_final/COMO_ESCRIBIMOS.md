@@ -12,16 +12,20 @@ datos del repo, y nosotros lo corregimos con notas sobre el PDF hasta que quede 
 | 3 | Armar el borrador y compilar | Claude |
 | 4 | Leer el PDF y dejar notas | Nosotros |
 | 5 | Aplicar las notas y compilar | Claude |
-| 6 | Que lo lea el otro, y subirlo | Nosotros |
+| 6 | Subirla y actualizar la checklist | Claude, cuando se lo pedimos |
+| 7 | Que la lea el otro | Nosotros |
 
 Los pasos 4 y 5 se repiten hasta que no queden notas. Suelen alcanzar dos vueltas.
+
+En qué está cada sección se ve en [CHECKLIST.md](CHECKLIST.md). Hay que actualizarla cada vez que una
+cambia de estado, como se explica en [Actualizar la checklist](#actualizar-la-checklist).
 
 ### 1. Elegir una sección
 
 Una o dos por vez. El orden y las páginas de cada una están en
-[PLAN_REDACCION.md](PLAN_REDACCION.md). Avisale al otro cuál agarraste, así no la tocan los dos.
+[PLAN_REDACCION.md](PLAN_REDACCION.md), y cuáles están libres, en [CHECKLIST.md](CHECKLIST.md).
 
-Antes de empezar, hacé `git pull`.
+Antes de empezar hacé `git pull`, y avisale al otro cuál agarraste, así no la tocan los dos.
 
 ### 2. Contar cómo fue
 
@@ -29,9 +33,9 @@ Abrí Claude Code en la carpeta del repo y pegá esto, cambiando la sección:
 
 ```text
 Vamos a escribir la sección 4.3 de la tesis. Leé primero COMO_ESCRIBIMOS.md, GUIA_ESTILO.md y la
-parte de esa sección en PLAN_REDACCION.md, que están en redaccion/tesis_final. Juntá los datos que
-haya en el repo y haceme las preguntas que necesites antes de escribir. Lo que no tenga respaldo
-dejalo como \pendiente{}.
+parte de esa sección en PLAN_REDACCION.md, que están en redaccion/tesis_final. Marcala como empezada
+por mí en CHECKLIST.md. Juntá los datos que haya en el repo y haceme las preguntas que necesites
+antes de escribir. Lo que no tenga respaldo dejalo como \pendiente{}.
 ```
 
 Contestá como si se lo contaras a un compañero, sin cuidar la redacción. Sirve sobre todo lo que no
@@ -72,17 +76,47 @@ cada una. Si una nota no coincide con los datos, te lo tiene que avisar en vez d
 
 Cerrá el PDF y volvé a abrirlo para ver la versión nueva.
 
-### 6. Que lo lea el otro, y subirlo
+### 6. Subirla y actualizar la checklist
 
-La sección está lista cuando:
+La sección se puede subir cuando:
 
 - [ ] no queda nada en rojo
 - [ ] cada número sale de una medición o de una cita
 - [ ] la leíste en voz alta y suena a algo que dirías
 - [ ] podés defenderla frente al jurado sin mirar el texto
-- [ ] la leyó el otro
 
-Después se sube al repo y se marca en [CHECKLIST.md](CHECKLIST.md).
+Decile a Claude "subí la 4.3 y marcala como corregida por mí". La sección y la checklist se suben
+juntas.
+
+### 7. Que la lea el otro
+
+El otro hace `git pull`, copia el PDF con otro nombre, por ejemplo `tesis_martin.pdf`, y deja sus notas
+ahí. Cuando no tiene más nada para corregir, le pide a su Claude que la marque como corregida por él.
+La sección está terminada cuando los dos tienen ✅.
+
+## Actualizar la checklist
+
+La lista está en [CHECKLIST.md](CHECKLIST.md) y se puede ver desde el celular en
+<https://github.com/maledesm/gpr/blob/main/redaccion/tesis_final/CHECKLIST.md>. Muestra lo último que se
+subió, así que un cambio sin subir no lo ve el otro.
+
+| Cuando | Qué se cambia en la fila | Qué decirle a Claude |
+|---|---|---|
+| Empezás una sección | Tu columna: 🔄. **Escribió** sigue en ⬜ | "marcá la 4.5 como empezada por mí y subilo" |
+| Ya hay un borrador | **Escribió**: tu nombre | Lo hace Claude solo |
+| La corregiste y no le cambiarías nada | Tu columna: ✅ | "marcá la 4.5 como corregida por mí y subilo" |
+| Estás leyendo una del otro | Tu columna: 🔄 | "estoy leyendo la 4.3, marcala" |
+| Cambió el texto después de un ✅ | La columna del que no pidió el cambio vuelve a ⬜ | Lo hace Claude solo |
+| Se agrega o se saca una sección | Se agrega o se saca la fila | Lo hace Claude solo |
+
+Lo que tiene que hacer Claude en cada cambio:
+
+1. Hacer `git pull` antes de tocar el archivo.
+2. Cambiar solo la fila de esa sección. El ✅ de una persona se pone únicamente si esa persona lo dijo.
+3. Correr `python actualizar_checklist.py`, que rehace el resumen de arriba. Ese resumen no se edita a
+   mano.
+4. Subir `CHECKLIST.md` y avisar qué fila cambió. Si la persona no pidió subir la sección, se sube solo
+   la checklist.
 
 ## Reglas para no pisarnos
 
@@ -103,6 +137,7 @@ Desde `redaccion/tesis_final`:
 | Verlas y guardar una copia | `python leer_comentarios.py --guardar martin_1` |
 | Revisar el estilo | `python revisar_estilo.py capitulos/04_caracterizacion_rf.tex` |
 | Compilar | `.\compilar.bat` |
+| Rehacer el resumen de la checklist | `python actualizar_checklist.py` |
 
 Hace falta Python con PyMuPDF (`pip install pymupdf`) y MiKTeX.
 
@@ -116,8 +151,3 @@ Hace falta Python con PyMuPDF (`pip install pymupdf`) y MiKTeX.
 | [GUIA_ESTILO.md](GUIA_ESTILO.md) | Cómo escribimos y qué frases evitamos |
 | `capitulos/` | El texto, un archivo por capítulo |
 | `comentarios/` | Los PDF con notas de cada vuelta |
-
-## Cómo vamos
-
-Está en [CHECKLIST.md](CHECKLIST.md), con quién escribió cada sección y quién ya la corrigió. Cuando
-termines de corregir una, decile a Claude "marcá la 4.3 como corregida por mí y subilo".

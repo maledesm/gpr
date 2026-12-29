@@ -70,3 +70,126 @@ lee en
   d_n = n\,(d + d_0) - d_0 .
   \label{eq:distancia_fantasma}
 \end{equation}
+
+\section{Medición de los cables}
+\label{sec:desarrollo_cables}
+
+Acá se detalla cómo se obtuvieron el retardo y la pérdida de los cables de la
+Sección~\ref{sec:cables}, y se agregan las mediciones que no entraron ahí.
+
+Cada cable se conectó entre los dos puertos del analizador, calibrado antes en
+ambos. Se midieron 801 puntos entre 500 y 2500~MHz, con un ancho de banda de
+frecuencia intermedia de 1~kHz y un promedio de cuatro barridos.
+
+\subsection{Pérdida y retardo}
+
+Un cable adaptado atenúa la señal y la retrasa un tiempo $\tau_c$, de modo que
+\begin{equation}
+  S_{21}(f) = |S_{21}(f)|\,e^{-j 2\pi f \tau_c} .
+  \label{eq:s21_cable}
+\end{equation}
+La pérdida en decibeles es
+\begin{equation}
+  A(f) = -20\log_{10}|S_{21}(f)| ,
+\end{equation}
+e incluye la de los dos conectores.
+
+La fase de $S_{21}$ es una recta en función de la frecuencia, y el retardo sale
+de su pendiente,
+\begin{equation}
+  \tau_c = -\frac{1}{2\pi}\,\frac{d\varphi_{21}}{df} .
+  \label{eq:retardo_fase}
+\end{equation}
+El analizador entrega la fase entre $-180$° y 180°, por lo que antes hay que
+desenrollarla, es decir, sumarle las vueltas completas que faltan. Eso se puede
+hacer sin error si entre dos puntos seguidos la fase cambia menos de 180°. En el
+cable más largo cambia 13°. Después se ajustó una recta por cuadrados mínimos a
+los 801 puntos. La Figura~\ref{fig:cables_fase} muestra la fase desenrollada de
+los cuatro cables.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics{figuras/cables/cables_fase.pdf}
+  \caption[Fase de S21 de los cables]{Fase desenrollada de $S_{21}$, contada en
+  vueltas desde los 500~MHz. Las curvas de los dos RG-213 se superponen.}
+  \label{fig:cables_fase}
+\end{figure}
+
+Con el retardo y el largo nominal $L$, el factor de velocidad es
+\begin{equation}
+  \mathrm{VF} = \frac{L}{c\,\tau_c} ,
+\end{equation}
+que reemplazado en $d_c = c\,\tau_c/2$ da la
+ecuación~\eqref{eq:distancia_cable}.
+
+\subsection{Reflexión y desvío de fase}
+
+La Figura~\ref{fig:cables_indicios} compara los cuatro cables. Arriba está el
+$S_{11}$, que indica cuánta señal vuelve reflejada. Abajo está la diferencia
+entre la fase medida y la recta ajustada. En un cable en buen estado el retardo
+es casi el mismo en todas las frecuencias y esa diferencia es chica.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics{figuras/cables/cables_indicios.pdf}
+  \caption[Reflexión y desvío de fase de los cables]{Reflexión y desvío de fase
+  de los cables. Arriba, módulo de $S_{11}$. Abajo, diferencia entre la fase de
+  $S_{21}$ y la recta que mejor la ajusta. La zona sombreada es la banda del
+  radar.}
+  \label{fig:cables_indicios}
+\end{figure}
+
+La Tabla~\ref{tab:cables_detalle} tiene el valor eficaz del desvío en todo el
+barrido y el peor valor de $S_{11}$ y de $S_{22}$ en la banda del radar. El
+cable de 2,6~m es el que más refleja y el que más se aparta de la recta, con
+1,8° contra 0,4° en el de 3~m y 0,1° en los RG-213.
+
+\begin{table}[!htb]
+  \centering
+  \caption[Fase y adaptación de los cables]{Fase y adaptación de los cables. El
+  $S_{11}$ y el $S_{22}$ son los máximos entre 983 y 1999~MHz.}
+  \label{tab:cables_detalle}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Cable & Retardo [ns] & VF & Desvío de fase [°] & $S_{11}$ [dB] &
+    $S_{22}$ [dB] \\
+    \midrule
+    RG-58, 3~m & 14,319 & 0,699 & 0,37 & $-14{,}5$ & $-14{,}5$ \\
+    RG-58, 2,6~m & 11,686 & 0,742 & 1,78 & $-11{,}6$ & $-11{,}1$ \\
+    RG-213 A, 1~m & 4,983 & 0,669 & 0,09 & $-20{,}9$ & $-20{,}7$ \\
+    RG-213 B, 1~m & 4,975 & 0,671 & 0,08 & $-22{,}1$ & $-21{,}9$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Ubicación de las reflexiones}
+
+La transformada inversa de Fourier de $S_{11}$ muestra las reflexiones en
+función del tiempo. Una reflexión a una distancia $x$ del extremo aparece en el
+tiempo que tarda la señal en ir y volver,
+\begin{equation}
+  t = \frac{2x}{\mathrm{VF}\,c} ,
+\end{equation}
+y la del extremo opuesto, en $2\tau_c$. Con $S_{22}$ se ve lo mismo desde la
+otra punta. Se usó una ventana de Hann.
+
+En los cuatro cables las reflexiones más grandes son las de los dos extremos,
+donde están los conectores (Figura~\ref{fig:cables_reflexiones}). La del
+extremo opuesto cae en $2\tau_c$, con el retardo obtenido de $S_{21}$, y eso
+sirve para comprobar que las dos mediciones coinciden.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics{figuras/cables/cables_reflexiones.pdf}
+  \caption[Reflexiones en los cables]{Reflexiones en los cables en función del
+  tiempo de ida y vuelta, calculadas a partir de $S_{11}$ y $S_{22}$. La línea
+  punteada marca $2\tau_c$.}
+  \label{fig:cables_reflexiones}
+\end{figure}
+
+El cable de 2,6~m tiene además una reflexión interna en 12,6~ns desde un extremo
+y en 10,8~ns desde el otro. Los dos tiempos suman 23,4~ns, igual que
+$2\tau_c$, así que corresponden al mismo punto, a unos 1,4~m de una de las
+puntas. Está apenas por encima de las demás, y el cable de 3~m también tiene
+reflexiones internas, algo más débiles. Con estas mediciones no se puede
+asegurar si la pérdida de más viene de los conectores o del propio cable.

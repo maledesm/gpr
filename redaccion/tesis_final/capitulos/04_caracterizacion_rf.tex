@@ -273,10 +273,103 @@ radiofrecuencia del Capítulo~\ref{ch:filtrado}.
 
 \section{Cables}
 \label{sec:cables}
-\begin{cartel}[\ruta{redaccion/tesis_gpr_fmcw.tex} \quad \ruta{GPRv2/docs/CABLES/}]
-  \item Pérdidas y retardo medidos con el VNA
-  \item Distancia aparente
-\end{cartel}
+
+En las primeras mediciones, una placa puesta a 1~m aparecía a varios metros.
+Al acercarla la frecuencia bajaba y al alejarla subía, como tenía que ser,
+pero la distancia estaba corrida. Una parte del error venía del
+procesamiento, que tomaba mal el período de la triangular. La otra eran los
+cables de las antenas.
+
+\subsection{Distancia aparente}
+
+El radar no mide directamente la distancia al blanco. Mide la diferencia de
+tiempo entre las dos señales que llegan al mezclador. Una llega casi directo
+desde el divisor de potencia, por una conexión de unos 5~cm. La otra pasa por
+el cable de la antena transmisora, va y vuelve del blanco y pasa por el cable
+de la antena receptora. El retardo de los dos cables se suma entonces al del
+aire.
+
+Para pasar de tiempo a distancia se supone que todo el recorrido fue por el
+aire, ida y vuelta. Por eso el retardo total se multiplica por la velocidad de
+la luz $c$ y se divide por dos. Con el tiempo que la señal pasa en los cables
+se hace la misma cuenta, aunque ahí no recorrió ninguna distancia hasta el
+blanco. Un cable de largo $L$ agrega entonces una distancia aparente
+\begin{equation}
+  d_c = \frac{c\,\tau_c}{2} = \frac{L}{2\,\mathrm{VF}} ,
+  \label{eq:distancia_cable}
+\end{equation}
+donde $\tau_c$ es el retardo del cable y $\mathrm{VF}$ su factor de
+velocidad, es decir, la velocidad en el cable dividida por la del vacío. Con
+un $\mathrm{VF}$ de 0,66, el valor nominal de estos coaxiles, cada metro de
+cable agrega unos 0,76~m.
+
+Este corrimiento no depende de la posición del blanco. Si la placa se mueve
+1~m, la lectura también cambia 1~m, y para corregirla alcanza con restar una
+constante (Capítulo~\ref{ch:procesamiento}).
+
+\subsection{Mediciones}
+
+Los cables originales eran dos RG-58, uno de 3~m y otro de 2,6~m. Para
+reemplazarlos se usaron dos RG-213 de 1~m que ya estaban armados en el
+laboratorio. Ese largo además era conveniente. El RG-213 es un cable grueso, y
+si es muy corto no se puede maniobrar para acomodarlo al armado del radar.
+
+El 14 de septiembre de 2026 se midieron los cuatro con un analizador vectorial
+de redes FieldFox N9923A, entre 500 y 2500~MHz. La pérdida sale del módulo de
+$S_{21}$ y el retardo, de la pendiente de su fase. La
+Tabla~\ref{tab:cables} resume los resultados y la
+Figura~\ref{fig:cables_perdidas} muestra la pérdida por metro. El
+procedimiento y el resto de las mediciones están en el
+\hyperref[ch:desarrollos]{Apéndice~\ref*{ch:desarrollos}}.
+
+\begin{table}[!htb]
+  \centering
+  \caption[Retardo, distancia aparente y pérdida de los cables]{Retardo,
+  distancia aparente y pérdida de los cables. El factor de velocidad se
+  calculó con el largo nominal.}
+  \label{tab:cables}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    & Retardo & Distancia & & \multicolumn{3}{c}{Pérdida [dB]} \\
+    \cmidrule(l){5-7}
+    Cable & [ns] & aparente [m] & VF & 1~GHz & 1,5~GHz & 2~GHz \\
+    \midrule
+    RG-58, 3~m & 14,32 & 2,15 & 0,70 & 1,47 & 1,86 & 2,36 \\
+    RG-58, 2,6~m & 11,69 & 1,75 & 0,74 & 2,23 & 3,00 & 4,85 \\
+    RG-213 A, 1~m & 4,98 & 0,75 & 0,67 & 0,26 & 0,34 & 0,43 \\
+    RG-213 B, 1~m & 4,97 & 0,75 & 0,67 & 0,29 & 0,38 & 0,46 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics{figuras/cables/cables_perdidas.pdf}
+  \caption[Pérdida por metro de los cables]{Pérdida por metro de los cuatro
+  cables. La zona sombreada es la banda del radar.}
+  \label{fig:cables_perdidas}
+\end{figure}
+
+El RG-58 de 2,6~m pierde más que el de 3~m, aunque es más corto. A 2~GHz la
+diferencia es de 2,5~dB. También es el que más señal refleja y el que tiene la
+fase menos lineal, como se muestra en la Sección~\ref{sec:desarrollo_cables}.
+Se supuso que el problema era el desgaste de los conectores, porque eran cables
+viejos, y se lo descartó.
+
+% que la tabla y la figura no pasen a la subseccion siguiente
+\FloatBarrier
+\subsection{Efecto del cambio de cables}
+
+Los dos RG-58 se dejaron de usar, y las mediciones siguientes se hicieron con
+los RG-213. Los primeros agregaban 3,90~m a la distancia aparente y los nuevos
+agregan 1,49~m. En el radar completo el corrimiento es mayor,
+porque las bocinas y el resto de la cadena también tienen retardo. Ese valor
+se obtiene con la calibración.
+
+La pérdida de los dos cables juntos bajó de 4,9 a 0,7~dB a 1,5~GHz, y de 7,2 a
+0,9~dB a 2~GHz. En el cable de transmisión esa pérdida reduce la potencia que
+llega a la antena. En el de recepción atenúa el eco antes del amplificador de
+bajo ruido, donde ya no se puede recuperar.
 
 \section{Niveles de potencia}
 \begin{cartel}

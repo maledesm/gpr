@@ -233,7 +233,7 @@ Hay que resolverlos antes de escribir la sección correspondiente.
 
 | Dato | Versiones | Propuesta |
 |---|---|---|
-| Corrimiento de distancia | 2,69 m (GPRv2, 28/9) y 2,08 m (GPRv3, 14/12) | **Sin explicar.** Confirmar qué cables y conexiones había cada día |
+| Corrimiento de distancia | 2,69 m (GPRv2, 28/9) y 2,08 m (GPRv3, 14/12) | **Sin explicar.** No son los cables: según Santiago, los dos días estaban los RG-213 de 1 m. Revisar el resto de la cadena y el procesamiento |
 | Ancho de banda | 1040, 1016 y 1006 MHz | 1016 es la medida en barrido. 1006 es la que usa GPRv3 para la distancia. 1040 es de la curva vieja |
 | Triangular | 0,36 a 3,36 V y 0,12 a 3,06 V | 0,12 a 3,06 V, medida con el Tektronix |
 | Orden en RF | Atenuador antes del PA (plan de TPP) o después del filtro (procedimiento de armado) | Mirar la caja |
@@ -259,4 +259,5 @@ servir para 2.2. Si no, quedan afuera.
 6. Cap. 10 y cap. 11, con las mediciones que faltan.
 7. Cap. 1, cap. 12 y resumen.
 
-Los pasos para trabajar cada sección están en [COMO_ESCRIBIMOS.md](COMO_ESCRIBIMOS.md).
+Los pasos para trabajar cada sección están en [COMO_ESCRIBIMOS.md](COMO_ESCRIBIMOS.md), y en qué está cada
+una, en [CHECKLIST.md](CHECKLIST.md). Si se cambia el largo de una sección, hay que cambiarlo en los dos.
