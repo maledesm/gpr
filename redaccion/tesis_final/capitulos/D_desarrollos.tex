@@ -193,3 +193,96 @@ $2\tau_c$, así que corresponden al mismo punto, a unos 1,4~m de una de las
 puntas. Está apenas por encima de las demás, y el cable de 3~m también tiene
 reflexiones internas, algo más débiles. Con estas mediciones no se puede
 asegurar si la pérdida de más viene de los conectores o del propio cable.
+
+\section{Filtro de diezmado}
+\label{sec:desarrollo_diezmado}
+
+Acá se explica por qué hay que filtrar antes de reducir la frecuencia de muestreo, y se
+comparan los filtros que usa el firmware (Sección~\ref{sec:adq_firmware}) con el promedio
+que se usaba al principio.
+
+Con 12\,000 muestras por segundo solo se pueden representar frecuencias de hasta
+6~kHz. Si en la entrada hay algo más rápido, como ruido o una interferencia, no
+desaparece, sino que se ve como una frecuencia más baja. Por ejemplo, un tono de 11~kHz
+aparecería en 1~kHz, igual que el eco de un blanco a unos 7~m. Una vez descartadas las
+muestras ya no hay forma de distinguirlos, así que lo que está por encima de 6~kHz se
+tiene que filtrar antes~\cite{Crochiere1983}.
+
+La primera versión del firmware promediaba cada grupo de cuatro muestras. El promedio
+atenúa poco, y el tono de 11~kHz del ejemplo quedaba apenas 10 veces más chico. Se lo
+reemplazó por dos filtros digitales seguidos. El primero corta cerca de 12~kHz y
+después descarta una de cada dos muestras, con lo que se pasa de 48\,000 a 24\,000 por
+segundo. El segundo hace lo mismo con corte cerca de 6~kHz, y quedan 12\,000. Los dos
+son de media banda y tienen los mismos 31 coeficientes. En este tipo de filtro casi la
+mitad de los coeficientes vale cero, lo que ahorra cuentas al microcontrolador.
+
+La Figura~\ref{fig:adq_diezmado} muestra cuánto deja pasar cada opción según la
+frecuencia de entrada. En 0~dB la señal pasa entera, y cada 20~dB menos es 10 veces más
+chica. En la zona azul está el batido, y ahí conviene que la curva sea plana. Las zonas
+grises son las que caerían sobre la azul al descartar muestras, y ahí conviene que esté
+lo más abajo posible. Los filtros nuevos varían menos de 0,004~dB en la zona azul y
+atenúan las grises al menos 71~dB, unas 3500 veces. Con el promedio, en el peor caso la
+atenuación era de 7~dB, poco más de 2 veces.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics{figuras/adquisicion/adq_diezmado.pdf}
+  \caption[Respuesta del filtro de diezmado]{Respuesta calculada de los
+  filtros de diezmado y del promedio que se usaba antes. En azul, la banda del batido,
+  hasta 4~kHz. En gris, las frecuencias que caerían sobre ella.}
+  \label{fig:adq_diezmado}
+\end{figure}
+
+Cada filtro es simétrico y retrasa la señal 15 muestras, la mitad de su largo. El
+primero trabaja a 48\,000 muestras por segundo y el segundo a 24\,000, de modo que el
+retardo total es
+\begin{equation}
+  \frac{15}{48\,000} + \frac{15}{24\,000} \approx 0{,}94~\text{ms} .
+\end{equation}
+Es el mismo para todas las frecuencias. El firmware lo descuenta al numerar las
+muestras, porque si no la rampa quedaría cortada fuera de lugar.
+
+\section{Detalles del sincronismo}
+\label{sec:desarrollo_sincronismo}
+
+Acá se completa la Sección~\ref{sec:adq_sincronismo} con el defecto que apareció al leer
+la triangular y con la forma en que se ubican los cambios de nivel de la cuadrada.
+
+\subsection{Lectura de la triangular}
+
+Un divisor resistivo llevaba la triangular al \ac{ADC} interno del ESP32-C3, que la leía
+una vez por bloque de 256 muestras. Al superponer las lecturas de muchos períodos se
+vieron dos triangulares en lugar de una, separadas unos 0,24~V
+(Figura~\ref{fig:adq_triangular}).
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics{figuras/adquisicion/adq_triangular.pdf}
+  \caption[Triangular leída con el ESP32-C3]{Triangular leída con el ADC del ESP32-C3 el
+  18 de septiembre de 2026. Son 20~s de lecturas superpuestas en un período.}
+  \label{fig:adq_triangular}
+\end{figure}
+
+Un error de tiempo habría corrido una respecto de la otra en sentido horizontal, y se
+cruzarían cerca del vértice. La separación, en cambio, era casi la misma en toda la
+rampa, salvo cerca de 0~V, donde el conversor recorta. Se trataba entonces de un error en
+la tensión leída. En lecturas separadas por microsegundos el valor ya saltaba de una
+triangular a la otra. No se encontró el origen. El defecto afectaba poco al cálculo del
+período, porque las lecturas se repartían casi en partes iguales entre las dos.
+
+\subsection{Ubicación de los cambios de nivel}
+
+La cuadrada entra a un pin digital del ESP32-C3. Su flanco de subida corresponde al
+vértice superior de la triangular y el de bajada, al inferior. El nivel alto medido fue de
+2,63~V, y el microcontrolador necesita al menos 2,475~V para
+reconocerlo~\cite{ESP32C3}. El margen es chico, de unos 0,15~V.
+
+Cada flanco genera una interrupción que guarda el instante $t_f$ en que ocurrió. También
+se guarda el instante $t_b$ en que termina de llegar cada bloque de muestras. Los dos se
+toman con el mismo reloj. Si $n_b$ es la posición de la muestra con la que terminó el
+bloque y $f_s$ la frecuencia de muestreo, la posición del flanco es
+\begin{equation}
+  n_f = n_b + (t_f - t_b)\,f_s ,
+\end{equation}
+que en general cae entre dos muestras, por lo que se conserva la fracción. Durante los
+2~ms siguientes a un flanco se ignora cualquier otro, para evitar rebotes.

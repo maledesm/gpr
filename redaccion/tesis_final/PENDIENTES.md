@@ -19,6 +19,7 @@ Fecha: ____________  Quiénes: ____________
 | **Importante** | B. Placa con y sin el filtro de RF | 11.3 |
 | **Importante** | C. Tensiones, consumo y autonomía | 10.2 y 10.4 |
 | **Importante** | D. Anotar qué módulos tiene la caja | 3.2 |
+| **Importante** | J. Comparar la placa de adquisición con el esquemático | 8.2 |
 | Optativa | E. Potencia a la salida del filtro | 7.5 y 1.4 |
 | Optativa | F. Placa en distancias que no se usaron para calibrar | 11.2 |
 | Optativa | G. Dos blancos que se acercan | 11.5 |
@@ -125,6 +126,21 @@ de un eco del lugar. Con el filtro no debería estar. No hay que calibrar de nue
   amplificador de potencia, y el procedimiento de armado, después del filtro
 - [x] Valor del atenuador de la caja: 3 dB (VAT-3A+)
 
+### J. Placa de adquisición contra el esquemático
+
+La Figura 8.1 se dibujó con las notas del repo (`docs/conexionado.md` y el firmware), sin seguir las pistas
+de la placa. Se hace con la placa desconectada del USB y el multímetro en continuidad.
+
+- [ ] Foto de los dos lados de la placa, y otra con los módulos fuera de los zócalos
+- [ ] Filtro de los 5 V: ¿están la resistencia de 10 Ω y el capacitor de 100 µF entre el `5V` del ESP32 y el
+  `5V` del PCM1808? Valores: ______ Ω y ______ µF
+- [ ] Resistencia suelta de arriba a la derecha: ______ Ω, conectada entre ____________ y ____________
+- [ ] Componentes verdes al lado del PCM1808. Qué son, qué valor tienen y a dónde van: ____________
+- [ ] Entrada del batido: ¿el centro del SMA va directo a `LIN`, o hay algo en el medio? ____________
+- [ ] Bornera: el + va a `GPIO1` y el − a masa
+- [ ] `FMT`, `MD1` y `MD0` van a masa
+- [ ] Corregir la figura y el texto de la 8.2 si algo no coincide, y sacar la marca roja
+
 ### Optativas
 
 - [ ] **E. Potencia a la salida del filtro.** Con todo apagado, conectar la salida del filtro al analizador
@@ -171,7 +187,8 @@ de un eco del lugar. Con el filtro no debería estar. No hay que calibrar de nue
 | ⬜ | La distancia al matafuegos, ¿se midió al frente o al centro? | Los dos | 11.4 |
 | ⬜ | Separación entre las bocinas en los ensayos. Los 10 cm entre bordes no son seguros y se sacaron de la 3.3 | Los dos | 5 y 11 |
 | ⬜ | Si queda "Antenas en CST". En el repo no hay nada de CST | Martín | 5.5 |
-| ⬜ | Si se hizo la prueba de `docs/validacion_banco.md`, que está vacía | Martín | 8.6 |
+| ⬜ | Si se hizo la prueba de `docs/validacion_banco.md`, que está vacía. Santi recuerda pruebas básicas con el generador y el osciloscopio (29/12) | Martín | 8.6 |
+| ⬜ | Si el esquemático de la placa de adquisición (Figura 8.1) es como quedó armada. Santi no lo sabe (29/12). Si Martín tampoco, se mira en el laboratorio, punto J | Martín | 8.2 |
 
 ### Los +24 dBm
 

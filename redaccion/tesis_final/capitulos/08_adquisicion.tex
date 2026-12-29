@@ -2,36 +2,283 @@
 \label{ch:adquisicion}
 
 \section{Requisitos}
-\begin{cartel}
-  \item Banda del batido y rango dinámico
-\end{cartel}
+\label{sec:adq_requisitos}
+
+El batido que sale del mezclador es una señal de audio. Su frecuencia se puede
+calcular a partir del barrido. Para un blanco a una distancia $d$,
+\begin{equation}
+  f_b = \frac{2\,B\,d}{c\,T} ,
+  \label{eq:adq_batido}
+\end{equation}
+donde $B$ es el ancho del barrido, $T$ lo que dura una rampa y $c$ la velocidad de la
+luz. Con los 1016~MHz medidos en la Sección~\ref{sec:barrido_dinamico} y una rampa
+nominal de 50~ms, cada metro corresponde a unos 135~Hz. Es un valor calculado, que
+supone una rampa perfectamente lineal, y alcanza para elegir el conversor. Un blanco
+a 10~m queda por debajo de 1,5~kHz. A esa frecuencia se suma la que agregan los cables
+(Sección~\ref{sec:cables}), que equivalen a unos pocos metros más.
+
+El límite inferior también importa. En las primeras mediciones la señal se
+miraba con el osciloscopio y el barrido duraba 1,46~s, de modo que los blancos
+cercanos daban un batido de pocos hertz. Los conversores de audio no dejan pasar
+la continua y atenúan esa zona. El problema se resolvió con un barrido más
+rápido, que lleva el mismo blanco a una frecuencia más alta.
+
+El osciloscopio tenía además otra limitación. Es de 8~bits, o sea que divide la
+pantalla en 256 escalones. A la entrada llegan juntas una señal grande, que pasa
+directo de una antena a la otra, y los ecos, que pueden ser mucho más chicos. La
+escala se tiene que ajustar para que entre la grande. Un eco 250 veces menor queda
+entonces del tamaño de un solo escalón y casi no se distingue. Hacía falta un
+conversor con escalones más finos, que además pudiera grabar en forma continua.
+
+También era necesario saber en qué momento de la rampa se tomó cada muestra, porque el
+procesamiento trabaja con una rampa por vez.
 
 \section{Hardware}
-\begin{cartel}[\ruta{docs/PCM1808_hardware.md} \quad \ruta{docs/conexionado.md}]
-  \item PCM1808 y ESP32-C3
-  \item Conexionado
-\end{cartel}
+\label{sec:adq_hardware}
+
+Se eligió el PCM1808 de Texas Instruments, un \ac{ADC} estéreo de audio de
+24~bits que se consigue montado en un módulo. Es una solución económica y
+práctica, con resolución de sobra para esta señal. Los 24~bits son el largo de la
+palabra. El rango dinámico típico es de 99~dB~\cite{PCM1808}, equivalente a unos
+16~bits ideales. Como alternativa se probó una placa de audio externa, la
+Behringer UMC22, que no llegó a usarse para medir con el radar.
+
+El PCM1808 se conecta a un ESP32-C3, un microcontrolador de un solo núcleo a
+160~MHz con interfaz I\textsuperscript{2}S y USB~\cite{ESP32C3}. La
+Figura~\ref{fig:adq_esquematico} muestra el esquemático y la
+Figura~\ref{fig:adq_placa}, la placa armada. Los dos módulos van sobre zócalos en una
+placa perforada, para poder reemplazarlos sin desoldar.
+
+El ESP32-C3 genera los tres relojes y el PCM1808 trabaja como esclavo. La frecuencia
+de muestreo es de 48~kHz, el reloj maestro (SCK) de 12,288~MHz y el de bit (BCK) de
+3,072~MHz, es decir, 256 y 64 veces la de muestreo. LRC indica a qué canal
+corresponde cada dato. El modo de trabajo se fija con FMT, MD1 y MD0 a masa.
+
+La placa se alimenta por el mismo USB que la conecta a la computadora. Los 5~V del
+USB son ruidosos y alimentan la parte analógica del conversor, por lo que pasan antes
+por un filtro de 10~$\Omega$ y 100~$\mu$F, con corte en 159~Hz.
+
+\begin{figure}[!htb]
+  \centering
+  \begin{tikzpicture}[
+      font=\scriptsize, line width=0.6pt,
+      chip/.style={draw=black!55, fill=black!7, rounded corners=2pt},
+      pin/.style={font=\tiny, inner sep=2pt},
+      punto/.style={circle, fill, inner sep=1.1pt},
+      masa/.pic={\draw (0,0) -- (0,-0.15) (-0.2,-0.15) -- (0.2,-0.15)
+                 (-0.13,-0.22) -- (0.13,-0.22) (-0.06,-0.29) -- (0.06,-0.29);}]
+    \draw[chip] (3.4,0) rectangle (6.6,-4.7);
+    \draw[chip] (9.8,0) rectangle (12.6,-4.7);
+    \node[align=center] at (4.85,-2.0) {Módulo\\PCM1808};
+    \node[align=center] at (11.65,-2.2) {ESP32-C3\\SuperMini};
+    % Alimentación
+    \node[pin, below] at (5.0,0) {5V};
+    \node[pin, below] at (11.2,0) {5V};
+    \draw (5.0,0) -- (5.0,1.2) -- (8.2,1.2) (9.2,1.2) -- (11.2,1.2) -- (11.2,0);
+    \draw[fill=white] (8.2,1.09) rectangle (9.2,1.31);
+    \node[above] at (8.7,1.31) {10 $\Omega$};
+    \node[punto] at (7.3,1.2) {};
+    \draw (7.3,1.2) -- (7.3,0.75) (7.05,0.75) -- (7.55,0.75) (7.05,0.63) -- (7.55,0.63) (7.3,0.63) -- (7.3,0.4);
+    \pic at (7.3,0.4) {masa};
+    \node[right] at (7.55,0.69) {100 $\mu$F};
+    \node[pin] at (7.14,0.89) {+};
+    % Conexiones entre los módulos
+    \foreach \y/\a/\b in {-0.6/3.3/3V3, -1.4/SCK/GPIO4, -2.0/BCK/GPIO5, -2.6/LRC/GPIO6, -3.2/OUT/GPIO7, -4.1/GND/GND} {
+      \node[pin, left]  at (6.6,\y) {\a};
+      \node[pin, right] at (9.8,\y) {\b};
+      \draw (6.6,\y) -- (9.8,\y);}
+    \foreach \y in {-1.4,-2.0,-2.6} \draw[-{Stealth[length=2mm]}] (8.6,\y) -- (8.0,\y);
+    \draw[-{Stealth[length=2mm]}] (7.9,-3.2) -- (8.5,-3.2);
+    \node[punto] at (8.2,-4.1) {};
+    \draw (8.2,-4.1) -- (8.2,-4.4); \pic at (8.2,-4.4) {masa};
+    % Entrada del batido
+    \draw[fill=white] (1.4,-0.8) circle (0.22); \fill (1.4,-0.8) circle (0.06);
+    \draw (1.4,-0.8) -- (3.4,-0.8) (1.4,-1.02) -- (1.4,-1.3); \pic at (1.4,-1.3) {masa};
+    \node[pin, right] at (3.4,-0.8) {LIN};
+    \node[above, align=center] at (1.4,-0.55) {Batido\\(SMA)};
+    % Modo de trabajo
+    \foreach \y/\a in {-2.6/FMT, -3.2/MD1, -3.8/MD0} {
+      \node[pin, right] at (3.4,\y) {\a}; \draw (3.4,\y) -- (2.8,\y);}
+    \draw (2.8,-2.6) -- (2.8,-4.1); \node[punto] at (2.8,-3.2) {}; \node[punto] at (2.8,-3.8) {};
+    \pic at (2.8,-4.1) {masa};
+    % Sincronismo y USB
+    \draw[fill=white] (13.9,-0.55) rectangle (14.5,-1.75);
+    \draw (14.2,-0.85) circle (0.14) (14.2,-1.45) circle (0.14);
+    \node[pin, left] at (12.6,-0.85) {GPIO1};
+    \draw (12.6,-0.85) -- (14.06,-0.85) (14.06,-1.45) -- (13.4,-1.45) -- (13.4,-1.7); \pic at (13.4,-1.7) {masa};
+    \node[above, align=center] at (14.2,-0.5) {Sincronismo\\(bornera)};
+    \node[pin, left] at (12.6,-3.6) {USB};
+    \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, line width=1.2pt] (12.6,-3.6) -- (13.7,-3.6);
+    \node[right] at (13.7,-3.6) {Computadora};
+  \end{tikzpicture}
+  \caption[Esquemático de la placa de adquisición]{Esquemático de la placa de
+  adquisición. Los nombres de las patas son los que figuran en los módulos.
+  \pendiente{comparar con la placa armada}}
+  \label{fig:adq_esquematico}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.56\textwidth]{figuras/adquisicion/placa.jpg}
+  \caption[Placa de adquisición]{Placa de adquisición. Se quitaron el fondo y dos marcas de
+  un armado anterior.}
+  \label{fig:adq_placa}
+\end{figure}
+
+Con 5~V de alimentación analógica, el PCM1808 admite 3,0~V pico a pico a fondo de
+escala, y presenta una impedancia de entrada de 60~k$\Omega$~\cite{PCM1808}. El
+batido, medido con el osciloscopio después del filtro de banda base
+(Capítulo~\ref{ch:filtrado}), estaba entre 0,6 y 0,85~V pico a pico. Por eso se
+conectó sin otra etapa de ganancia.
+
+El corte inferior del conversor tiene dos partes. Una es el pasaaltos digital
+interno, con corte en 0,91~Hz a 48~kHz. La otra la forman el capacitor de entrada
+de 10~$\mu$F y los 60~k$\Omega$, con corte en 0,27~Hz. Entre los dos dan unos
+1,2~Hz, y con una onda cuadrada en la entrada se midieron 1,27~Hz. El filtro de
+banda base corta en 19~Hz, así que el conversor no agrega una limitación.
 
 \section{Firmware}
-\begin{cartel}[\ruta{GPRv3/README.md} \quad \ruta{redaccion/procesamiento.tex}]
-  \item Sobremuestreo y diezmado
-  \item Retardo del filtro
-\end{cartel}
+\label{sec:adq_firmware}
+
+La Figura~\ref{fig:adq_firmware} resume lo que hace el programa del ESP32-C3. Recibe
+las muestras del conversor por \ac{DMA}, sin ocupar al procesador, reduce la frecuencia
+de muestreo, agrega los flancos de sincronismo y manda todo a la computadora.
+
+\begin{figure}[!htb]
+  \centering
+  \begin{tikzpicture}[
+      font=\scriptsize, >={Stealth[length=2mm]}, line width=0.6pt,
+      blk/.style={draw=black!55, fill=black!7, rounded corners=2pt, align=center,
+                  minimum width=2.1cm, minimum height=1.15cm},
+      ext/.style={blk, fill=white},
+      tasa/.style={midway, above, align=center, font=\tiny, inner sep=2pt}]
+    \node[ext] (adc) at (0,0)      {PCM1808};
+    \node[blk] (f1)  at (3.5,0)    {Filtro y una\\de cada dos};
+    \node[blk] (f2)  at (7.0,0)    {Filtro y una\\de cada dos};
+    \node[blk] (paq) at (10.5,0)   {Armado de\\paquetes};
+    \node[ext] (pc)  at (13.7,0)   {Computadora};
+    \node[ext] (syn) at (10.5,-1.9) {Cuadrada de\\sincronismo};
+    \draw[->] (adc) -- node[tasa]{48\,000\\muestras/s} (f1);
+    \draw[->] (f1)  -- node[tasa]{24\,000\\muestras/s} (f2);
+    \draw[->] (f2)  -- node[tasa]{12\,000\\muestras/s} (paq);
+    \draw[->] (paq) -- node[tasa]{USB} (pc);
+    \draw[->] (syn) -- (paq);
+  \end{tikzpicture}
+  \caption[Funcionamiento del firmware]{Funcionamiento del firmware. En gris, lo que
+  hace el ESP32-C3.}
+  \label{fig:adq_firmware}
+\end{figure}
+
+El conversor entrega 48\,000 muestras por segundo, muchas más de las que necesita un
+batido de pocos kilohertz. El firmware las baja a 12\,000 en dos pasos, y así quedan
+cuatro veces menos datos para transmitir y procesar. Esta reducción se llama diezmado.
+En cada paso se filtra antes de descartar muestras, porque si no, las frecuencias altas
+aparecerían como un batido falso.
+
+Con estos filtros el batido pasa sin cambios apreciables hasta 4~kHz, y lo que podría
+confundirse con él queda atenuado al menos 71~dB. El detalle está en el
+\hyperref[sec:desarrollo_diezmado]{Apéndice~\ref*{sec:desarrollo_diezmado}}. El filtrado
+agrega un retardo fijo de 0,9~ms, que el firmware descuenta al numerar las muestras.
 
 \section{Sincronismo}
-\begin{cartel}[\ruta{GPRv3/README.md} \quad \ruta{redaccion/procesamiento.tex}]
-  \item Primero leyendo la triangular
-  \item Después con los flancos de la cuadrada
-\end{cartel}
+\label{sec:adq_sincronismo}
 
+Para cortar la señal en rampas hay que saber en qué muestra empieza cada una. En las
+primeras mediciones el barrido lo daba un generador de funciones del laboratorio, cuya
+salida de sincronismo no funcionaba. Como reemplazo, el ESP32-C3 leía la misma
+triangular que sintoniza el VCO y la computadora calculaba el período y el comienzo de
+las rampas. El método permitió medir, pero necesitaba que el período no cambiara.
+
+El generador propio (Capítulo~\ref{ch:generacion_barrido}) entrega, además de la
+triangular, una cuadrada que cambia de nivel en cada vértice. Esa señal entra por la
+bornera de la placa. Cada cambio marca el comienzo de una rampa, y el nivel indica si es
+de subida o de bajada. La Figura~\ref{fig:adq_sincronismo} muestra el batido cortado de
+esta manera.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics{figuras/adquisicion/adq_sincronismo.pdf}
+  \caption[Batido cortado en rampas]{Batido cortado en rampas con la cuadrada de
+  sincronismo, el 14 de diciembre de 2026. Las líneas verticales son los cambios de
+  nivel.}
+  \label{fig:adq_sincronismo}
+\end{figure}
+
+Así cada rampa se corta por sus propios vértices, sin suponer un período constante. En
+el \hyperref[sec:desarrollo_sincronismo]{Apéndice~\ref*{sec:desarrollo_sincronismo}} se
+explica cómo se ubica cada cambio entre las muestras, y un defecto que tenía la lectura
+de la triangular.
+
+\FloatBarrier
 \section{Protocolo con la computadora}
-\begin{cartel}[\ruta{GPRv3/README.md}]
-  \item Paquetes, CRC e índice de muestra
-  \item Caudal
-\end{cartel}
+\label{sec:adq_protocolo}
+
+Al principio las muestras se mandaban como texto, y cada una ocupaba varios
+caracteres. A 6000 muestras por segundo ya se usaban 78~kB/s, cerca del máximo de la conexión.
+
+La versión actual manda paquetes binarios. Con 24~bits por muestra, 12\,000
+muestras por segundo ocupan 38~kB/s. Cada paquete empieza con dos bytes fijos, que
+permiten encontrar el comienzo, y termina con un \ac{CRC} de 16~bits, que detecta
+si llegó dañado. La Tabla~\ref{tab:adq_paquetes} muestra los principales.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Principales paquetes que la placa envía a la computadora.}
+  \label{tab:adq_paquetes}
+  \begin{tabular}{ll}
+    \toprule
+    Paquete & Contenido \\
+    \midrule
+    Datos       & Índice de la primera muestra y muestras de 24~bits \\
+    Sincronismo & Posición del flanco, nivel e instante en microsegundos \\
+    Información & Frecuencia de muestreo, diezmado y versión \\
+    Estado      & Contadores de errores, una vez por segundo \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+El índice sirve para detectar pérdidas. Si la computadora no llega a leer a
+tiempo, la placa descarta el paquete entero y el índice sigue avanzando. Al
+recibir el siguiente se ve cuántas muestras faltan, y se eliminan solo las rampas
+afectadas. Con el envío como texto, una línea perdida corría todas las muestras
+que venían después.
+
+El programa de la computadora guarda los paquetes como llegan, y así una medición
+se puede volver a procesar más adelante.
 
 \section{Validación}
-\begin{cartel}[\ruta{docs/validacion_banco.md} \quad \ruta{GPRv2/docs/PWM/README.md}]
-  \item Señales conocidas
-  \item Piso de ruido y saturación
-\end{cartel}
+\label{sec:adq_validacion}
+
+El conversor se probó primero con el generador de funciones. Se le aplicaron ondas
+senoidales, triangulares y cuadradas, y se comparó lo recibido en la computadora
+con lo que mostraba el osciloscopio. Fueron pruebas básicas, en las que no
+se midieron el rango dinámico ni el ruido propio del conversor. Para esos valores
+se toma la hoja de datos.
+
+El funcionamiento con el radar se evaluó sobre las 12 capturas del 14 de diciembre
+de 2026. La Tabla~\ref{tab:adq_validacion} resume los resultados. En siete minutos
+de señal no faltó ninguna muestra ni llegó ningún paquete dañado. El pico más alto
+fue el 41~\% del fondo de escala, sin saturar.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Resultados de la adquisición en las 12 capturas del 14 de diciembre.}
+  \label{tab:adq_validacion}
+  \begin{tabular}{lr}
+    \toprule
+    Magnitud & Valor \\
+    \midrule
+    Muestras recibidas a 12~kHz        & 5\,068\,032 \\
+    Muestras perdidas                  & 0 \\
+    Paquetes dañados                   & 0 \\
+    Rampas                             & 10\,620 \\
+    Margen hasta el fondo de escala, según la captura & 7,7 a 12,7~dB \\
+    Desvío de la duración de la rampa, según la captura & 1,3 a 7,7~$\mu$s \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La duración de las rampas permite revisar el sincronismo. En ocho de las capturas las
+subidas duraron unos 49,45~ms y las bajadas 48,00~ms. En las otras cuatro el generador
+tenía un período más corto. Dentro de una misma captura, ninguna rampa se apartó más de
+24~$\mu$s de las demás, menos que los 83~$\mu$s que hay entre dos muestras.

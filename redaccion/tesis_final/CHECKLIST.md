@@ -3,10 +3,10 @@
 <!-- RESUMEN: lo escribe actualizar_checklist.py -->
 ## Cómo vamos
 
-🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ **11 de 71 secciones escritas** (15 %)
+🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ **19 de 73 secciones escritas** (26 %)
 
-- Páginas escritas, según el largo previsto: unas 13,5 de 80
-- Terminadas, con el ✅ de los dos: 0 de 71
+- Páginas escritas, según el largo previsto: unas 18,5 de 80
+- Terminadas, con el ✅ de los dos: 0 de 73
 
 | Capítulo | Secciones | Escritas | Santi ✅ | Martín ✅ |
 |---|:-:|:-:|:-:|:-:|
@@ -17,7 +17,7 @@
 | 5. Simulación electromagnética | 5 | 0 | 0 | 0 |
 | 6. Generación del barrido | 6 | 0 | 0 | 0 |
 | 7. Filtrado | 5 | 0 | 0 | 0 |
-| 8. Adquisición | 6 | 0 | 0 | 0 |
+| 8. Adquisición | 6 | 6 | 6 | 0 |
 | 9. Procesamiento | 7 | 0 | 0 | 0 |
 | 10. Integración y autonomía | 4 | 0 | 0 | 0 |
 | 11. Ensayos y resultados | 5 | 0 | 0 | 0 |
@@ -25,9 +25,9 @@
 | Apéndice A. Esquemáticos y circuitos impresos | 2 | 0 | 0 | 0 |
 | Apéndice B. Software y repositorio | 2 | 0 | 0 | 0 |
 | Apéndice C. Uso de herramientas de IA | 1 | 0 | 0 | 0 |
-| Apéndice D. Desarrollos matemáticos | 2 | 2 | 0 | 0 |
+| Apéndice D. Desarrollos matemáticos | 4 | 4 | 2 | 0 |
 | Páginas preliminares | 5 | 0 | 0 | 0 |
-| **Total** | **71** | **11** | **9** | **0** |
+| **Total** | **73** | **19** | **17** | **0** |
 
 <!-- FIN RESUMEN -->
 
@@ -125,12 +125,12 @@ La columna Págs. sale de PLAN_REDACCION.md: si se cambia una, cambiar la otra.
 
 | Sección | Págs. | Escribió | Santi | Martín |
 |---|:-:|:-:|:-:|:-:|
-| 8.1 Requisitos | 0,5 | ⬜ | ⬜ | ⬜ |
-| 8.2 Hardware | 1 | ⬜ | ⬜ | ⬜ |
-| 8.3 Firmware | 1 | ⬜ | ⬜ | ⬜ |
-| 8.4 Sincronismo | 1 | ⬜ | ⬜ | ⬜ |
-| 8.5 Protocolo con la computadora | 0,75 | ⬜ | ⬜ | ⬜ |
-| 8.6 Validación | 0,75 | ⬜ | ⬜ | ⬜ |
+| 8.1 Requisitos | 0,5 | Santi | ✅ | ⬜ |
+| 8.2 Hardware | 1 | Santi | ✅ | ⬜ |
+| 8.3 Firmware | 1 | Santi | ✅ | ⬜ |
+| 8.4 Sincronismo | 1 | Santi | ✅ | ⬜ |
+| 8.5 Protocolo con la computadora | 0,75 | Santi | ✅ | ⬜ |
+| 8.6 Validación | 0,75 | Santi | ✅ | ⬜ |
 
 ## 9. Procesamiento (10 págs.)
 
@@ -196,6 +196,8 @@ La columna Págs. sale de PLAN_REDACCION.md: si se cambia una, cambiar la otra.
 |---|:-:|:-:|:-:|
 | D.1 Batido de los armónicos del VCO | Santi | ⬜ | ⬜ |
 | D.2 Medición de los cables | Santi | ⬜ | ⬜ |
+| D.3 Filtro de diezmado | Santi | ✅ | ⬜ |
+| D.4 Detalles del sincronismo | Santi | ✅ | ⬜ |
 
 ## Páginas preliminares
 
