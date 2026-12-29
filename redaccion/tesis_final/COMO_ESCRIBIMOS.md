@@ -50,7 +50,7 @@ Si no te acordás de algo, decilo. Es mejor un pendiente que un dato inventado.
 ### 3. Armar el borrador
 
 Claude escribe en `capitulos/`, compara cada número con su medición, revisa el estilo y compila.
-Lo que falta confirmar aparece **en rojo** en el PDF.
+Lo que falta confirmar aparece **en rojo** en el PDF y se anota en [PENDIENTES.md](PENDIENTES.md).
 
 ### 4. Leer el PDF y dejar notas
 
@@ -147,7 +147,8 @@ Hace falta Python con PyMuPDF (`pip install pymupdf`) y MiKTeX.
 |---|---|
 | [CHECKLIST.md](CHECKLIST.md) | Qué está escrito y quién lo corrigió |
 | `actualizar_checklist.py` | Rehace el resumen de la checklist. Lo corre Claude |
-| [PLAN_REDACCION.md](PLAN_REDACCION.md) | Páginas por sección, qué falta medir y qué datos se contradicen |
+| [PENDIENTES.md](PENDIENTES.md) | Qué falta medir, confirmar o conseguir, y el paso a paso de la visita al laboratorio |
+| [PLAN_REDACCION.md](PLAN_REDACCION.md) | Páginas por sección y qué datos se contradicen |
 | [GUIA_ESTILO.md](GUIA_ESTILO.md) | Cómo escribimos y qué frases evitamos |
 | `capitulos/` | El texto, un archivo por capítulo |
 | `comentarios/` | Los PDF con notas de cada vuelta |

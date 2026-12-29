@@ -218,22 +218,8 @@ A: esquemáticos y PCB (4 a 5 págs.). B: repositorio y uso (2). C: uso de herra
 
 ## 4. Mediciones que faltan
 
-Es lo que no aparece en el repo. Puede que algo esté hecho y sin subir.
-
-Se apunta a terminar en marzo de 2027. En verano la facultad cierra y el radar está en el laboratorio, pero
-hay permiso para ir si hace falta. Conviene juntar las importantes en una sola visita y dejar las optativas
-para si sobra tiempo. Esto es para organizarnos y no va en el texto de la tesis.
-
-| | Medición | Qué sostiene | Qué hace falta |
-|---|---|---|---|
-| **Importante** | Un blanco detrás de una pared, una madera o suelo | El título. Todo lo del 14/12 es en aire | Radar y placa |
-| **Importante** | Placa con y sin filtro de RF (R3) | Que el filtro sirve en el radar real, 11.3 | Radar, placa y el adaptador para saltear el filtro |
-| **Importante** | Consumo, tensiones y autonomía con powerbank | 10.2 y 10.4 | Multímetro |
-| Optativa | Espectro y potencia a la salida del filtro (E3) | 7.5 y la potencia transmitida en 1.4 | Analizador y un atenuador de valor conocido |
-| Optativa | Placa en distancias que no se usaron para calibrar | Exactitud. Los 1,9 cm son el residuo del propio ajuste | Radar, placa y cinta |
-| Optativa | Dos blancos acercándose hasta que se junten | Resolución medida. Hoy solo está la teórica | Radar y dos blancos |
-| Optativa | Placa cada vez más lejos | Alcance. Hoy se llega a 2 m | Radar, placa y lugar |
-| Optativa | Curva del barrido medida con el propio radar | 9.3, corregir también al generador | Atenuador y un coaxil de retardo conocido |
+Están en [PENDIENTES.md](PENDIENTES.md), con el paso a paso para la visita al laboratorio, junto con lo que
+falta confirmar o conseguir.
 
 La comparación con y sin remuestreo no necesita banco: sale de reprocesar los `.gpr3` del 14/12.
 
