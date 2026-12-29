@@ -123,7 +123,7 @@ de un eco del lugar. Con el filtro no debería estar. No hay que calibrar de nue
   ruido y mezclador
 - [ ] Orden real desde el VCO hasta el divisor: ____________. El plan de TPP pone el atenuador antes del
   amplificador de potencia, y el procedimiento de armado, después del filtro
-- [ ] Valor del atenuador de la caja: ______ dB
+- [x] Valor del atenuador de la caja: 3 dB (VAT-3A+)
 
 ### Optativas
 
@@ -163,18 +163,30 @@ de un eco del lugar. Con el filtro no debería estar. No hay que calibrar de nue
 | ⬜ | Leer de la 4.1 a la 4.5 y el apéndice D | Martín | 4 |
 | ⬜ | Está de acuerdo con sacar la sección de potencias del capítulo 4 | Martín | 4 |
 | ⬜ | Leer el apéndice D completo | Santi | D |
+| ⬜ | La foto del prototipo es del 29 de mayo de 2026 | Santi | 3.1 |
+| ✅ | El batido se miraba con un osciloscopio y no se digitalizaba | Santi | 3.4 |
+| ✅ | Raña no tenía una curva medida del VCO (Santi, 29/12) | Los dos | 3.4 |
 | ⬜ | Qué se puso delante de la placa el 14/12 en la captura `19-01-48`. El eco cae 3 a 4 dB entre 13 y 22 s y entre 31 y 36 s. Si era un material, ya hay una medición a través de algo | Los dos | 11.4 |
 | ⬜ | Por qué el corrimiento dio 2,69 m el 28/9 y 2,08 m el 14/12, si los cables eran los mismos | Los dos | 11.2 |
 | ⬜ | La distancia al matafuegos, ¿se midió al frente o al centro? | Los dos | 11.4 |
+| ⬜ | Separación entre las bocinas en los ensayos. Los 10 cm entre bordes no son seguros y se sacaron de la 3.3 | Los dos | 5 y 11 |
 | ⬜ | Si queda "Antenas en CST". En el repo no hay nada de CST | Martín | 5.5 |
 | ⬜ | Si se hizo la prueba de `docs/validacion_banco.md`, que está vacía | Martín | 8.6 |
+
+### Los +24 dBm
+
+El plan de TPP dice que el sistema emite unos +24 dBm. La foto del 29/5 muestra que ese número está impreso
+en la etiqueta del amplificador como `+24 dBm MAX`, del lado de la entrada, o sea que es un límite. DigiKey da un punto de
+compresión de 21 dBm, y después del divisor quedarían unos 18 dBm. Hay que corregirlo en la 1.4 y contarlo a
+los tutores, porque el plan ya está entregado. Medirlo es la optativa E.
 
 ## 3. Para conseguir
 
 | | Qué | Sección |
 |---|---|---|
 | ⬜ | La tesis de Raña. En el repo está solo la cita | 3 |
-| ⬜ | Hojas de datos de los módulos de RF, para confirmar los +24 dBm del amplificador | 3.2 |
+| ⬜ | Hojas de datos de Mini-Circuits del ZX60-P105LN+ y del ZX05-43MH-S+. La página no deja leerlas en forma automática, así que hay que bajarlas a mano. Hoy la tabla usa DigiKey y everything RF. Buscar la potencia máxima de entrada del amplificador | 3.2 |
+| ✅ | Modelo del atenuador: es uno solo, VAT-3A+ de Mini-Circuits, 3 dB, 0 a 6 GHz, 2 W. No se cambió (Santi, 29/12) | 3.2 |
 | ⬜ | Precios de equipos comerciales, con fuente | 1.1 |
 | ⬜ | Dos o tres radares de bajo costo para citar | 1.2 |
 | ⬜ | Preguntarle a Fano si la facultad pide un formato para declarar el uso de IA | C |

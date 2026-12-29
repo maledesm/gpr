@@ -3,16 +3,16 @@
 <!-- RESUMEN: lo escribe actualizar_checklist.py -->
 ## Cómo vamos
 
-🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜ **7 de 71 secciones escritas** (10 %)
+🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ **11 de 71 secciones escritas** (15 %)
 
-- Páginas escritas, según el largo previsto: unas 9,25 de 80
+- Páginas escritas, según el largo previsto: unas 13,5 de 80
 - Terminadas, con el ✅ de los dos: 0 de 71
 
 | Capítulo | Secciones | Escritas | Santi ✅ | Martín ✅ |
 |---|:-:|:-:|:-:|:-:|
 | 1. Introducción | 6 | 0 | 0 | 0 |
 | 2. Marco teórico | 4 | 0 | 0 | 0 |
-| 3. Arquitectura recibida | 4 | 0 | 0 | 0 |
+| 3. Arquitectura recibida | 4 | 4 | 4 | 0 |
 | 4. Caracterización de la cadena de RF | 5 | 5 | 5 | 0 |
 | 5. Simulación electromagnética | 5 | 0 | 0 | 0 |
 | 6. Generación del barrido | 6 | 0 | 0 | 0 |
@@ -27,7 +27,7 @@
 | Apéndice C. Uso de herramientas de IA | 1 | 0 | 0 | 0 |
 | Apéndice D. Desarrollos matemáticos | 2 | 2 | 0 | 0 |
 | Páginas preliminares | 5 | 0 | 0 | 0 |
-| **Total** | **71** | **7** | **5** | **0** |
+| **Total** | **71** | **11** | **9** | **0** |
 
 <!-- FIN RESUMEN -->
 
@@ -75,10 +75,10 @@ La columna Págs. sale de PLAN_REDACCION.md: si se cambia una, cambiar la otra.
 
 | Sección | Págs. | Escribió | Santi | Martín |
 |---|:-:|:-:|:-:|:-:|
-| 3.1 Diagrama en bloques | 1 | ⬜ | ⬜ | ⬜ |
-| 3.2 Cadena de radiofrecuencia | 1,5 | ⬜ | ⬜ | ⬜ |
-| 3.3 Antenas | 0,75 | ⬜ | ⬜ | ⬜ |
-| 3.4 Limitaciones del prototipo | 1 | ⬜ | ⬜ | ⬜ |
+| 3.1 Diagrama en bloques | 1 | Santi | ✅ | ⬜ |
+| 3.2 Cadena de radiofrecuencia | 1,5 | Santi | ✅ | ⬜ |
+| 3.3 Antenas | 0,75 | Santi | ✅ | ⬜ |
+| 3.4 Limitaciones del prototipo | 1 | Santi | ✅ | ⬜ |
 
 ## 4. Caracterización de la cadena de RF (9,25 págs.)
 

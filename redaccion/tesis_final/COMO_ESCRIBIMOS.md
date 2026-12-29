@@ -52,6 +52,15 @@ Si no te acordás de algo, decilo. Es mejor un pendiente que un dato inventado.
 Claude escribe en `capitulos/`, compara cada número con su medición, revisa el estilo y compila.
 Lo que falta confirmar aparece **en rojo** en el PDF y se anota en [PENDIENTES.md](PENDIENTES.md).
 
+Cada vez que se agrega o se mueve una foto, una figura o una tabla, Claude revisa dónde quedó **antes de
+avisar que terminó**:
+
+1. Corre `python revisar_figuras.py`, que avisa si alguna cayó en otra sección, lejos de donde se la nombra
+   o sola en una hoja.
+2. Mira las páginas del PDF. La figura tiene que estar en su sección, cerca del texto que la nombra, sin
+   cortar otra sección ni dejar media hoja en blanco.
+3. Si dos figuras muestran lo mismo, por ejemplo una foto y su dibujo con medidas, van juntas.
+
 ### 4. Leer el PDF y dejar notas
 
 1. Abrí `tesis.pdf` con Microsoft Edge.
@@ -136,6 +145,7 @@ Desde `redaccion/tesis_final`:
 | Ver las notas del PDF | `python leer_comentarios.py` |
 | Verlas y guardar una copia | `python leer_comentarios.py --guardar martin_1` |
 | Revisar el estilo | `python revisar_estilo.py capitulos/04_caracterizacion_rf.tex` |
+| Revisar dónde cayó cada figura | `python revisar_figuras.py` |
 | Compilar | `.\compilar.bat` |
 | Rehacer el resumen de la checklist | `python actualizar_checklist.py` |
 

@@ -2,26 +2,193 @@
 \label{ch:arquitectura_recibida}
 
 \section{Diagrama en bloques}
-\begin{cartel}[\ruta{DOCUMENTOS PLAN DE TESIS/01_plan_tpp/plan_tpp.tex}]
-  \item Cadena completa como se recibió
-  \item Origen de cada módulo
-\end{cartel}
+\label{sec:bloques_recibida}
 
+El punto de partida fue el prototipo que desarrolló Joaquín Raña en su tesis de
+grado \cite{Rana2026}. De ahí provienen la cadena de \ac{RF}, el \ac{VCO} y las
+dos antenas bocina. La Figura~\ref{fig:bloques_recibida} muestra cómo se
+conectaban.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      font=\scriptsize, >={Stealth[length=2mm]}, line width=0.6pt,
+      blk/.style={draw=black!55, fill=black!7, rounded corners=2pt, align=center,
+                  minimum width=1.6cm, minimum height=1.05cm, inner xsep=1.5pt},
+      lab/.style={blk, fill=white, dashed},
+      ent/.style={font=\tiny, midway, above, inner sep=1.5pt}]
+    \def\dx{2.37}
+    \def\yb{-2.6}
+    \node[lab] (gen) at (0,0)     {Generador de\\[-2pt]funciones};
+    \node[blk] (amp) at (\dx,0)   {Amplificador\\[-2pt]{\scriptsize $\times 5$}};
+    \node[blk] (vco) at (2*\dx,0) {VCO\\[-2pt]{\scriptsize 1 a 2 GHz}};
+    \node[blk] (att) at (3*\dx,0) {Atenuador\\[-2pt]{\scriptsize 3 dB}};
+    \node[blk] (pa)  at (4*\dx,0) {LNA};
+    \node[blk] (spl) at (5*\dx,0) {Splitter};
+    \node[blk] (tx)  at (6*\dx,0) {Antena\\[-2pt]TX};
+    \node[lab] (osc) at (3*\dx,\yb) {Osciloscopio};
+    \node[blk] (mix) at (4*\dx,\yb) {Mezclador};
+    \node[blk] (lna) at (5*\dx,\yb) {LNA};
+    \node[blk] (rx)  at (6*\dx,\yb) {Antena\\[-2pt]RX};
+    \foreach \a/\b in {gen/amp,amp/vco,vco/att,att/pa,pa/spl,spl/tx,rx/lna}
+      \draw[->] (\a) -- (\b);
+    \draw[->] (lna) -- node[ent]{RF} (mix);
+    \draw[->] (mix) -- node[ent]{IF} (osc);
+    \draw[->] (spl.south) -- ++(0,-0.55) -| node[pos=0.25, above, font=\scriptsize]{LO} (mix.north);
+  \end{tikzpicture}
+  \caption[Diagrama en bloques del prototipo recibido]{Diagrama en bloques del
+  prototipo recibido. En línea de trazos, los instrumentos de laboratorio que
+  necesitaba para funcionar.}
+  \label{fig:bloques_recibida}
+\end{figure}
+
+El generador entrega una señal triangular, que un amplificador lleva al rango de
+tensión del VCO. La salida del VCO pasa por un atenuador y por un \ac{LNA}, y
+llega a un divisor de potencia (\textit{splitter}) que la reparte en dos. Una mitad va a la antena de \ac{TX} y
+la otra a la entrada de \ac{LO} del mezclador. El eco entra por la antena de
+\ac{RX}, se amplifica con otro LNA igual al primero y se mezcla con el
+oscilador local. En la salida de \ac{IF} queda el batido, cuya frecuencia depende
+de la distancia al blanco.
+
+La Figura~\ref{fig:foto_recibida} muestra el prototipo el 29 de mayo de 2026. Los
+módulos estaban apoyados sobre una madera y unidos con adaptadores, y la
+alimentación entraba con pinzas cocodrilo. La salida del mezclador se conectaba
+directamente a un osciloscopio, donde la señal era muy difícil de interpretar.
+Además, con las conexiones a la vista, un error al conectar podía dañar el radar.
+
+El desarrollo empezó con el radar armado de esta forma. Durante este trabajo, Raña
+compró una caja hermética para alojarlo, y el armado definitivo se hizo en ella
+(Capítulo~\ref{ch:integracion}).
+
+% La foto no entra en la primera pagina del capitulo. Asi abre la siguiente y la 3.2 sigue abajo.
+\newpage
+\begin{figure}[!h]
+  \centering
+  \includegraphics[width=0.6\textwidth]{figuras/arquitectura/prototipo.jpg}
+  \caption[Prototipo recibido]{Prototipo recibido, el 29 de mayo de 2026.
+  1)~Amplificador de la señal triangular. 2)~VCO. 3)~Atenuador. 4)~LNA de transmisión.
+  5)~Splitter. 6)~LNA de recepción. 7)~Mezclador, a la izquierda del número.
+  8)~Placa de alimentación. El fondo de la foto se quitó.}
+  \label{fig:foto_recibida}
+\end{figure}
+
+\FloatBarrier
 \section{Cadena de radiofrecuencia}
-\begin{cartel}[\ruta{redaccion/tesis_gpr_fmcw.tex}]
-  \item VCO, PA, divisor, LNA y mezclador
-  \item Tabla con el modelo, la ganancia y el nivel nominal de cada módulo
-  \item Los niveles son de hoja de datos, no se midieron. Confirmar los $+24$~dBm del PA
-\end{cartel}
+\label{sec:cadena_rf}
 
+El amplificador de la triangular, el VCO y la alimentación son placas armadas a
+mano. El resto de la cadena son módulos comerciales de Mini-Circuits con
+conectores SMA, y sus datos nominales están en la Tabla~\ref{tab:modulos}. Son
+valores del fabricante o de sus distribuidores. No se midieron en este trabajo.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Módulos de la cadena de RF]{Módulos comerciales de la cadena de RF y sus
+  datos nominales.}
+  \label{tab:modulos}
+  \begin{tabular}{@{}l l l >{\raggedright\arraybackslash}p{6.2cm}@{}}
+    \toprule
+    Módulo & Modelo & Banda & Datos nominales \\
+    \midrule
+    LNA & ZX60-P105LN+ & 40 a 2600~MHz & Ganancia de 16,8~dB, figura de ruido de
+    2~dB y punto de compresión de 21~dBm, a 900~MHz \cite{DigikeyP105LN} \\
+    Splitter & ZAPD-2-272-S+ & 800 a 2700~MHz & Pérdida total de 3,2~dB a 1~GHz por
+    salida y aislación típica de 25~dB \cite{ZAPD2272} \\
+    Mezclador & ZX05-43MH-S+ & 824 a 4200~MHz & Pérdida de conversión de 5,7 a
+    9,8~dB e IF desde continua hasta 1500~MHz \cite{ZX0543MH} \\
+    Atenuador & VAT-3A+ & 0 a 6000~MHz & Atenuación de 3~dB y potencia máxima de 2~W
+    \cite{DigikeyVAT3A} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Todos los módulos cubren la banda de 1 a 2~GHz. También dejan pasar parte de lo que
+esté por encima de 2~GHz, y en la cadena no había ningún filtro. Un armónico que
+genere el VCO llega entonces a la antena y al oscilador local, y en la
+Sección~\ref{sec:armonicos_vco} se muestra que eso ocurre.
+
+\FloatBarrier
 \section{Antenas}
-\begin{cartel}[\ruta{GPRv2/mediciones/README.md}]
-  \item Bocinas y sus dimensiones
-\end{cartel}
+\label{sec:antenas}
 
+Las antenas son dos bocinas de chapa galvanizada de las mismas dimensiones, una
+para transmitir y otra para recibir. Cada una tiene un tramo recto de guía de onda
+rectangular, que se alimenta con una sonda cerca del fondo, y una parte que se abre
+hasta una boca cuadrada. La Figura~\ref{fig:bocina} muestra las dos antenas y sus
+dimensiones, medidas por fuera.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[c]{0.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figuras/arquitectura/antenas.jpg}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.082, font=\scriptsize, line width=0.7pt,
+        cota/.style={<->, >={Stealth[length=1.6mm]}, line width=0.4pt, black!70}]
+      % Vista de arriba
+      \draw (0,-9) -- (0,9) -- (33.5,9) -- (52.5,15.25) -- (52.5,-15.25) -- (33.5,-9) -- cycle;
+      \draw[black!40, line width=0.4pt] (33.5,-9) -- (33.5,9);
+      \fill (5.65,0) circle (0.8);
+      \node[anchor=west] at (6.6,0) {sonda};
+      \draw[cota] (0,12) -- node[above]{33,5} (33.5,12);
+      \draw[cota] (0,-18.5) -- node[below]{52,5} (52.5,-18.5);
+      \draw[cota] (-3,-9) -- node[left]{18} (-3,9);
+      \draw[cota] (55.5,-15.25) -- node[right]{30,5} (55.5,15.25);
+      \node at (26.25,-27.5) {Vista superior};
+      % Vista de frente
+      \begin{scope}[shift={(26.25,-49)}]
+        \draw (-15.25,-15.25) rectangle (15.25,15.25);
+        \draw (-9,-4.5) rectangle (9,4.5);
+        \foreach \x/\y in {-1/-1,-1/1,1/-1,1/1}
+          \draw[black!40, line width=0.4pt] (15.25*\x,15.25*\y) -- (9*\x,4.5*\y);
+        \draw[cota] (-15.25,-18.5) -- node[below]{30,5} (15.25,-18.5);
+        \draw[cota] (18.25,-15.25) -- node[right]{30,5} (18.25,15.25);
+        \node at (0,0) {$18 \times 9$};
+        \node at (0,-27.5) {Vista de frente};
+      \end{scope}
+    \end{tikzpicture}
+  \end{minipage}
+  \caption[Antenas bocina y sus dimensiones]{Las dos antenas bocina y sus dimensiones
+  exteriores, en centímetros. El conector alimenta la sonda, que está a 5,9~cm del
+  fondo en una y a 5,4~cm en la otra. La pieza roscada de la de atrás es para el
+  soporte. El fondo de la foto se quitó.}
+  \label{fig:bocina}
+\end{figure}
+
+La guía fija desde qué frecuencia puede propagarse la señal. Para el modo
+fundamental de una guía rectangular, la frecuencia de corte es
+\begin{equation}
+  f_c = \frac{c}{2a},
+  \label{eq:corte_guia}
+\end{equation}
+donde $a$ es el lado mayor por dentro. Con una chapa de 1~mm, que es un espesor
+estimado, $a$ vale 17,8~cm y el corte queda en 842~MHz. La banda del radar está
+por encima.
+
+\FloatBarrier
 \section{Limitaciones del prototipo}
-\begin{cartel}
-  \item Sin digitalización, medición con osciloscopio
-  \item Dependencia del instrumental
-  \item Punto de partida de los capítulos que siguen
-\end{cartel}
+\label{sec:limitaciones}
+
+El prototipo no podía funcionar fuera del laboratorio. La triangular salía de un
+generador de funciones y la alimentación de una fuente. Tampoco había una etapa que
+digitalizara el batido, así que no quedaba un registro para procesar después ni forma
+de obtener la distancia en el momento.
+
+A eso se sumaba lo que no se conocía de la propia cadena. No se contaba con una
+curva medida del VCO ni se sabía cuánto se apartaba el barrido de una recta. No había filtro de
+radiofrecuencia. Los cables de las antenas eran dos RG-58 de 3 y 2,6~m, que atenúan
+la señal y agregan un retardo que el radar no distingue de la distancia
+(Sección~\ref{sec:cables}).
+
+Los módulos sueltos tenían la ventaja de que cualquiera se podía desconectar para
+medirlo, y así se caracterizó la cadena en el Capítulo~\ref{ch:caracterizacion_rf}.
+Pero las uniones quedaban expuestas y el conjunto no se podía trasladar armado.
+
+Se decidió conservar los módulos de radiofrecuencia y las antenas, y trabajar sobre
+el resto. El generador propio se describe en el Capítulo~\ref{ch:generacion_barrido},
+los filtros en el~\ref{ch:filtrado}, la adquisición en el~\ref{ch:adquisicion}, el
+procesamiento en el~\ref{ch:procesamiento} y la alimentación y el armado en
+el~\ref{ch:integracion}.

@@ -45,7 +45,7 @@ la frecuencia va de 941 a 2046~MHz. La zona sombreada es la que recorre la
 triangular del generador propio (Capítulo~\ref{ch:generacion_barrido}), de
 0,12 a 3,06~V, y le corresponden 994 a 2000~MHz.
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
   \centering
   \includegraphics{figuras/vco/vco_estatica.pdf}
   \caption[Curva de sintonía estática del VCO]{Curva de sintonía estática del VCO. Arriba, las dos mediciones. Al
@@ -106,7 +106,7 @@ tiempo \cite{KeysightAN150}. Cada vez que el VCO pasa por la frecuencia
 sintonizada aparece un pulso, uno durante la subida y otro durante la
 bajada. La Figura~\ref{fig:vco_zerospan} muestra tres de estas trazas.
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
   \centering
   \includegraphics{figuras/vco/vco_zerospan.pdf}
   \caption[Trazas en \textit{zero span} para tres frecuencias]{Trazas en \textit{zero span} para tres frecuencias. En cada una, el
@@ -213,7 +213,7 @@ la traza. Con la fundamental entre 1025 y 1475~MHz, el segundo armónico está
 entre 6 y 12~dB por debajo, y las tres capturas dan valores parecidos. A
 partir de ahí baja, y a 1575~MHz está 18~dB por debajo.
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
   \centering
   \includegraphics{figuras/vco/vco_armonicos.pdf}
   \caption[Segundo armónico del VCO]{Segundo armónico del VCO. Arriba, la captura del 6 de noviembre en
@@ -284,7 +284,7 @@ cables de las antenas.
 
 El radar no mide directamente la distancia al blanco. Mide la diferencia de
 tiempo entre las dos señales que llegan al mezclador. Una llega casi directo
-desde el divisor de potencia, por una conexión de unos 5~cm. La otra pasa por
+desde el splitter, por una conexión de unos 5~cm. La otra pasa por
 el cable de la antena transmisora, va y vuelve del blanco y pasa por el cable
 de la antena receptora. El retardo de los dos cables se suma entonces al del
 aire.
