@@ -5,148 +5,153 @@
 **Escribió** es quien tiene a cargo la sección. **Santi** y **Martín** indican si cada uno ya la leyó y
 la corrigió. Una sección está terminada cuando los dos tienen ✅.
 
+**Págs.** es el largo aproximado que debería tener cada sección, con figuras y tablas. Es una
+referencia, no un límite. Los 12 capítulos suman 80 páginas, sin contar carátula, índices, referencias ni
+apéndices. La 5.5 no tiene páginas porque el plan propone sacarla.
+
 <!--
 Para Claude: hacer git pull antes de editar. Cambiar solo la fila de la sección que se trabajó, sin
 reordenar la tabla. Poner ✅ en la columna de una persona solo si esa persona dijo que terminó de
 corregirla. Si el texto cambia después de que alguien la aprobó, volver su columna a ⬜, salvo que el
 cambio lo haya pedido esa misma persona. Subir este archivo en un commit propio.
+La columna Págs. sale de PLAN_REDACCION.md: si se cambia una, cambiar la otra.
 -->
 
-## 1. Introducción
+## 1. Introducción (4 págs.)
 
-| Sección | Escribió | Santi | Martín |
-|---|:-:|:-:|:-:|
-| 1.1 Motivación | ⬜ | ⬜ | ⬜ |
-| 1.2 Antecedentes | ⬜ | ⬜ | ⬜ |
-| 1.3 Objetivos y alcance | ⬜ | ⬜ | ⬜ |
-| 1.4 Marco normativo | ⬜ | ⬜ | ⬜ |
-| 1.5 Aportes propios | ⬜ | ⬜ | ⬜ |
-| 1.6 Organización de la tesis | ⬜ | ⬜ | ⬜ |
+| Sección | Págs. | Escribió | Santi | Martín |
+|---|:-:|:-:|:-:|:-:|
+| 1.1 Motivación | 0,75 | ⬜ | ⬜ | ⬜ |
+| 1.2 Antecedentes | 0,75 | ⬜ | ⬜ | ⬜ |
+| 1.3 Objetivos y alcance | 0,75 | ⬜ | ⬜ | ⬜ |
+| 1.4 Marco normativo | 0,5 | ⬜ | ⬜ | ⬜ |
+| 1.5 Aportes propios | 0,75 | ⬜ | ⬜ | ⬜ |
+| 1.6 Organización de la tesis | 0,5 | ⬜ | ⬜ | ⬜ |
 
-## 2. Marco teórico
+## 2. Marco teórico (8 págs.)
 
-| Sección | Escribió | Santi | Martín |
-|---|:-:|:-:|:-:|
-| 2.1 Radar FMCW | ⬜ | ⬜ | ⬜ |
-| 2.2 Propagación en medios materiales | ⬜ | ⬜ | ⬜ |
-| 2.3 No idealidades de un radar FMCW | ⬜ | ⬜ | ⬜ |
-| 2.4 Procesamiento espectral | ⬜ | ⬜ | ⬜ |
+| Sección | Págs. | Escribió | Santi | Martín |
+|---|:-:|:-:|:-:|:-:|
+| 2.1 Radar FMCW | 2,5 | ⬜ | ⬜ | ⬜ |
+| 2.2 Propagación en medios materiales | 2 | ⬜ | ⬜ | ⬜ |
+| 2.3 No idealidades de un radar FMCW | 2 | ⬜ | ⬜ | ⬜ |
+| 2.4 Procesamiento espectral | 1,5 | ⬜ | ⬜ | ⬜ |
 
-## 3. Arquitectura recibida
+## 3. Arquitectura recibida (4 págs.)
 
-| Sección | Escribió | Santi | Martín |
-|---|:-:|:-:|:-:|
-| 3.1 Diagrama en bloques | ⬜ | ⬜ | ⬜ |
-| 3.2 Cadena de radiofrecuencia | ⬜ | ⬜ | ⬜ |
-| 3.3 Antenas | ⬜ | ⬜ | ⬜ |
-| 3.4 Limitaciones del prototipo | ⬜ | ⬜ | ⬜ |
+| Sección | Págs. | Escribió | Santi | Martín |
+|---|:-:|:-:|:-:|:-:|
+| 3.1 Diagrama en bloques | 1 | ⬜ | ⬜ | ⬜ |
+| 3.2 Cadena de radiofrecuencia | 1,25 | ⬜ | ⬜ | ⬜ |
+| 3.3 Antenas | 0,75 | ⬜ | ⬜ | ⬜ |
+| 3.4 Limitaciones del prototipo | 1 | ⬜ | ⬜ | ⬜ |
 
-## 4. Caracterización de la cadena de RF
+## 4. Caracterización de la cadena de RF (10 págs.)
 
-| Sección | Escribió | Santi | Martín |
-|---|:-:|:-:|:-:|
-| 4.1 Curva de sintonía del VCO | Santi | ✅ | ⬜ |
-| 4.2 Barrido dinámico del VCO | Santi | ✅ | ⬜ |
-| 4.3 Armónicos del VCO | Santi | ✅ | ⬜ |
-| 4.4 Cables | Santi | 🔄 | ⬜ |
-| 4.5 Niveles de potencia | ⬜ | ⬜ | ⬜ |
-| 4.6 Resumen de fenómenos | ⬜ | ⬜ | ⬜ |
+| Sección | Págs. | Escribió | Santi | Martín |
+|---|:-:|:-:|:-:|:-:|
+| 4.1 Curva de sintonía del VCO | 2 | Santi | ✅ | ⬜ |
+| 4.2 Barrido dinámico del VCO | 1,5 | Santi | ✅ | ⬜ |
+| 4.3 Armónicos del VCO | 3 | Santi | ✅ | ⬜ |
+| 4.4 Cables | 2 | Santi | 🔄 | ⬜ |
+| 4.5 Niveles de potencia | 0,75 | ⬜ | ⬜ | ⬜ |
+| 4.6 Resumen de fenómenos | 0,75 | ⬜ | ⬜ | ⬜ |
 
-## 5. Simulación electromagnética
+## 5. Simulación electromagnética (7 págs.)
 
-| Sección | Escribió | Santi | Martín |
-|---|:-:|:-:|:-:|
-| 5.1 Objetivo y herramientas | ⬜ | ⬜ | ⬜ |
-| 5.2 Modelo del escenario | ⬜ | ⬜ | ⬜ |
-| 5.3 Placa metálica y barrido de distancia | ⬜ | ⬜ | ⬜ |
-| 5.4 Efecto de los armónicos | ⬜ | ⬜ | ⬜ |
-| 5.5 Antenas en CST | ⬜ | ⬜ | ⬜ |
+| Sección | Págs. | Escribió | Santi | Martín |
+|---|:-:|:-:|:-:|:-:|
+| 5.1 Objetivo y herramientas | 0,75 | ⬜ | ⬜ | ⬜ |
+| 5.2 Modelo del escenario | 1,75 | ⬜ | ⬜ | ⬜ |
+| 5.3 Placa metálica y barrido de distancia | 2,5 | ⬜ | ⬜ | ⬜ |
+| 5.4 Efecto de los armónicos | 2 | ⬜ | ⬜ | ⬜ |
+| 5.5 Antenas en CST | — | ⬜ | ⬜ | ⬜ |
 
-## 6. Generación del barrido
+## 6. Generación del barrido (6 págs.)
 
-| Sección | Escribió | Santi | Martín |
-|---|:-:|:-:|:-:|
-| 6.1 Requisitos | ⬜ | ⬜ | ⬜ |
-| 6.2 Primera solución con DAC | ⬜ | ⬜ | ⬜ |
-| 6.3 Generador analógico | ⬜ | ⬜ | ⬜ |
-| 6.4 Simulación | ⬜ | ⬜ | ⬜ |
-| 6.5 Circuito impreso | ⬜ | ⬜ | ⬜ |
-| 6.6 Mediciones | ⬜ | ⬜ | ⬜ |
+| Sección | Págs. | Escribió | Santi | Martín |
+|---|:-:|:-:|:-:|:-:|
+| 6.1 Requisitos | 0,75 | ⬜ | ⬜ | ⬜ |
+| 6.2 Primera solución con DAC | 0,5 | ⬜ | ⬜ | ⬜ |
+| 6.3 Generador analógico | 2 | ⬜ | ⬜ | ⬜ |
+| 6.4 Simulación | 0,75 | ⬜ | ⬜ | ⬜ |
+| 6.5 Circuito impreso | 0,5 | ⬜ | ⬜ | ⬜ |
+| 6.6 Mediciones | 1,5 | ⬜ | ⬜ | ⬜ |
 
-## 7. Filtrado
+## 7. Filtrado (8 págs.)
 
-| Sección | Escribió | Santi | Martín |
-|---|:-:|:-:|:-:|
-| 7.1 Análisis de la necesidad | ⬜ | ⬜ | ⬜ |
-| 7.2 Filtro de banda base | ⬜ | ⬜ | ⬜ |
-| 7.3 Diseño del filtro de RF | ⬜ | ⬜ | ⬜ |
-| 7.4 Verificación electromagnética | ⬜ | ⬜ | ⬜ |
-| 7.5 Fabricación y mediciones | ⬜ | ⬜ | ⬜ |
+| Sección | Págs. | Escribió | Santi | Martín |
+|---|:-:|:-:|:-:|:-:|
+| 7.1 Análisis de la necesidad | 1 | ⬜ | ⬜ | ⬜ |
+| 7.2 Filtro de banda base | 1 | ⬜ | ⬜ | ⬜ |
+| 7.3 Diseño del filtro de RF | 2 | ⬜ | ⬜ | ⬜ |
+| 7.4 Verificación electromagnética | 1,5 | ⬜ | ⬜ | ⬜ |
+| 7.5 Fabricación y mediciones | 2,5 | ⬜ | ⬜ | ⬜ |
 
-## 8. Adquisición
+## 8. Adquisición (5 págs.)
 
-| Sección | Escribió | Santi | Martín |
-|---|:-:|:-:|:-:|
-| 8.1 Requisitos | ⬜ | ⬜ | ⬜ |
-| 8.2 Hardware | ⬜ | ⬜ | ⬜ |
-| 8.3 Firmware | ⬜ | ⬜ | ⬜ |
-| 8.4 Sincronismo | ⬜ | ⬜ | ⬜ |
-| 8.5 Protocolo con la computadora | ⬜ | ⬜ | ⬜ |
-| 8.6 Validación | ⬜ | ⬜ | ⬜ |
+| Sección | Págs. | Escribió | Santi | Martín |
+|---|:-:|:-:|:-:|:-:|
+| 8.1 Requisitos | 0,5 | ⬜ | ⬜ | ⬜ |
+| 8.2 Hardware | 1 | ⬜ | ⬜ | ⬜ |
+| 8.3 Firmware | 1 | ⬜ | ⬜ | ⬜ |
+| 8.4 Sincronismo | 1 | ⬜ | ⬜ | ⬜ |
+| 8.5 Protocolo con la computadora | 0,75 | ⬜ | ⬜ | ⬜ |
+| 8.6 Validación | 0,75 | ⬜ | ⬜ | ⬜ |
 
-## 9. Procesamiento
+## 9. Procesamiento (10 págs.)
 
-| Sección | Escribió | Santi | Martín |
-|---|:-:|:-:|:-:|
-| 9.1 Cadena de procesamiento | ⬜ | ⬜ | ⬜ |
-| 9.2 Formación de rampas | ⬜ | ⬜ | ⬜ |
-| 9.3 Corrección de la no linealidad | ⬜ | ⬜ | ⬜ |
-| 9.4 Espectro y promediado | ⬜ | ⬜ | ⬜ |
-| 9.5 Fondo y detección | ⬜ | ⬜ | ⬜ |
-| 9.6 Calibración de distancia | ⬜ | ⬜ | ⬜ |
-| 9.7 Software en tiempo real | ⬜ | ⬜ | ⬜ |
+| Sección | Págs. | Escribió | Santi | Martín |
+|---|:-:|:-:|:-:|:-:|
+| 9.1 Cadena de procesamiento | 1 | ⬜ | ⬜ | ⬜ |
+| 9.2 Formación de rampas | 1 | ⬜ | ⬜ | ⬜ |
+| 9.3 Corrección de la no linealidad | 2,5 | ⬜ | ⬜ | ⬜ |
+| 9.4 Espectro y promediado | 2 | ⬜ | ⬜ | ⬜ |
+| 9.5 Fondo y detección | 1,25 | ⬜ | ⬜ | ⬜ |
+| 9.6 Calibración de distancia | 1 | ⬜ | ⬜ | ⬜ |
+| 9.7 Software en tiempo real | 1,25 | ⬜ | ⬜ | ⬜ |
 
-## 10. Integración y autonomía
+## 10. Integración y autonomía (4 págs.)
 
-| Sección | Escribió | Santi | Martín |
-|---|:-:|:-:|:-:|
-| 10.1 Arquitectura final | ⬜ | ⬜ | ⬜ |
-| 10.2 Alimentación | ⬜ | ⬜ | ⬜ |
-| 10.3 Gabinete y armado | ⬜ | ⬜ | ⬜ |
-| 10.4 Verificación del conjunto | ⬜ | ⬜ | ⬜ |
+| Sección | Págs. | Escribió | Santi | Martín |
+|---|:-:|:-:|:-:|:-:|
+| 10.1 Arquitectura final | 1 | ⬜ | ⬜ | ⬜ |
+| 10.2 Alimentación | 1 | ⬜ | ⬜ | ⬜ |
+| 10.3 Gabinete y armado | 1,25 | ⬜ | ⬜ | ⬜ |
+| 10.4 Verificación del conjunto | 0,75 | ⬜ | ⬜ | ⬜ |
 
-## 11. Ensayos y resultados
+## 11. Ensayos y resultados (11 págs.)
 
-| Sección | Escribió | Santi | Martín |
-|---|:-:|:-:|:-:|
-| 11.1 Metodología | ⬜ | ⬜ | ⬜ |
-| 11.2 Placa metálica | ⬜ | ⬜ | ⬜ |
-| 11.3 Efecto de cada mejora | ⬜ | ⬜ | ⬜ |
-| 11.4 Ensayos en la aplicación | ⬜ | ⬜ | ⬜ |
-| 11.5 Discusión | ⬜ | ⬜ | ⬜ |
+| Sección | Págs. | Escribió | Santi | Martín |
+|---|:-:|:-:|:-:|:-:|
+| 11.1 Metodología | 1 | ⬜ | ⬜ | ⬜ |
+| 11.2 Placa metálica | 3 | ⬜ | ⬜ | ⬜ |
+| 11.3 Efecto de cada mejora | 3 | ⬜ | ⬜ | ⬜ |
+| 11.4 Ensayos en la aplicación | 2,5 | ⬜ | ⬜ | ⬜ |
+| 11.5 Discusión | 1,5 | ⬜ | ⬜ | ⬜ |
 
-## 12. Conclusiones
+## 12. Conclusiones (3 págs.)
 
-| Sección | Escribió | Santi | Martín |
-|---|:-:|:-:|:-:|
-| 12.1 Conclusiones | ⬜ | ⬜ | ⬜ |
-| 12.2 Trabajo futuro | ⬜ | ⬜ | ⬜ |
+| Sección | Págs. | Escribió | Santi | Martín |
+|---|:-:|:-:|:-:|:-:|
+| 12.1 Conclusiones | 2 | ⬜ | ⬜ | ⬜ |
+| 12.2 Trabajo futuro | 1 | ⬜ | ⬜ | ⬜ |
 
-## Apéndice A. Esquemáticos y circuitos impresos
+## Apéndice A. Esquemáticos y circuitos impresos (4 a 5 págs.)
 
 | Sección | Escribió | Santi | Martín |
 |---|:-:|:-:|:-:|
 | A.1 Generador de triangular | ⬜ | ⬜ | ⬜ |
 | A.2 Filtro de RF | ⬜ | ⬜ | ⬜ |
 
-## Apéndice B. Software y repositorio
+## Apéndice B. Software y repositorio (2 págs.)
 
 | Sección | Escribió | Santi | Martín |
 |---|:-:|:-:|:-:|
 | B.1 Estructura del repositorio | ⬜ | ⬜ | ⬜ |
 | B.2 Uso del sistema | ⬜ | ⬜ | ⬜ |
 
-## Apéndice C. Uso de herramientas de IA
+## Apéndice C. Uso de herramientas de IA (1 pág.)
 
 | Sección | Escribió | Santi | Martín |
 |---|:-:|:-:|:-:|
