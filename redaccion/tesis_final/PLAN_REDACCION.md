@@ -30,19 +30,19 @@ apéndices van aparte.
 |---|---|---:|---|---|
 | 1 | Introducción | 4 | Plan de TPP | Adaptar |
 | 2 | Marco teórico | 8 | Borrador viejo y `procesamiento.tex` | Recortar y unificar |
-| 3 | Arquitectura recibida | 4 | Plan de TPP, `GPRv2/mediciones/` | Escribir, falta la tesis de Raña |
-| 4 | Caracterización de RF | **10** | Completo salvo potencias | Recortar mucho |
+| 3 | Arquitectura recibida | 4,25 | Plan de TPP, `GPRv2/mediciones/` | Escribir, falta la tesis de Raña |
+| 4 | Caracterización de RF | **9,25** | Completo | Recortar mucho |
 | 5 | Simulación electromagnética | 7 | READMEs de MEEP | Escribir |
 | 6 | Generación del barrido | 6 | Borrador viejo, `PWM/README.md` | Recortar y agregar mediciones |
 | 7 | Filtrado | 8 | `filtro_rf.tex` | Recortar |
 | 8 | Adquisición | 5 | `GPRv3/README.md`, `docs/` | Escribir |
 | 9 | Procesamiento | **10** | `procesamiento.tex`, `GPRv3/README.md` | Rehacer para GPRv3 |
 | 10 | Integración y autonomía | 4 | Procedimiento de armado, fotos | Escribir, faltan mediciones |
-| 11 | Ensayos y resultados | **11** | Mediciones del 28/9 y del 14/12 | Escribir, faltan mediciones |
+| 11 | Ensayos y resultados | **11,5** | Mediciones del 28/9 y del 14/12 | Escribir, faltan mediciones |
 | 12 | Conclusiones | 3 | | Escribir al final |
 | | **Total** | **80** | | |
 
-Los capítulos 4, 7, 9 y 11 son 39 páginas, casi la mitad. Ahí está el aporte.
+Los capítulos 4, 7, 9 y 11 son casi 39 páginas, casi la mitad. Ahí está el aporte.
 
 El borrador viejo tiene 138 páginas, así que el problema en varios capítulos es recortar.
 
@@ -84,18 +84,19 @@ Falta: precios de equipos comerciales con fuente, y dos o tres radares de bajo c
 
 Va solo lo que se usa después. Fuentes: `tesis_gpr_fmcw.tex` (caps. 1 a 3) y `procesamiento.tex`.
 
-### 3. Arquitectura recibida (4)
+### 3. Arquitectura recibida (4,25)
 
 | Sección | Págs. | Contenido |
 |---|---:|---|
 | 3.1 Diagrama en bloques | 1 | La cadena como se recibió |
-| 3.2 Cadena de RF | 1,25 | Módulos y niveles nominales, en una tabla |
+| 3.2 Cadena de RF | 1,5 | Módulos y niveles nominales, en una tabla. Los niveles no se midieron |
 | 3.3 Antenas | 0,75 | Boca de 30,5 × 30,5 cm, 52,5 cm de largo, corte de la guía en 842 MHz |
 | 3.4 Limitaciones | 1 | Punto de partida del resto |
 
-Falta: la tesis de Raña no está en el repo, solo su cita. También los modelos de los módulos.
+Falta: la tesis de Raña no está en el repo, solo su cita. También los modelos de los módulos y sus
+hojas de datos, para confirmar los +24 dBm del PA.
 
-### 4. Caracterización de la cadena de RF (10)
+### 4. Caracterización de la cadena de RF (9,25)
 
 | Sección | Págs. | Contenido |
 |---|---:|---|
@@ -103,10 +104,10 @@ Falta: la tesis de Raña no está en el repo, solo su cita. También los modelos
 | 4.2 Barrido dinámico | 1,5 | Zero span: 983 a 1999 MHz, hasta 78 MHz de apartamiento de una recta |
 | 4.3 Armónicos | 3 | Segundo armónico a −6 a −12 dBc y el fantasma que produce |
 | 4.4 Cables | 2 | Pérdidas, retardo y distancia aparente. RG-58 contra RG-213 |
-| 4.5 Potencias | 0,75 | Nivel a la salida de cada etapa |
-| 4.6 Resumen | 0,75 | La tabla del punto 1 |
+| 4.5 Resumen | 0,75 | Tabla de fenómeno, efecto y dónde se trata |
 
-Falta: potencias medidas por etapa. Los +24 dBm del PA figuran como dato, sin medición en el repo.
+Había una sección de potencias por etapa. Se sacó el 29/12/2026 porque no se midieron. Los valores
+nominales van a la 3.2 y las páginas que sobraban, a la 3.2 y a la 11.4.
 
 ### 5. Simulación electromagnética (7)
 
@@ -175,6 +176,14 @@ Falta: la planilla de `docs/validacion_banco.md` está vacía. Si se hizo la pru
 
 `procesamiento.tex` describe GPRv2. Sirve la teoría, pero la implementación hay que reescribirla.
 
+La 4.5 dice que la no linealidad del generador se puede corregir por software y remite a la 9.3. Hasta
+ahora se usó la curva estática del VCO con una triangular recta, que no la corrige. Para mostrarlo alcanza
+con reprocesar las capturas del 14/12 con la curva del *zero span*, que ya incluye al generador.
+
+Optativo, solo si se puede: medir la curva con el propio radar ("Curva medida con un retardo conocido", en
+`GPRv3/README.md`). No está previsto hacerlo, porque la facultad cierra en verano y se apunta a terminar
+en marzo de 2027.
+
 ### 10. Integración y autonomía (4)
 
 | Sección | Págs. | Contenido |
@@ -186,14 +195,14 @@ Falta: la planilla de `docs/validacion_banco.md` está vacía. Si se hizo la pru
 
 Falta: tensiones, consumo y autonomía. En el repo está el procedimiento pero no sus resultados.
 
-### 11. Ensayos y resultados (11)
+### 11. Ensayos y resultados (11,5)
 
 | Sección | Págs. | Contenido |
 |---|---:|---|
 | 11.1 Metodología | 1 | Configuración base y condiciones |
 | 11.2 Placa metálica | 3 | Cinco distancias, pendiente 1,011, corrimiento de 2,08 m |
 | 11.3 Efecto de cada mejora | 3 | Con y sin filtro, con y sin remuestreo, cables |
-| 11.4 Aplicación | 2,5 | Bidón, matafuegos con B-scan, y suelo o pared si se mide |
+| 11.4 Aplicación | 3 | Bidón, matafuegos con B-scan, y suelo o pared si se mide |
 | 11.5 Discusión | 1,5 | Cálculo, simulación y medición. Limitaciones |
 
 Es el capítulo más incompleto. Ver el punto 4.
@@ -211,21 +220,29 @@ A: esquemáticos y PCB (4 a 5 págs.). B: repositorio y uso (2). C: uso de herra
 
 Es lo que no aparece en el repo. Puede que algo esté hecho y sin subir.
 
-| Prioridad | Medición | Qué sostiene |
-|---|---|---|
-| 1 | **Un blanco detrás de una pared, una madera o suelo** | El título. Todo lo del 14/12 es en aire |
-| 2 | Placa con y sin filtro de RF (R3) | Que el filtro sirve en el radar real |
-| 3 | Espectro a la salida del filtro (E3) y potencias por etapa | 4.5 y 7.5 |
-| 4 | Consumo, tensiones y autonomía con powerbank | 10.2 y 10.4 |
-| 5 | Placa en distancias que no se usaron para calibrar | Exactitud. Los 1,9 cm son el residuo del propio ajuste |
-| 6 | Dos blancos acercándose hasta que se junten | Resolución medida. Hoy solo está la teórica |
-| 7 | Placa cada vez más lejos | Alcance. Hoy se llega a 2 m |
+Se apunta a terminar en marzo de 2027. En verano la facultad cierra y el radar está en el laboratorio, pero
+hay permiso para ir si hace falta. Conviene juntar las importantes en una sola visita y dejar las optativas
+para si sobra tiempo. Esto es para organizarnos y no va en el texto de la tesis.
+
+| | Medición | Qué sostiene | Qué hace falta |
+|---|---|---|---|
+| **Importante** | Un blanco detrás de una pared, una madera o suelo | El título. Todo lo del 14/12 es en aire | Radar y placa |
+| **Importante** | Placa con y sin filtro de RF (R3) | Que el filtro sirve en el radar real, 11.3 | Radar, placa y el adaptador para saltear el filtro |
+| **Importante** | Consumo, tensiones y autonomía con powerbank | 10.2 y 10.4 | Multímetro |
+| Optativa | Espectro y potencia a la salida del filtro (E3) | 7.5 y la potencia transmitida en 1.4 | Analizador y un atenuador de valor conocido |
+| Optativa | Placa en distancias que no se usaron para calibrar | Exactitud. Los 1,9 cm son el residuo del propio ajuste | Radar, placa y cinta |
+| Optativa | Dos blancos acercándose hasta que se junten | Resolución medida. Hoy solo está la teórica | Radar y dos blancos |
+| Optativa | Placa cada vez más lejos | Alcance. Hoy se llega a 2 m | Radar, placa y lugar |
+| Optativa | Curva del barrido medida con el propio radar | 9.3, corregir también al generador | Atenuador y un coaxil de retardo conocido |
 
 La comparación con y sin remuestreo no necesita banco: sale de reprocesar los `.gpr3` del 14/12.
 
 En la captura `19-01-48` el eco de la placa cae 3 a 4 dB entre 13 y 22 s y entre 31 y 36 s, y no
 está anotado por qué. Si se había puesto algo delante de la placa, sería una medición a través de un
 material. Si no se sabe, no se usa.
+
+Si no se llega a medir a través de un material, el capítulo 11 tiene que decir que los ensayos son en aire,
+y hay que hablar con los tutores sobre el título y el alcance.
 
 ## 5. Datos que se contradicen
 

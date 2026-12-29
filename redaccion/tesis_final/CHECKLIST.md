@@ -3,17 +3,17 @@
 <!-- RESUMEN: lo escribe actualizar_checklist.py -->
 ## Cómo vamos
 
-🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜ **6 de 72 secciones escritas** (8 %)
+🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜ **7 de 71 secciones escritas** (10 %)
 
-- Páginas escritas, según el largo previsto: unas 8,5 de 80
-- Terminadas, con el ✅ de los dos: 0 de 72
+- Páginas escritas, según el largo previsto: unas 9,25 de 80
+- Terminadas, con el ✅ de los dos: 0 de 71
 
 | Capítulo | Secciones | Escritas | Santi ✅ | Martín ✅ |
 |---|:-:|:-:|:-:|:-:|
 | 1. Introducción | 6 | 0 | 0 | 0 |
 | 2. Marco teórico | 4 | 0 | 0 | 0 |
 | 3. Arquitectura recibida | 4 | 0 | 0 | 0 |
-| 4. Caracterización de la cadena de RF | 6 | 4 | 4 | 0 |
+| 4. Caracterización de la cadena de RF | 5 | 5 | 5 | 0 |
 | 5. Simulación electromagnética | 5 | 0 | 0 | 0 |
 | 6. Generación del barrido | 6 | 0 | 0 | 0 |
 | 7. Filtrado | 5 | 0 | 0 | 0 |
@@ -27,7 +27,7 @@
 | Apéndice C. Uso de herramientas de IA | 1 | 0 | 0 | 0 |
 | Apéndice D. Desarrollos matemáticos | 2 | 2 | 0 | 0 |
 | Páginas preliminares | 5 | 0 | 0 | 0 |
-| **Total** | **72** | **6** | **4** | **0** |
+| **Total** | **71** | **7** | **5** | **0** |
 
 <!-- FIN RESUMEN -->
 
@@ -71,16 +71,16 @@ La columna Págs. sale de PLAN_REDACCION.md: si se cambia una, cambiar la otra.
 | 2.3 No idealidades de un radar FMCW | 2 | ⬜ | ⬜ | ⬜ |
 | 2.4 Procesamiento espectral | 1,5 | ⬜ | ⬜ | ⬜ |
 
-## 3. Arquitectura recibida (4 págs.)
+## 3. Arquitectura recibida (4,25 págs.)
 
 | Sección | Págs. | Escribió | Santi | Martín |
 |---|:-:|:-:|:-:|:-:|
 | 3.1 Diagrama en bloques | 1 | ⬜ | ⬜ | ⬜ |
-| 3.2 Cadena de radiofrecuencia | 1,25 | ⬜ | ⬜ | ⬜ |
+| 3.2 Cadena de radiofrecuencia | 1,5 | ⬜ | ⬜ | ⬜ |
 | 3.3 Antenas | 0,75 | ⬜ | ⬜ | ⬜ |
 | 3.4 Limitaciones del prototipo | 1 | ⬜ | ⬜ | ⬜ |
 
-## 4. Caracterización de la cadena de RF (10 págs.)
+## 4. Caracterización de la cadena de RF (9,25 págs.)
 
 | Sección | Págs. | Escribió | Santi | Martín |
 |---|:-:|:-:|:-:|:-:|
@@ -88,8 +88,7 @@ La columna Págs. sale de PLAN_REDACCION.md: si se cambia una, cambiar la otra.
 | 4.2 Barrido dinámico del VCO | 1,5 | Santi | ✅ | ⬜ |
 | 4.3 Armónicos del VCO | 3 | Santi | ✅ | ⬜ |
 | 4.4 Cables | 2 | Santi | ✅ | ⬜ |
-| 4.5 Niveles de potencia | 0,75 | ⬜ | ⬜ | ⬜ |
-| 4.6 Resumen de fenómenos | 0,75 | ⬜ | ⬜ | ⬜ |
+| 4.5 Resumen de fenómenos | 0,75 | Santi | ✅ | ⬜ |
 
 ## 5. Simulación electromagnética (7 págs.)
 
@@ -154,14 +153,14 @@ La columna Págs. sale de PLAN_REDACCION.md: si se cambia una, cambiar la otra.
 | 10.3 Gabinete y armado | 1,25 | ⬜ | ⬜ | ⬜ |
 | 10.4 Verificación del conjunto | 0,75 | ⬜ | ⬜ | ⬜ |
 
-## 11. Ensayos y resultados (11 págs.)
+## 11. Ensayos y resultados (11,5 págs.)
 
 | Sección | Págs. | Escribió | Santi | Martín |
 |---|:-:|:-:|:-:|:-:|
 | 11.1 Metodología | 1 | ⬜ | ⬜ | ⬜ |
 | 11.2 Placa metálica | 3 | ⬜ | ⬜ | ⬜ |
 | 11.3 Efecto de cada mejora | 3 | ⬜ | ⬜ | ⬜ |
-| 11.4 Ensayos en la aplicación | 2,5 | ⬜ | ⬜ | ⬜ |
+| 11.4 Ensayos en la aplicación | 3 | ⬜ | ⬜ | ⬜ |
 | 11.5 Discusión | 1,5 | ⬜ | ⬜ | ⬜ |
 
 ## 12. Conclusiones (3 págs.)

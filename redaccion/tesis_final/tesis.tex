@@ -46,6 +46,10 @@
 \setcounter{biburlucpenalty}{9000}
 
 \usepackage{placeins}
+% Las paginas que solo tienen figuras o tablas empiezan arriba, no centradas
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
 \usepackage{hyperref}
 % Enlaces a figuras, secciones y citas en azul. Para ocultarlos: \hypersetup{hidelinks}
 \hypersetup{colorlinks, allcolors=blue!50!black}

@@ -371,12 +371,47 @@ La pérdida de los dos cables juntos bajó de 4,9 a 0,7~dB a 1,5~GHz, y de 7,2 a
 llega a la antena. En el de recepción atenúa el eco antes del amplificador de
 bajo ruido, donde ya no se puede recuperar.
 
-\section{Niveles de potencia}
-\begin{cartel}
-  \item Potencia a la salida de cada etapa
-\end{cartel}
-
 \section{Resumen de fenómenos}
-\begin{cartel}
-  \item Tabla de fenómeno, efecto y capítulo donde se corrige
-\end{cartel}
+\label{sec:resumen_fenomenos}
+
+La Tabla~\ref{tab:fenomenos} reúne lo que se encontró en la cadena de
+radiofrecuencia, cómo afecta al radar y dónde se trata.
+
+\begin{table}[!htb]
+  \centering
+  \caption[Fenómenos medidos en la cadena de RF]{Fenómenos medidos en la cadena
+  de radiofrecuencia, su efecto y dónde se tratan.}
+  \label{tab:fenomenos}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{2.7cm}
+                  >{\raggedright\arraybackslash}p{4.0cm}
+                  >{\raggedright\arraybackslash}p{4.3cm}
+                  >{\raggedright\arraybackslash}p{3.1cm}}
+    \toprule
+    Fenómeno & Medición & Efecto & Dónde se trata \\
+    \midrule
+    No linealidad del VCO & El barrido se aparta hasta 81~MHz de una recta &
+    El pico de cada blanco se ensancha y baja &
+    Remuestreo, Capítulo~\ref{ch:procesamiento} \\
+    Rampas desiguales & La subida dura 50,5~ms y la bajada 49,4~ms &
+    Un mismo blanco da batidos distintos en la subida y en la bajada &
+    Corte de rampas, Capítulo~\ref{ch:procesamiento} \\
+    Segundo armónico & Entre 6 y 12~dB por debajo de la fundamental hasta
+    1475~MHz & Fantasma al doble de la distancia aparente &
+    Filtro de radiofrecuencia, Capítulo~\ref{ch:filtrado} \\
+    Retardo de los cables & 1,49~m de distancia aparente con los RG-213 &
+    Todos los blancos aparecen corridos lo mismo &
+    Calibración, Capítulo~\ref{ch:procesamiento} \\
+    Pérdida de los cables & 0,9~dB a 2~GHz entre los dos RG-213 &
+    Menos potencia en la antena y un eco más débil &
+    Cambio de cables, Sección~\ref{sec:cables} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La diferencia entre las curvas del VCO de agosto y de octubre, de hasta 10~MHz,
+no está en la tabla porque se la consideró aceptable y no se la corrigió. La no
+linealidad del generador propio es mucho menor que la del VCO y también se puede
+corregir por software, midiendo el barrido completo en lugar del VCO solo, como
+se explica en el Capítulo~\ref{ch:procesamiento}.
