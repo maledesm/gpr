@@ -45,7 +45,9 @@
 \setcounter{biburllcpenalty}{9000}
 \setcounter{biburlucpenalty}{9000}
 
-\usepackage[hidelinks]{hyperref}
+\usepackage{hyperref}
+% Enlaces a figuras, secciones y citas en azul. Para ocultarlos: \hypersetup{hidelinks}
+\hypersetup{colorlinks, allcolors=blue!50!black}
 
 % Índice solo con los capítulos. Poner 1 para ver también las secciones.
 \setcounter{tocdepth}{0}
@@ -91,11 +93,14 @@
 
 \pagenumbering{roman}
 \include{preliminares/agradecimientos}
+{\hypersetup{hidelinks}
 \tableofcontents
+\setcounter{tocdepth}{1}% con 0 no se listan las figuras ni las tablas
 \cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{\listfigurename}
 \listoffigures
 \cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{\listtablename}
 \listoftables
+\clearpage}
 \include{preliminares/siglas}
 \include{preliminares/glosario}
 
@@ -121,5 +126,6 @@
 \include{capitulos/A_esquematicos}
 \include{capitulos/B_software}
 \include{capitulos/C_herramientas_ia}
+\include{capitulos/D_desarrollos}
 
 \end{document}

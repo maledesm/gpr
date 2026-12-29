@@ -145,7 +145,7 @@ for n, m in (("subida", s), ("bajada", ~s)):
     print("barrido - estatica, %s: media %.1f, de %.1f a %.1f MHz" % (
         n, contra[m].mean(), contra[m].min(), contra[m].max()))
 
-fig, ax = plt.subplots(3, 1, figsize=(6.0, 5.3), gridspec_kw={"height_ratios": [1.7, 1, 1]})
+fig, ax = plt.subplots(3, 1, figsize=(6.0, 4.8), gridspec_kw={"height_ratios": [1.7, 1, 1]})
 ax[0].plot([abajo, arriba, abajo + T], [fmin, fmax, fmin], "--", color=GRIS, lw=1, label="barrido lineal")
 ax[0].plot(t[s], f[s], "o", color=C1, ms=4, label="subida")
 ax[0].plot(tb[~s], f[~s], "s", mfc="none", color=C2, ms=4, label="bajada")

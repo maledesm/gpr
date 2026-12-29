@@ -48,7 +48,7 @@ triangular del generador propio (Capítulo~\ref{ch:generacion_barrido}), de
 \begin{figure}[htbp]
   \centering
   \includegraphics{figuras/vco/vco_estatica.pdf}
-  \caption{Curva de sintonía estática del VCO. Arriba, las dos mediciones. Al
+  \caption[Curva de sintonía estática del VCO]{Curva de sintonía estática del VCO. Arriba, las dos mediciones. Al
   medio, la sensibilidad de cada una, calculada con diferencias centradas. Abajo, la diferencia
   entre ambas. La zona sombreada es el rango de tensión que usa el radar.}
   \label{fig:vco_estatica}
@@ -109,7 +109,7 @@ bajada. La Figura~\ref{fig:vco_zerospan} muestra tres de estas trazas.
 \begin{figure}[htbp]
   \centering
   \includegraphics{figuras/vco/vco_zerospan.pdf}
-  \caption{Trazas en \textit{zero span} para tres frecuencias. En cada una, el
+  \caption[Trazas en \textit{zero span} para tres frecuencias]{Trazas en \textit{zero span} para tres frecuencias. En cada una, el
   primer pulso corresponde a la subida y el segundo a la bajada.}
   \label{fig:vco_zerospan}
 \end{figure}
@@ -143,10 +143,10 @@ de 995 a 1995~MHz. La subida dura 50,5~ms y la bajada 49,4~ms. Como no son
 iguales, el procesamiento no puede suponer que cada rampa ocupa medio
 período.
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
   \centering
   \includegraphics{figuras/vco/vco_barrido.pdf}
-  \caption{Barrido del VCO medido en \textit{zero span}. Arriba, la frecuencia
+  \caption[Barrido del VCO medido en \textit{zero span}]{Barrido del VCO medido en \textit{zero span}. Arriba, la frecuencia
   en función del tiempo. Al medio, cuánto se aparta de un barrido lineal
   entre los mismos extremos. Abajo, la diferencia con la curva estática de
   octubre.}
@@ -176,12 +176,103 @@ la sensibilidad media del VCO alcanzan 30~mV para correr la frecuencia
 
 \section{Armónicos del VCO}
 \label{sec:armonicos_vco}
-\begin{cartel}[\ruta{redaccion/tesis_gpr_fmcw.tex}]
-  \item Medición con el analizador de espectro
-  \item Fantasma al doble de la distancia
-\end{cartel}
+
+Hasta acá se trató al VCO como si entregara una sola frecuencia por vez. Un
+oscilador real entrega también armónicos, que son componentes en el doble,
+el triple y los demás múltiplos de esa frecuencia. Se los midió para ver si
+su energía era lo bastante baja como para no interferir con el
+funcionamiento del radar.
+
+\subsection{Método}
+
+La salida del VCO se conectó al analizador de espectro a través de un
+atenuador, con el VCO barrido por el generador propio. Se usó el modo
+\textit{Max Hold}, en el que el analizador guarda el mayor valor que recibió
+en cada frecuencia. Como el VCO y el analizador barren a la vez, en cada
+pasada solo se registran las frecuencias en las que coinciden, y la traza se
+va completando con el tiempo. Los huecos que quedan son frecuencias en las
+que todavía no habían coincidido.
+
+Se hicieron capturas el 2 y el 6 de noviembre de 2026. Las primeras llegan a
+3~GHz y la última a 3,2~GHz, con un ancho de banda de resolución de 1~MHz.
+Con ese límite se ven los segundos armónicos de las frecuencias que van de
+1000 a 1600~MHz. Son los que más interesan, porque caen en una banda pegada a
+la de funcionamiento del radar, donde es más difícil filtrarlos. El tercer
+armónico empieza cerca de los 3~GHz y no se midió.
+
+Para comparar los niveles se tomó el máximo de la traza alrededor de cada
+frecuencia y alrededor de su doble. La diferencia es el nivel del segundo
+armónico respecto de la fundamental, en dBc. Como los dos se leen en la misma
+traza, el valor del atenuador no interviene en la comparación.
+
+\subsection{Resultados}
+
+La Figura~\ref{fig:vco_armonicos} muestra la medición. Por encima de los
+2~GHz, donde el radar no debería emitir nada, hay energía hasta el final de
+la traza. Con la fundamental entre 1025 y 1475~MHz, el segundo armónico está
+entre 6 y 12~dB por debajo, y las tres capturas dan valores parecidos. A
+partir de ahí baja, y a 1575~MHz está 18~dB por debajo.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{figuras/vco/vco_armonicos.pdf}
+  \caption[Segundo armónico del VCO]{Segundo armónico del VCO. Arriba, la captura del 6 de noviembre en
+  \textit{Max Hold}. Abajo, el nivel del armónico respecto de la fundamental
+  en las tres capturas más completas.}
+  \label{fig:vco_armonicos}
+\end{figure}
+
+Es un nivel alto. A 1175~MHz, por ejemplo, la potencia del armónico es la
+cuarta parte de la que tiene la señal útil.
+
+Además, el armónico queda pegado a la banda del radar. El barrido empieza en
+983~MHz, así que el segundo armónico empieza en 1966~MHz, antes de que
+termine la fundamental, en 1999~MHz. Alrededor de los 2~GHz la diferencia
+entre el final del barrido y el comienzo del armónico es de 5 a 6~dB. Esa
+superposición de 33~MHz complica el diseño del filtro, que se trata en el
+Capítulo~\ref{ch:filtrado}.
+
+\subsection{Efecto en la señal de batido}
+
+El armónico está por encima de los 2~GHz, pero su efecto aparece en la banda
+del batido. Cuando el VCO pasa por 1,2~GHz emite también en 2,4~GHz, y las dos
+señales van al mezclador y a la antena. El eco vuelve con las dos, y el
+mezclador entrega la diferencia entre lo que recibe y lo que se está emitiendo
+en ese momento. La diferencia entre 1,2 y 2,4~GHz es de 1,2~GHz y la
+elimina el filtro de banda base. La del armónico con su propio eco, en cambio,
+es una frecuencia baja.
+
+Mientras la fundamental va de 1 a 2~GHz, el segundo armónico va de 2 a 4~GHz
+en el mismo tiempo. Su pendiente es el doble y, para el mismo retardo, su
+batido también. Si un blanco produce un batido $f_b$, el segundo armónico agrega otro
+en $2f_b$, y en general el armónico $n$ lo agrega en $n f_b$. El desarrollo
+está en el \hyperref[ch:desarrollos]{Apéndice~\ref*{ch:desarrollos}}.
+
+En la pantalla, ese segundo batido es un fantasma, un blanco que no existe y
+que aparece al doble de la distancia aparente. La distancia aparente incluye
+el retardo de los cables (Sección~\ref{sec:cables}). Si los cables agregan
+2~m, una placa a 1~m tiene una distancia aparente de 3~m, su fantasma aparece
+a 6~m y, al descontar los cables, se lo lee a 4~m.
+
+El nivel del armónico cuenta dos veces, porque está en la señal que se
+transmite y también en la que llega al mezclador como referencia. Con un
+armónico entre 6 y 12~dB por debajo de la fundamental, el fantasma quedaría
+entre 12 y 24~dB por debajo del eco verdadero. Esa cuenta supone un mezclador
+ideal y que las antenas, los cables y el amplificador de recepción responden
+al armónico igual que a la fundamental, algo que no se midió. Tampoco se pudo
+aislar el fantasma en las capturas del radar, porque a esa distancia puede
+haber otros ecos. En la Sección~\ref{sec:sim_armonicos} se lo compara con una
+simulación.
+
+El fantasma no se puede sacar después con un filtro de banda base, porque
+ocupa la misma frecuencia que tendría un blanco real a esa distancia. En un
+GPR es un problema importante, ya que el fantasma de un eco fuerte, como el de
+la superficie, puede tapar un objeto enterrado o confundirse con uno. Por eso
+se decidió eliminar los armónicos antes del mezclador, con el filtro de
+radiofrecuencia del Capítulo~\ref{ch:filtrado}.
 
 \section{Cables}
+\label{sec:cables}
 \begin{cartel}[\ruta{redaccion/tesis_gpr_fmcw.tex} \quad \ruta{GPRv2/docs/CABLES/}]
   \item Pérdidas y retardo medidos con el VNA
   \item Distancia aparente

@@ -1,0 +1,72 @@
+\chapter{Desarrollos matemáticos}
+\label{ch:desarrollos}
+
+\section{Batido de los armónicos del VCO}
+\label{sec:desarrollo_armonicos}
+
+Acá se obtiene la frecuencia en la que aparece cada armónico después del
+mezclador, que en la Sección~\ref{sec:armonicos_vco} se usa sin demostrar.
+
+Sea $f(t)$ la frecuencia de la fundamental y $\psi(t)$ su fase,
+\begin{equation}
+  \psi(t) = 2\pi \int_0^t f(u)\,du .
+\end{equation}
+La salida del VCO es la suma de la fundamental y sus armónicos,
+\begin{equation}
+  s(t) = \sum_{n \geq 1} a_n \cos\bigl(n\,\psi(t) + \beta_n\bigr),
+\end{equation}
+donde $a_n$ y $\beta_n$ son la amplitud y la fase del armónico $n$. La
+frecuencia de cada uno es la derivada de su fase dividida por $2\pi$, o sea
+$n f(t)$. El armónico $n$ barre entonces una banda $n$ veces más ancha en el
+mismo tiempo.
+
+El eco de un blanco con retardo $\tau$ trae los mismos armónicos,
+\begin{equation}
+  r(t) = \sum_{n \geq 1} g_n\,a_n
+  \cos\bigl(n\,\psi(t-\tau) + \beta_n + \gamma_n\bigr),
+\end{equation}
+donde $g_n$ y $\gamma_n$ son la ganancia y la fase del camino completo a la
+frecuencia del armónico $n$.
+
+Se toma al mezclador como un multiplicador ideal. El producto $s(t)\,r(t)$
+combina cada armónico $m$ de la referencia con cada armónico $n$ del eco, y
+cada combinación da un término en la suma de las dos frecuencias y otro en la
+diferencia. Los de la suma están por encima de 1~GHz y los elimina el filtro
+de banda base. Como $\tau$ es de decenas de nanosegundos y la rampa dura
+50~ms, en los de la diferencia se puede aproximar
+$f(t-\tau) \approx f(t) - f'(t)\,\tau$, y su frecuencia es
+\begin{equation}
+  m f(t) - n f(t-\tau) \approx (m-n)\,f(t) + n f'(t)\,\tau .
+  \label{eq:diferencia_armonicos}
+\end{equation}
+
+Si $m \neq n$, el primer término vale por lo menos la frecuencia mínima del
+barrido, cerca de 1~GHz, y también queda afuera de la banda. Si $m = n$, ese
+término se cancela y queda
+\begin{equation}
+  f_{b,n} \approx n f'(t)\,\tau = n f_b ,
+  \label{eq:batido_armonico}
+\end{equation}
+donde $f_b = f'(t)\,\tau$ es el batido de la fundamental. Es el único producto
+de los armónicos que llega a la señal digitalizada, y cae en $n$ veces la
+frecuencia del batido.
+
+La amplitud del término con $m = n$ es $a_n^2\,g_n/2$. Respecto del batido de
+la fundamental, en decibeles,
+\begin{equation}
+  R_n = 20\log_{10}\frac{a_n^2\,g_n}{a_1^2\,g_1}
+      = 2H_n + 20\log_{10}\frac{g_n}{g_1},
+  \qquad H_n = 20\log_{10}\frac{a_n}{a_1},
+  \label{eq:nivel_fantasma}
+\end{equation}
+donde $H_n$ es el nivel del armónico a la salida del VCO, en dBc. Aparece
+multiplicado por dos porque el armónico está en la referencia y en el eco.
+
+La distancia aparente es proporcional a la frecuencia de batido. Si $d$ es la
+distancia al blanco y $d_0$ la que agregan los cables, el armónico $n$ aparece
+a una distancia aparente $n\,(d + d_0)$. Al descontar $d_0$, el fantasma se
+lee en
+\begin{equation}
+  d_n = n\,(d + d_0) - d_0 .
+  \label{eq:distancia_fantasma}
+\end{equation}

@@ -121,3 +121,4 @@ Hace falta Python con PyMuPDF (`pip install pymupdf`) y MiKTeX.
 |---|---|---|
 | 4.1 Curva de sintonía del VCO | Santiago | Subida, falta que la lea Martín |
 | 4.2 Barrido dinámico del VCO | Santiago | Subida, falta que la lea Martín |
+| 4.3 Armónicos del VCO y apéndice D | Santiago | Subida, falta que la lea Martín |
